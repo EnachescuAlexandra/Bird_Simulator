@@ -38,7 +38,8 @@ namespace BirdLife.Flight
         {
             pending = pendingFrame == Time.frameCount
                 ? new FlightCommand(command.Steer, command.Throttle,
-                    pending.Activate || command.Activate, pending.Reset || command.Reset)
+                    pending.Activate || command.Activate, pending.Reset || command.Reset,
+                    Mathf.Max(pending.Glide, command.Glide))
                 : command;
             pendingFrame = Time.frameCount;
         }

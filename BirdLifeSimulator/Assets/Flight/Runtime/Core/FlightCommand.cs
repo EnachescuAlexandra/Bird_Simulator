@@ -9,13 +9,15 @@ namespace BirdLife.Flight
         public float Throttle { get; }
         public bool Activate { get; }
         public bool Reset { get; }
+        public float Glide { get; }
 
-        public FlightCommand(float steer, float throttle, bool activate = false, bool reset = false)
+        public FlightCommand(float steer, float throttle, bool activate = false, bool reset = false, float glide = 0f)
         {
             Steer = Normalize(steer);
             Throttle = Normalize(throttle);
             Activate = activate;
             Reset = reset;
+            Glide = Mathf.Clamp01(Normalize(glide));
         }
 
         private static float Normalize(float value) =>

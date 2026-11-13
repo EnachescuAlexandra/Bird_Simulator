@@ -1049,3 +1049,36 @@ Obsolete local StaticGrayboxView.cs/.meta has no serialized GUID references: exc
 ### Public evidence review — 2026-10-30
 
 The professor-facing [dashboard](dashboard.html) now prioritizes coursework and confirmed platform results. [AI disclosure](ai-usage.md) links eight genuine selected message excerpts and a source inventory; raw sessions remain private. The repository/security audit is retained privately; it is not public validation evidence. No new runtime/build/device test was run. Google Docs public access could not be verified by the web reader; check coursework sharing while logged out. Historical dated pending records are not new failures, and scoped milestone closure does not certify T021 edge/comfort checks.
+## Week 9 submission checkpoint — 2026-11-13
+
+User-reported physical Meta Quest 2 test of their latest APK: feeding mission and immersive controls generally appear functional; first-person HMD/bird association during seated lean and jagged/pixelated object/terrain/tree edges remain problematic. APK hash, actual eye-buffer dimensions, refresh rate and frame timings were not supplied. This is partial user evidence, not exhaustive acceptance. No physical Android test, Codex headset test or comfort validation is added. The user has no time for a further pre-submission headset trial and explicitly chose stable delivery over camera/quality changes.
+
+### First-person association investigation
+
+Current hierarchy is VRRig (XR Origin, unit scale) / Camera Offset / Main Camera, with TrackedPoseDriver RotationAndPosition. BirdMotor/visual model remain independent of tracked head translation. VRViewpoint.UpdateAnchor uses bird-relative offsets (0,0.10,0.13) first person and (0,0.18,-0.55) third person; initialization/recenter place the camera via XR Origin, while normal following adds only bird-anchor displacement. The raw HMD position also feeds QuestFlightPosture's calibrated lean projection (4cm deadzone, full lean 18cm); it does not move the bird's visual body to the head. Thus a normal 10–18cm physical lean can put the eye outside a roughly bird-sized visual body. Free looking and preserved head translation are intentional; body association was not solved by yaw-follow work.
+
+Sixteen isolated preview checks using the actual anchor method and XROrigin placement reproduced retained ±10/18cm translation relative to the bird anchor, head rotation/position independence, explicit recenter placement and distinct third-person offset. This identifies a code-level mechanism consistent with the observation, not a fully instrumented physical trace or focus/tracking recovery acceptance. No live HMD transform, origin policy, visual body, motor or posture code was changed. Future body presentation/association alternatives need a separate physical comfort trial; do not automatically cancel positional tracking or pin the camera as a submission fix.
+
+### Current Quest rendering baseline (read-only)
+
+| Setting | Inspected value / limitation |
+| --- | --- |
+| QuestStandalone scene / default quality | FlightPrototype; Meta Quest (Build Profile). Mobile and Meta Quest quality entries reference the same Mobile_RPAsset. Editor currently reports Mobile. |
+| URP / renderer | Assets/Settings/Mobile_RPAsset.asset / Mobile_Renderer.asset, Forward, no renderer features |
+| Render Scale / URP MSAA | 0.8 / 1 sample (off); 0.8 yields 64% of the pixel area at scale 1 before other XR scaling |
+| XR camera | allowMSAA true, post-processing off, post-AA None, dynamic resolution false; near/far 0.01/1000m |
+| Android OpenXR dynamic resolution / foveation | Both feature enabled flags false; no active configured foveation level can be claimed |
+| XR eye resolution | No project script override of eyeTextureResolutionScale/renderViewportScale found. Actual runtime eye-buffer scale/dimensions are unknown, not inferred from Editor defaults or nominal headset panel resolution. |
+| Texture quality | globalTextureMipmapLimit 0 (no global mip reduction), anisotropic filtering Enable; static sky Android override ASTC 6x6 |
+| Android graphics API | Vulkan in current Editor player settings; tested APK API/settings not independently captured |
+| Shadows | URP main-light map 1024, one cascade, 50m shadow distance; existing sun hard shadows. Shadow-map jaggies can be distinct from mesh-edge aliasing. |
+
+Reduced render scale plus no MSAA/post-AA plausibly explains jagged solid silhouettes. Most trees/terrain use flat opaque colors, so texture filtering is not the leading explanation for their edges. Checked surface tops: ground 0m, clearing 0.02m, feeding patches 0.004m, litter 0.009m, external visual skirts -0.01m; no exact coplanarity found in these representative layers. Very small separations and the wide clipping range can still permit distance-dependent flicker; this is not a full z-fighting/device exclusion.
+
+**No graphics adjustment applied.** When testing becomes available: capture baseline eye texture dimensions, effective quality/API, refresh/frame times; try URP MSAA 2x alone at unchanged 0.8 scale, retaining baseline for immediate revert. If frame budget permits, separately compare scale 0.9; it increases pixel area about 26.6% versus 0.8. Do not combine changes blindly, maximize AA/scale or modify the shared Android pipeline without separate regression review. Dynamic resolution/foveation changes are not part of this submission.
+
+### Delivery scope and open gates
+
+Final pass is documentation plus read-only diagnostics/isolated preview checks. Twelve scene-reference checks passed for the sole motor/three portions, existing mission restart chain, XR UI interaction bindings and touch paths. Editor reports not compiling and no script-compilation failure; no new production C# or forced recompile. One combined diagnostic timed out; smaller queries completed, without establishing headset eye-buffer state. No interactive Play/simulator session or physical trial was performed by Codex.
+
+T015, full T008/T011 and physical T019/T020 gates remain open. At a later opportunity test seated translation/body association, repeated turns/recenter/recovery in both views, complete mission/restart, XR UI and stereo text, then matched graphics/performance A/B tests. For this submission describe these as unresolved limitations, not passed acceptance.

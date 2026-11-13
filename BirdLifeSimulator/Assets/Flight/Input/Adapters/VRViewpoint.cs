@@ -27,6 +27,8 @@ namespace BirdLife.Flight
         [SerializeField, Min(0.25f)] private float recenterHoldSeconds = 1f;
         [Header("Optional seated turn-follow (Quest comfort testing required)")]
         [SerializeField] private bool turnFollowEnabled = false;
+        [SerializeField, Tooltip("Follow bird yaw in the same update. Disable for speed-limited comfort follow.")]
+        private bool immediateTurnFollow = true;
         [SerializeField, Min(0f), Tooltip("Maximum automatic yaw rotation in degrees per second.")]
         private float turnFollowSpeed = 25f;
         [SerializeField, Range(0f, 20f), Tooltip("Ignore horizontal yaw errors within this many degrees.")]
@@ -43,6 +45,8 @@ namespace BirdLife.Flight
 
         // FoundationMode uses this to leave flight placement to this component.
         public XROrigin Origin => origin;
+        // Explicit held-X recenter is also the existing seated-neutral calibration gesture.
+        public event System.Action Recentered;
 
         private void Awake()
         {
@@ -56,6 +60,8 @@ namespace BirdLife.Flight
             toggleView.wantsInitialStateCheck = recenter.wantsInitialStateCheck = true;
             birdMotor = bird.GetComponent<BirdMotor>(); // Read-only teleport detection; no gameplay ownership.
             UpdateAnchor();
+            turnFollowYawOffset = Mathf.DeltaAngle(anchorYaw.eulerAngles.y, origin.transform.eulerAngles.y);
+            turnFollowReady = true;
         }
 
         private void Update()
@@ -136,13 +142,12 @@ namespace BirdLife.Flight
                 return;
             }
 
-            // Allow tracked camera updates to arrive before placing it. Never rotate on recovery.
+            // Allow tracked poses to settle before placement; retain deliberate yaw calibration.
             if (!following)
             {
                 if (++trackedFrames < 3) return;
                 if (!origin.MoveCameraToWorldLocation(observationPoint.position)) return;
                 following = true;
-                turnFollowReady = false;
             }
             else
             {
@@ -154,12 +159,16 @@ namespace BirdLife.Flight
             if (recenterRequested)
             {
                 recenterRequested = false;
-                turnFollowReady = false; // Preserve this explicit calibration; do not undo it next frame.
                 // Looking vertically has no reliable horizontal facing: wait for another explicit hold.
                 if (Vector3.ProjectOnPlane(origin.Camera.transform.forward, Vector3.up).sqrMagnitude < 0.0001f)
                     return;
                 if (origin.MatchOriginUpCameraForward(Vector3.up, observationPoint.forward))
+                {
                     origin.MoveCameraToWorldLocation(observationPoint.position);
+                    turnFollowYawOffset = Mathf.DeltaAngle(anchorYaw.eulerAngles.y, origin.transform.eulerAngles.y);
+                    turnFollowReady = true;
+                    Recentered?.Invoke();
+                }
             }
             else
                 FollowBirdTurn(discontinuity);
@@ -169,15 +178,14 @@ namespace BirdLife.Flight
         {
             if (!turnFollowEnabled)
             {
-                turnFollowReady = false;
                 return;
             }
 
             float birdYaw = anchorYaw.eulerAngles.y;
             float originYaw = origin.transform.eulerAngles.y;
-            if (!turnFollowReady || discontinuity)
+            if (!turnFollowReady)
             {
-                // Follow subsequent bird turns from the current calibration, never replay missed turns.
+                // Initial reference only. Recovery/teleports must never save a transient yaw error.
                 turnFollowYawOffset = Mathf.DeltaAngle(birdYaw, originYaw);
                 turnFollowReady = true;
                 return;
@@ -185,9 +193,11 @@ namespace BirdLife.Flight
 
             // Absolute yaw error avoids integrated drift. HMD facing is deliberately not part of the target.
             float error = Mathf.DeltaAngle(originYaw, birdYaw + turnFollowYawOffset);
-            float remaining = Mathf.Max(0f, Mathf.Abs(error) - turnFollowDeadZone);
+            float remaining = immediateTurnFollow ? Mathf.Abs(error)
+                : Mathf.Max(0f, Mathf.Abs(error) - turnFollowDeadZone);
             // Cap the time step so a frame stall cannot cause a sudden catch-up rotation.
-            float step = Mathf.Min(remaining, turnFollowSpeed * Mathf.Min(Time.deltaTime, 0.05f));
+            float step = immediateTurnFollow ? remaining
+                : Mathf.Min(remaining, turnFollowSpeed * Mathf.Min(Time.deltaTime, 0.05f));
             if (step > 0f)
                 origin.RotateAroundCameraUsingOriginUp(Mathf.Sign(error) * step);
         }
@@ -199,7 +209,6 @@ namespace BirdLife.Flight
             armed = recenterArmed = following = recenterRequested = false;
             trackedFrames = 0;
             recenterHeld = 0f;
-            turnFollowReady = false;
         }
 
         private void OnDisable() => SuspendView();

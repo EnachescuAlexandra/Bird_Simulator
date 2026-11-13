@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Events;
 
 namespace BirdLife.Flight
 {
@@ -9,12 +10,13 @@ namespace BirdLife.Flight
         [SerializeField] private BirdMotor motor;
         [SerializeField] private GameObject nonVRCamera;
         [SerializeField] private InputActionAsset actions;
+        [SerializeField] private UnityEvent restartMissionRequested = new UnityEvent();
         [Tooltip("Disable when testing the later touch adapter with the mouse.")]
         [SerializeField] private bool enableKeyboardInEditor = true;
 
         private InputActionMap keyboard;
-        private InputAction steer, throttle, wingbeat, reset;
-        private bool wingbeatArmed, resetArmed;
+        private InputAction steer, throttle, wingbeat, reset, restart;
+        private bool wingbeatArmed, resetArmed, restartArmed;
 
         private void Awake()
         {
@@ -29,7 +31,8 @@ namespace BirdLife.Flight
             throttle = keyboard.FindAction("Throttle", true);
             wingbeat = keyboard.FindAction("Wingbeat", true);
             reset = keyboard.FindAction("Reset", true);
-            wingbeat.wantsInitialStateCheck = reset.wantsInitialStateCheck = true;
+            restart = keyboard.FindAction("RestartMission", true);
+            wingbeat.wantsInitialStateCheck = reset.wantsInitialStateCheck = restart.wantsInitialStateCheck = true;
         }
 
         private void Update()
@@ -44,17 +47,25 @@ namespace BirdLife.Flight
             if (!keyboard.enabled)
             {
                 keyboard.Enable();
-                wingbeatArmed = resetArmed = false;
+                wingbeatArmed = resetArmed = restartArmed = false;
                 return; // Wait for the initial held-button state before allowing a fresh press.
             }
 
             if (!wingbeat.IsPressed()) wingbeatArmed = true;
             if (!reset.IsPressed()) resetArmed = true;
+            if (!restart.IsPressed()) restartArmed = true;
+            if (restartArmed && restart.WasPressedThisFrame())
+            {
+                wingbeatArmed = resetArmed = restartArmed = false;
+                motor.ClearInput();
+                restartMissionRequested.Invoke(); // Scene-wired request; no mission dependency here.
+                return;
+            }
             bool doReset = resetArmed && reset.WasPressedThisFrame();
             bool doWingbeat = wingbeatArmed && wingbeat.WasPressedThisFrame();
             if (doReset)
             {
-                wingbeatArmed = resetArmed = false;
+                wingbeatArmed = resetArmed = restartArmed = false;
                 motor.ClearInput();
                 motor.Submit(new FlightCommand(0f, 0f, reset: true));
                 return;
@@ -70,7 +81,7 @@ namespace BirdLife.Flight
                 keyboard.Disable();
                 if (motor) motor.ClearInput();
             }
-            wingbeatArmed = resetArmed = false;
+            wingbeatArmed = resetArmed = restartArmed = false;
         }
 
         private void OnDisable() => StopInput();

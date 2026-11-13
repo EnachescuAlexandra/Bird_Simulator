@@ -20,6 +20,8 @@ namespace BirdLife.Flight
         public float throttleAcceleration = 1f;
         [Min(0f), Tooltip("Forward walking speed at full directional input, in metres per second.")]
         public float groundSpeed = 0.6f;
+        [Range(0.01f, 1f)] public float glideGravityMultiplier = 0.5f;
+        [Min(0.01f)] public float glideDescentSpeed = 1.2f;
 
         public bool IsValid()
         {
@@ -27,6 +29,8 @@ namespace BirdLife.Flight
                 && Finite(gravity) && Finite(upwardImpulse) && Finite(forwardImpulse) && Finite(takeoffSpeed)
                 && Finite(minimumVerticalSpeed) && Finite(maximumVerticalSpeed) && Finite(wingbeatCooldown)
                 && Finite(yawSpeed) && Finite(throttleAcceleration) && Finite(groundSpeed)
+                && Finite(glideGravityMultiplier) && glideGravityMultiplier > 0f && glideGravityMultiplier <= 1f
+                && Finite(glideDescentSpeed) && glideDescentSpeed > 0f && glideDescentSpeed <= -minimumVerticalSpeed
                 && minimumForwardSpeed >= 0f && maximumForwardSpeed >= minimumForwardSpeed
                 && maximumSpeed > 0f && maximumForwardSpeed <= maximumSpeed && gravity > 0f
                 && upwardImpulse > 0f && forwardImpulse > 0f && takeoffSpeed > 0f
@@ -102,8 +106,11 @@ namespace BirdLife.Flight
             // Zero speed after an obstacle stays zero until throttle or another impulse requests motion.
             forwardSpeed = Mathf.Clamp(forwardSpeed + command.Throttle * tuning.throttleAcceleration * deltaTime,
                 forwardSpeed > 0f ? tuning.minimumForwardSpeed : 0f, tuning.maximumForwardSpeed);
-            vertical = Mathf.Clamp(vertical - tuning.gravity * deltaTime,
-                tuning.minimumVerticalSpeed, tuning.maximumVerticalSpeed);
+            // Optional device-independent descent support. Never take off, climb or amplify a beat.
+            float support = vertical <= 0f && !command.Activate ? command.Glide : 0f;
+            float gravity = tuning.gravity * Mathf.Lerp(1f, tuning.glideGravityMultiplier, support);
+            float descentLimit = Mathf.Lerp(tuning.minimumVerticalSpeed, -tuning.glideDescentSpeed, support);
+            vertical = Mathf.Clamp(vertical - gravity * deltaTime, descentLimit, tuning.maximumVerticalSpeed);
             Velocity = Vector3.ClampMagnitude(Quaternion.Euler(0f, Heading, 0f) * Vector3.forward * forwardSpeed
                 + Vector3.up * vertical, tuning.maximumSpeed);
             forwardSpeed = new Vector2(Velocity.x, Velocity.z).magnitude;

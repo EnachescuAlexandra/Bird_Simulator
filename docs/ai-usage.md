@@ -1,5 +1,106 @@
 # Public AI assistance disclosure
 
+## Week 9 planning — 2026-11-13
+
+Focused placeholder refinement: Codex adjusted only 96 existing background-tree visual
+transforms (asymmetric crown proportions/rotations, height, visual trunk thickness/lean).
+No new mesh, object, material or runtime code. Existing gameplay/collider trees and
+stable visual hosts remained unchanged. Six representative offscreen renders inspected;
+cross-tree crown bounding-box overlaps reduced 17 to 13, with coarse sampled angular
+coverage 99.0% to 97.6%. These are geometric indicators, not full visual acceptance.
+Saved-scene checks preserved 959 protected components/references and 90 protected file
+hashes; material/compilation health passed. Primitive appearance, manual/device review
+and T015 remain pending. No builds, commits or pushes.
+
+Final atmosphere follow-up: at the student's explicit request, Codex added scene-only
+BackgroundForest composition (32 trees, 24 shrubs, four visual skirts), two small built-in
+particle effects, a mathematically baked static daytime/cloud PNG with Unity's built-in
+panoramic sky material, and conservative edits to the existing sun/ambient lighting.
+No external artwork/package, custom runtime script, shader or forest framework was added.
+New objects use stable replaceable visual hosts; gameplay/colliders/input remain untouched.
+Codex inspected six before/after offscreen gameplay-height/upward renders, ran isolated
+20-second particle simulations, saved-scene/material/reference checks (576 baseline
+components and their object references unchanged) and verified 90 protected file hashes.
+The additions are 225 GameObjects, 124 MeshRenderers, 70,192 mesh triangles, two particle
+renderers, two materials and one 1024x512 texture; maximum live particles 30 (360 mesh
+triangles). These inventories and automated checks do not establish device frame rate,
+interactive visual acceptance, stereo rendering or comfort. T015 and physical gates remain
+pending. No builds, commits or pushes were performed.
+
+Woodland T016–T018 follow-up: Codex inspected the existing scene and authored Editor-only
+palette/scene edits: six existing opaque URP materials, contrasting refuge landing,
+nine confirmed trunk capsule-taper corrections using existing low-poly convex cylinder
+hulls, and twelve render-only leaf/twig details (+552 triangles, no added active colliders).
+It documented future visual-only asset replacement and boundary concealment without
+implementing terrain expansion or particles. Before/after base and bird-sized capsule
+queries reproduced/corrected all nine cases. Focused saved-scene checks passed 420
+assertions including 335 retained/unchanged protected component serializations; 67
+protected file hashes were unchanged. Compilation health/material compatibility passed;
+no runtime C# was changed. Manual visual/contact review, simulator use, Quest performance
+and comfort remain pending. No imported assets, packages, builds, commits or pushes.
+
+Arm-glide/UI implementation follow-up: Codex extended FlightCommand, its merge and
+shared FlightDynamics with optional descending-only glide support; extended the existing
+QuestFlightPosture/QuestFlightInput with stable tracked arm geometry and concurrent
+inputs; and refined MissionFeedback plus its existing FlightPrototype canvas with
+larger fitted text, Objective replay and guarded controller-selectable restart. No new
+custom component, package, scene or flight motor was introduced. The student restarted
+Pipeline after compilation reloads. Compilation passed; focused Editor assertions passed:
+61 dynamics/command, 21 posture/priority, 15 lean regression, 23 mission regression,
+5 raw-controller guards, 24 offscreen-rendered UI/raycast/pointer checks and 12 saved-scene
+reference checks. Fifteen protected file hashes remained unchanged. These are automated
+Edit Mode checks, not interactive simulator, physical controller, stereo readability or
+comfort validation. T015 and device gates remain open; no builds, commits or pushes.
+Earlier statements below describe their respective historical increments.
+
+VR follow-up: Codex inspected the reported Quest HUD disappearance and demonstrated
+that the old bird-relative panel can move behind the viewer. It implemented bounded
+peripheral relocation and a small VR-only stereo-aware depth-independent text material,
+then immediate XR Origin yaw following with retained calibration, and seated positional
+lean in QuestFlightPosture. Joystick/trigger and gestures coexist without selectable
+control modes. Existing motor, mission, Android/keyboard input, profiles and XR settings
+were preserved. Compilation and isolated Editor checks passed (17 HUD geometry,
+27 yaw/pose, 15 lean/priority and 7 synthetic raw-HMD assertions). One ambiguous type
+compile error was corrected before final verification. The student restarted Pipeline
+after reloads. Physical Quest HUD rendering, simultaneous input timing, real calibration,
+tracking recovery and comfort remain pending; no manual simulator flight or build is
+claimed. Extended-arm glide remains required planned work, outside this lean increment.
+
+UI-only follow-up: at the student's request, Codex refined MissionFeedback and existing
+FlightPrototype UI: timed opening text, compact objective/progress, top-left non-XR
+layout, peripheral bird-reference VR panel and distinct recovery/restart touch styling.
+FoodMission and input logic were preserved. Compilation and 19 focused Edit Mode
+reference/formatting/layout assertions passed; Play Mode, XR simulator readability and
+physical Quest/Android comfort/usability remain pending. Student restarted Pipeline
+after domain reload. No artwork, packages, scene duplication or builds were introduced.
+
+Stage 2 follow-up: after the student's Editor confirmation of three collections,
+3/3 and recovery persistence, Codex clarified the SDD return rule and implemented
+automatic mission beginning, configurable text/food target, explicit mission states,
+physical grounded completion and restart. Existing adapters dispatch separate restart
+requests; the scene reuses its refuge, collectors and UI, adding one touch button.
+Unity compilation, 23 isolated Edit Mode behavior assertions and 19 reference checks
+passed. Synthetic held-input checks were skipped because the Editor lacked focus;
+manual input, scene-route, XR simulator and physical Quest/Android acceptance remain
+pending. BirdMotor/VRViewpoint and protected references/settings were unchanged.
+The student restarted Pipeline after domain reload. No build or new scene was made.
+
+Stage 1 follow-up: at the student's explicit request, Codex implemented T003–T005
+only: extended FoodCollectible, added FoodMission/MissionFeedback and wired the
+three existing FlightPrototype food locations through Unity Editor. Codex ran Unity
+compilation, 18 isolated Edit Mode behavior assertions and 19 saved/reopened scene
+reference checks; protected-file hashes were unchanged. The detailed results and
+pending route/UI/device checks are in `specs/004-week9-gameplay/tasks.md`.
+No manual Play/simulator or physical Quest/Android validation, mission completion,
+mission restart, flight/viewpoint change, visual polish or APK build is claimed.
+
+Codex inspected the relevant existing code, scene references, feature 002/003 records,
+constitution and dependency files, then prepared `specs/004-week9-gameplay/` from the
+student's milestone brief. This contribution covers SDD documents only; no Week 9
+runtime implementation, Editor test, physical-device test or human acceptance is claimed.
+Existing local scene/profile edits were preserved. The student still needs to review
+the plan and confirm any later physical Quest/Android results.
+
 AI tool: OpenAI Codex, used with source inspection, PowerShell and Unity CLI/Pipeline. This prototype is AI-assisted work directed and physically tested by the student; it is not presented as entirely handwritten or independently audited code.
 
 ## What AI helped with, and who decided
@@ -114,3 +215,17 @@ was added; the primitive graybox is temporary. Credentials and full raw conversa
 
 Codex assisted with ProBuilder/collider refinement; MockBlackbird procedural geometry, prefab and materials; FoundationMode reuse; VRViewpoint; Runtime/Core FlightCommand, FlightDynamics and BirdMotor; KeyboardFlightInput, QuestFlightInput, TouchFlightInput, MotionWingbeatInput, BirdFollowCamera and Flight.inputactions; scene wiring, native profile entry selection and FoundationBuildGuard. The student supplied priorities/design corrections and performed reported Editor, physical Quest 2 and Android tests. Codex consolidated Spec Kit/evidence/setup/provenance and authored docs/dashboard.html. Earlier pending statements describe the increment when written; later confirmations are in validation. Dashboard/document review and scoped Git checks are not new runtime/device tests, independent code review or comfort/performance certification. No final artwork or generated bitmap assets were introduced.
 </details>
+
+Week 9 T030 follow-up: Codex simplified only the 32 background tree crowns to one visible existing oval/sphere mesh each, retaining disabled upper-crown renderers to preserve hierarchy/object count. Same scene saved/reopened; serialized protected components unchanged, 417 objects/13 referenced materials retained, no new production asset/code. Active background mesh triangles reduce to 45,616. Manual visual/device acceptance remains pending; no builds/commits/pushes.
+
+Final Week 9 submission review (2026-11-13): the student reports a physical Quest 2 APK
+trial with generally functional mission/immersive controls, but lean-related first-person
+body separation and jagged edges. Codex inspected the tracked-head/anchor/posture code,
+ran 16 isolated XR Origin/anchor checks and 12 scene-reference checks, and recorded the
+current 0.8 render scale / MSAA-off baseline. No runtime, scene, tracking or graphics setting
+change was applied because no further physical retest is available. README, Week 9 SDD
+and validation evidence now distinguish implemented features, partial user observations,
+unknown headset eye-buffer/frame-time values and unresolved comfort/quality gates. One
+combined read-only Editor query timed out; smaller queries completed. Git index was empty;
+no generated/secret/temp files were staged. Existing local changes were preserved for
+reviewed commit selection. No APK, commit or push; no full device/comfort acceptance.

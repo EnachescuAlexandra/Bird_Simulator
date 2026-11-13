@@ -5,13 +5,13 @@
 BirdLife Simulator is an educational simulation being developed as a Computer Science
 bachelor's thesis project. It aims to introduce bird habitats and environmental challenges
 through the perspective of a blackbird, combining habitat exploration with interactive learning.
-The technical foundation, editable woodland graybox, shared flight/ground movement, seated-first
-VR viewpoint improvements and one-food collection prototype are implemented. Feeding missions
-and educational gameplay remain planned.
+The Week 9 prototype implements a three-portion feeding mission, shared flight/ground movement,
+Quest seated lean/wingbeats/glide, a compact mission HUD and a dressed woodland graybox.
+Educational modules and higher-quality forest assets remain future work.
 
 ## Current Demo Videos
 
-These videos demonstrate the current state of the prototype (Week 3):
+These historical videos show the Week 3 prototype, before the Week 9 mission and visuals:
 
 - [Meta Quest demonstration](demos/video_Meta_week3.mp4)
 - [Android demonstration](demos/video_android_week3.mp4)
@@ -43,7 +43,7 @@ separate attribution; functional testing does not imply independent code review.
 
 The following are development goals, not implemented functionality:
 
-- Feeding missions, additional food portions and objectives beyond the one-food prototype.
+- Further missions and learning modules beyond the implemented three-portion feeding loop.
 - Environmental scenarios and educational feedback.
 
 ## Platforms & Technologies
@@ -57,47 +57,58 @@ The following are development goals, not implemented functionality:
 
 ## Current Development Status
 
-[Project Dashboard & Progress Tracker](docs/dashboard.html) — standalone HTML snapshot;
-[feature 002 tasks](specs/002-flight-system/tasks.md) remain authoritative.
-To view the dashboard locally, press **Ctrl+O in your browser** and select `docs/dashboard.html`.
-Opening it as a VS Code tab or a GitHub file shows the source instead of the rendered page.
+The [Week 9 specification](specs/004-week9-gameplay/spec.md),
+[plan](specs/004-week9-gameplay/plan.md) and [task/evidence ledger](specs/004-week9-gameplay/tasks.md)
+are authoritative for the current milestone. The [dashboard](docs/dashboard.html) is an older
+snapshot; earlier feature-002/003 records remain historical baselines.
 
-The technical foundation includes separate AndroidTouch and QuestStandalone build profiles,
-a shared smoke-test scene, isolated input/camera configurations and successful APK builds
-for both platforms. Basic device tests are user-reported: controller visibility, tracking and
-trigger interaction on Meta Quest 2, and AndroidTouch functionality on an Android 15 device.
+Implemented in the same `FlightPrototype.unity` scene:
 
-**The weekly IMR grayboxing assignment is complete.** The
-[Main Modules document](https://docs.google.com/document/d/1s0xvUugMEB8GFLSb5C0Golx6jKGv3lgCni7PzFzqHis/edit?tab=t.0)
-is finished. `FlightPrototype` contains a 60 × 60 m woodland with a 20 × 20 m clearing,
-obstacles, landmarks, a refuge and three feeding placeholders. A Unity Editor script generated
-the initial layout. The environment combines standard Unity primitives with genuine,
-procedurally generated, editable ProBuilder meshes: ground, clearing, refuge landing surface,
-stump, rock shelf, fallen log, boulder and standing stone landmark.
+- Automatic mission introduction, ground-only collection of three distinct food portions,
+  shared 0/3–3/3 progress, physical grounded return to refuge, completion and scene-free restart.
+  Return to Nest preserves progress and does not complete a return objective by teleporting.
+- Shared flight motor with separate keyboard, Android touch and Quest input adapters.
+  Quest positional lean and joystick coexist (active joystick has priority); two-controller
+  wingbeats and right trigger coexist without duplicate propulsion. Optional extended-arm
+  support reduces descent; relaxed-arm passive glide remains available.
+- Immediate bird-yaw following through XR Origin, independent tracked head pose, first/third
+  person and held-X recenter/lean calibration. Configurable comfort follow remains available.
+- Compact mission HUD, six-second introduction and VR Objective replay/completed-only guarded
+  Restart button. Quest Y and existing keyboard/touch restart controls remain separate from recovery.
+- Natural URP palette, confirmed trunk-base collision corrections, visual-only background
+  forest with single oval crowns, static clouded daytime sky, one warm sun and sparse
+  disableable leaf/mote effects. Playable area remains 60 x 60m with the same food/refuge anchors.
 
-The graybox was physically tested on Meta Quest 2. Flight, real two-controller wingbeat
-gestures and trigger fallback work on Quest; the Android APK launches and its basic touch
-flight controls work. These features go beyond the minimum grayboxing requirement.
-Untested multitouch, gesture/flight edge cases and VR comfort/performance remain open.
-The professor-requested prototype functionality and VR viewpoint improvements for this week's
-milestone are implemented: an explorable woodland-edge habitat with clearing, trees, obstacles,
-feeding locations and refuge; takeoff, controlled flight, wingbeats/gliding and landing; slow
-ground walking/steering with walking–flight transitions (T019); and a bird-relative VR anchor,
-first/third-person perspectives, gradual turn-follow, manual recenter and independent HMD
-tracking for seated-first interaction (T020). Feature 003 adds one reusable food collectible
-with automatic ground-only collection and visual feedback.
+**User-reported physical Quest 2 test (13 November 2026):** the latest APK's mission and most
+immersive controls generally appear functional. During seated lean the tracked HMD can move
+away from the small bird body in first person; tree/terrain/object edges also look pixelated.
+The tested APK hash/settings were not captured, so this is partial user evidence, not exhaustive
+acceptance of every current source setting. Earlier Android/simulator observations are recorded
+in the task ledger; no new physical Android result is inferred.
 
-Graybox, movement and food collection have Editor/XR Device Simulator testing as applicable.
-The latest Quest APK was built and launched, with physical viewpoint testing. Implementation
-completion does not imply full device acceptance: occasional yaw misalignment after large
-turns, possible tree collision gaps and controller visibility near ground level remain known
-issues. VR comfort, recovery and remaining Quest/Android checks are ongoing; airborne food
-rejection is still pending manual confirmation. See the [feature 002 tasks](specs/002-flight-system/tasks.md),
-[feature 003 evidence](specs/003-food-collection/tasks.md) and [AI disclosure](docs/ai-usage.md).
+**Submission limitations:** first-person body association during physical lean remains unresolved.
+Current view following preserves natural HMD translation instead of pinning the camera/body
+at every frame. Recenter restores the reference at that moment; it does not prevent subsequent
+physical translation. No last-minute XR/tracking/body-visibility change was applied without a
+repeat physical test. Use small seated movements or the existing joystick/third-person fallback
+as practical options; comfort is not certified.
 
-## Development Progress
+The current Quest profile uses `Mobile_RPAsset` / `Mobile_Renderer` (Forward), Render Scale **0.8**
+and MSAA **1 sample/off**, with no camera post-process AA. Camera dynamic resolution and Android
+OpenXR dynamic-resolution/foveation features are off. These are plausible causes of jagged
+silhouettes; actual headset eye-buffer dimensions and runtime frame times were not measured.
+No quality/performance settings were changed for submission. Details, future conservative A/B
+trials and remaining tests are in the [validation report](docs/foundation-validation.md).
 
-Only milestones supported by the project records are listed.
+Focused automated compilation-health, isolated behavior and scene/reference checks passed;
+these do not establish interactive simulator behavior, stereo readability, graphics quality,
+Quest frame rate or comfort. **T015 and physical acceptance remain open.** The final pass made
+no runtime/scene/render-setting changes and created no APK. No further physical test is
+available before submission; ship this as an implemented prototype with declared limitations.
+
+## Historical Development Progress
+
+These dated records describe earlier checkpoints; the current Week 9 milestone is summarized above.
 
 | Week | Verified progress |
 | --- | --- |
