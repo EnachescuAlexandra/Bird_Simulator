@@ -1,0 +1,113 @@
+{
+    "parameters": {
+        "seed": 19427,
+        "size": 150.0,
+        "rollingAmplitude": 2.799999952316284,
+        "wavelength": 45.0,
+        "boundaryHillHeight": 5.0,
+        "depressionDepth": 0.6499999761581421
+    },
+    "sourceScene": "Assets/Scenes/FlightPrototype.unity",
+    "sourceSceneHash": "825e6a5d363548797d48bd82d3bff93b",
+    "landmarks": [
+        {
+            "name": "LargeTreeLandmark",
+            "position": {
+                "x": -18.0,
+                "y": 0.0,
+                "z": 10.0
+            },
+            "euler": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "sourceId": "GlobalObjectId_V1-2-78e8c296706ce9043a8e26788c7e4e96-2072285942-0"
+        },
+        {
+            "name": "StandingStoneLandmark",
+            "position": {
+                "x": 18.0,
+                "y": 2.5,
+                "z": 17.0
+            },
+            "euler": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "sourceId": "GlobalObjectId_V1-2-78e8c296706ce9043a8e26788c7e4e96-722829181-0"
+        },
+        {
+            "name": "StartingRefuge",
+            "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -18.0
+            },
+            "euler": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "sourceId": "GlobalObjectId_V1-2-78e8c296706ce9043a8e26788c7e4e96-1707640765-0"
+        },
+        {
+            "name": "FutureBirdStart",
+            "position": {
+                "x": 0.0,
+                "y": 0.4000000059604645,
+                "z": -17.0
+            },
+            "euler": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "sourceId": "GlobalObjectId_V1-2-78e8c296706ce9043a8e26788c7e4e96-232007238-0"
+        },
+        {
+            "name": "FoodLocation_01",
+            "position": {
+                "x": -13.0,
+                "y": 0.0,
+                "z": -7.0
+            },
+            "euler": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "sourceId": "GlobalObjectId_V1-2-78e8c296706ce9043a8e26788c7e4e96-1622683591-0"
+        },
+        {
+            "name": "FoodLocation_02",
+            "position": {
+                "x": 12.0,
+                "y": 0.0,
+                "z": 13.0
+            },
+            "euler": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "sourceId": "GlobalObjectId_V1-2-78e8c296706ce9043a8e26788c7e4e96-864404951-0"
+        },
+        {
+            "name": "FoodLocation_03",
+            "position": {
+                "x": -9.0,
+                "y": 0.0,
+                "z": 20.0
+            },
+            "euler": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "sourceId": "GlobalObjectId_V1-2-78e8c296706ce9043a8e26788c7e4e96-989306676-0"
+        }
+    ],
+    "note": "Geometry preview only; no flight, mission or boundary controller. Flat mission footprint +/-30m; proposed advisory radius 50m, playable radius 60m. Background is decorative."
+}

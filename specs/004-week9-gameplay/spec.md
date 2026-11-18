@@ -93,3 +93,7 @@ Single-crown clarification (T030): the latest visual feedback supersedes T029's 
 ## Submission stabilization constraint — 2026-11-13
 
 The user reports a physical Quest 2 trial where mission/most immersive controls generally work, with first-person body separation during seated HMD translation and visibly jagged edges. This is partial user-reported evidence; T015 and physical acceptance remain open. No further physical test is available before submission. Therefore final stabilization is read-only diagnosis/isolated checks and documentation only: do not alter origin/tracking/body-follow behavior, MSAA/render scale/foveation, gameplay, scene or inputs. Record actual configured settings versus unknown runtime measurements and preserve all existing local changes. No APK, staging, commit or push.
+
+## Quest clarity follow-up — authorized 2026-11-18
+
+This increment supersedes the previous graphics freeze only for Quest render scale 1.0 and MSAA 2x. Use the existing Quest quality level and a separate copy of the current Mobile URP asset; preserve Mobile/AndroidTouch rendering and all existing local edits. Keep the Forward renderer, XR settings, dynamic resolution, foveation, post-processing, scenes, gameplay and HMD alignment unchanged. Acceptance requires valid persisted quality/renderer references and isolated Android configuration, followed by measured Quest 2 clarity/frame timing/comfort checks. Device acceptance remains pending; no APK, commit or push.

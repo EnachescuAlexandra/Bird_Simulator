@@ -9,6 +9,11 @@ namespace BirdLife.Flight
     {
         [SerializeField] private Transform refuge;
         [SerializeField] private Bounds flightBounds = new Bounds(new Vector3(0f, 6f, 0f), new Vector3(60f, 12f, 60f));
+        [Header("Optional circular woodland boundary")]
+        [SerializeField] private bool circularBoundary;
+        [SerializeField, Min(1f)] private float boundaryRadius = 60f;
+        [SerializeField, Min(0.1f)] private float boundarySoftWidth = 10f;
+        [SerializeField, Min(0.1f)] private float ceilingSoftWidth = 4f;
         [SerializeField] private FlightTuning tuning = new FlightTuning();
         [SerializeField] private float resetClearance = 0.005f;
 
@@ -66,11 +71,16 @@ namespace BirdLife.Flight
             Vector3 desired = dynamics.Velocity * deltaTime;
             bool wasDescending = dynamics.Velocity.y <= 0f;
             Bounds capsule = controller.bounds;
+            if (circularBoundary)
+                desired = WoodlandFlightBoundary.Soften(capsule, flightBounds, desired,
+                    boundaryRadius, boundarySoftWidth, ceilingSoftWidth);
             Vector3 minimum = flightBounds.min + capsule.extents;
             Vector3 maximum = flightBounds.max - capsule.extents;
             Vector3 target = capsule.center + desired;
             Vector3 clamped = new Vector3(Mathf.Clamp(target.x, minimum.x, maximum.x),
                 Mathf.Clamp(target.y, minimum.y, maximum.y), Mathf.Clamp(target.z, minimum.z, maximum.z));
+            if (circularBoundary)
+                clamped = WoodlandFlightBoundary.Contain(clamped, capsule, flightBounds, boundaryRadius);
             contactNormals.Clear();
             Vector3 before = transform.position;
             CollisionFlags flags = controller.Move(clamped - capsule.center); // One Move per motion frame.
@@ -78,8 +88,16 @@ namespace BirdLife.Flight
             ActualSpeed = ActualDisplacement.magnitude / deltaTime;
 
             foreach (Vector3 normal in contactNormals) dynamics.ClipVelocity(normal);
-            if (target.x != clamped.x) dynamics.ClipVelocity(target.x > clamped.x ? Vector3.left : Vector3.right);
-            if (target.z != clamped.z) dynamics.ClipVelocity(target.z > clamped.z ? Vector3.back : Vector3.forward);
+            if (circularBoundary)
+            {
+                Vector3 correction = clamped - target; correction.y = 0f;
+                if (correction.sqrMagnitude > 0.00000001f) dynamics.ClipVelocity(correction.normalized);
+            }
+            else
+            {
+                if (target.x != clamped.x) dynamics.ClipVelocity(target.x > clamped.x ? Vector3.left : Vector3.right);
+                if (target.z != clamped.z) dynamics.ClipVelocity(target.z > clamped.z ? Vector3.back : Vector3.forward);
+            }
             if (target.y != clamped.y)
             {
                 bool below = target.y < clamped.y;
@@ -99,6 +117,9 @@ namespace BirdLife.Flight
             Vector3 extents = new Vector3(controller.radius, controller.height * 0.5f, controller.radius);
             if (!flightBounds.Contains(center - extents) || !flightBounds.Contains(center + extents))
             { Fail("Refuge capsule is outside flight bounds."); return; }
+            if (circularBoundary && new Vector2(center.x - flightBounds.center.x,
+                center.z - flightBounds.center.z).magnitude + controller.radius > boundaryRadius)
+            { Fail("Refuge capsule is outside the circular boundary."); return; }
 
             Physics.SyncTransforms();
             Vector3 halfSegment = Vector3.up * (controller.height * 0.5f - controller.radius);
@@ -124,7 +145,9 @@ namespace BirdLife.Flight
             && Finite(flightBounds.center) && Finite(flightBounds.size) && Finite(refuge.position)
             && Finite(transform.position) && FlightTuning.Finite(resetClearance)
             && flightBounds.size.x > controller.radius * 2f
-            && flightBounds.size.y > controller.height && flightBounds.size.z > controller.radius * 2f;
+            && flightBounds.size.y > controller.height && flightBounds.size.z > controller.radius * 2f
+            && (!circularBoundary || WoodlandFlightBoundary.IsValid(flightBounds, boundaryRadius,
+                boundarySoftWidth, ceilingSoftWidth, controller.radius));
 
         private static bool Finite(Vector3 value) => FlightTuning.Finite(value.x)
             && FlightTuning.Finite(value.y) && FlightTuning.Finite(value.z);

@@ -45,6 +45,8 @@ namespace BirdLife.Flight
 
         // FoundationMode uses this to leave flight placement to this component.
         public XROrigin Origin => origin;
+        public Transform Bird => bird;
+        public bool IsFollowingFirstPerson => following && perspective == Perspective.FirstPerson;
         // Explicit held-X recenter is also the existing seated-neutral calibration gesture.
         public event System.Action Recentered;
 

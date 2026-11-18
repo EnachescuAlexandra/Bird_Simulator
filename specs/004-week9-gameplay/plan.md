@@ -5,6 +5,8 @@
 
 ## Summary
 
+Quest clarity follow-up (2026-11-18): reuse the existing `Meta Quest (Build Profile)` quality level, clone the working-tree `Mobile_RPAsset` to `Quest_RPAsset`, change only scale 0.8→1.0 and MSAA 1→2, and point only the Quest level to the new asset. Share the unchanged Forward `Mobile_Renderer`; retain the Mobile level and both build profiles. Verify live effective pipelines, persisted GUIDs and protected-file hashes. Record rollback and device A/B procedure in `docs/quest-rendering-clarity.md`; physical acceptance remains pending.
+
 UI-only follow-up to T006–T008: reuse MissionFeedback and the same canvas/text for a timed introduction and compact persistent objective/progress. Non-XR switches that canvas to screen-space overlay/top-left with a CanvasScaler; VR now uses the same small world-space panel with bounded peripheral relocation when it leaves the camera viewing region and a VR-only depth-independent text material (T023 supersedes T022 placement); it is not continuously rotation-locked or parented to the HMD. Style the existing recovery/restart buttons without changing OnScreenButton paths/callbacks or FoodMission. See T022 in tasks.md; manual Play and physical readability remain pending.
 
 Deliver the complete loop, required immersive flight/viewpoint, then readability improvements in the same FlightPrototype. Integrate and verify each small stage before changing another system. Do not rerun the one-time FlightGrayboxBuilder or create a parallel motor/level.

@@ -7,6 +7,7 @@ using UnityEngine.XR;
 namespace BirdLife.Flight
 {
     // Interprets tracking-local lean and stable arm posture, never movement or propulsion.
+    [DefaultExecutionOrder(200)] // After motor and VRViewpoint placement, before rendering.
     public sealed class QuestFlightPosture : MonoBehaviour
     {
         [SerializeField] private VRViewpoint viewpoint;
@@ -19,6 +20,10 @@ namespace BirdLife.Flight
         [SerializeField, Min(0.01f)] private float maximumSampleGap = 0.2f;
         [SerializeField, Min(0.01f)] private float maximumSampleDistance = 0.15f;
         [SerializeField, Min(0.01f)] private float maximumNeutralDistance = 0.35f;
+        [Header("First-person visual alignment")]
+        [SerializeField] private bool visualAlignmentEnabled = true;
+        [SerializeField, Min(0f)] private float maximumVisualOffset = 0.18f;
+        [SerializeField, Min(0.01f)] private float visualSmoothing = 12f;
         [Header("Extended-arm glide")]
         [SerializeField, Min(0.01f)] private float enterArmSpan = 0.9f;
         [SerializeField, Min(0.01f)] private float exitArmSpan = 0.75f;
@@ -39,6 +44,52 @@ namespace BirdLife.Flight
         private Vector3 previousLeft, previousRight;
         private float previousArmTime, stableArmTime, glideSuppressedUntil;
         private bool hasArmSample;
+        private Transform birdVisual;
+        private Vector3 originalVisualPosition;
+        private float visualOffset;
+
+        private void Awake()
+        {
+            // The existing prefab has one Visual child; never move the motor or its collider.
+            if (viewpoint && viewpoint.Bird) birdVisual = viewpoint.Bird.Find("Visual");
+            if (birdVisual) originalVisualPosition = birdVisual.localPosition;
+        }
+
+        private void LateUpdate()
+        {
+            if (!birdVisual || !viewpoint) return;
+            if (!visualAlignmentEnabled || !viewpoint.IsFollowingFirstPerson)
+            {
+                RestoreVisual();
+                return;
+            }
+
+            float target = 0f;
+            if (IsCalibrated && viewpoint.Origin && viewpoint.Origin.Camera
+                && ReadHead(out var head, out var position, out _) && head == calibratedHead
+                && Finite(maximumVisualOffset) && maximumVisualOffset >= 0f
+                && (position - neutralPosition).magnitude <= maximumNeutralDistance)
+            {
+                // Device positions are tracking-space vectors; the camera parent maps them to world.
+                // Project in the visual parent's coordinates, independent of head orientation.
+                Transform trackingSpace = viewpoint.Origin.Camera.transform.parent;
+                if (trackingSpace && birdVisual.parent)
+                {
+                    Vector3 worldDelta = trackingSpace.TransformVector(position - neutralPosition);
+                    target = Mathf.Clamp(birdVisual.parent.InverseTransformVector(worldDelta).x,
+                        -maximumVisualOffset, maximumVisualOffset);
+                }
+            }
+            float rate = Finite(visualSmoothing) ? Mathf.Max(0.01f, visualSmoothing) : 12f;
+            visualOffset = Mathf.Lerp(visualOffset, target, 1f - Mathf.Exp(-rate * Mathf.Min(Time.unscaledDeltaTime, 0.05f)));
+            birdVisual.localPosition = originalVisualPosition + Vector3.right * visualOffset;
+        }
+
+        private void RestoreVisual()
+        {
+            if (birdVisual) birdVisual.localPosition = originalVisualPosition;
+            visualOffset = 0f;
+        }
 
         private void OnEnable()
         {
@@ -51,6 +102,7 @@ namespace BirdLife.Flight
 
         private void OnDisable()
         {
+            RestoreVisual();
             if (viewpoint) viewpoint.Recentered -= CalibrateNeutral;
             foreach (var subsystem in subsystems) subsystem.trackingOriginUpdated -= OnOriginUpdated;
             subsystems.Clear();
