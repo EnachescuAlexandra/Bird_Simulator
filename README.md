@@ -4,6 +4,22 @@ BirdLife Simulator is a university project exploring bird habitats through the p
 
 **Author:** Alexandra-Maria Enăchescu · Group 3E1, Faculty of Computer Science, Alexandru Ioan Cuza University of Iași
 
+## Week 9 — gameplay demonstrations and progress
+
+**[Watch the Week 9 gameplay recordings on Google Drive](https://drive.google.com/drive/folders/1Cb0nNx7krHu70sFa-SWQNlP1ESsbcQLz)**
+
+The folder was supplied by the author for the Week 9 evaluation. Its contents and sharing permissions have not been independently verified; check access before the presentation.
+
+The Week 9 milestone builds on the earlier flight prototype with:
+
+- A feeding mission: collect three portions, return on the ground to the refuge, complete the objective and restart.
+- An objective and progress HUD, including completion feedback.
+- An integrated woodland habitat with editable terrain, Skog vegetation, rocks and gameplay collision surfaces.
+- Quest flight interaction with controller wingbeats, lean and joystick steering, perspective switching and recentering.
+- A subsequent Quest viewpoint alignment correction, supported by isolated Editor checks; physical retesting remains pending.
+
+The reported Quest mission test predates that last alignment correction. Current Android mission testing and full Quest comfort and performance validation remain pending.
+
 ## Prototype
 
 The current implementation includes:
@@ -28,7 +44,7 @@ A local Editor log records OpenXR `MetaQuestFeature Android` policy mismatch fai
 - [Week 3 — Meta Quest](demos/video_Meta_week3.mp4)
 - [Week 3 — Android](demos/video_android_week3.mp4)
 
-These videos show an earlier prototype, before the current mission and woodland integration. A Week 9 recording has not yet been added to the repository.
+These videos show an earlier prototype, before the current mission and woodland integration. The Week 9 recordings are linked above and hosted externally; they have not been added to this repository.
 
 ## Architecture and technology
 
