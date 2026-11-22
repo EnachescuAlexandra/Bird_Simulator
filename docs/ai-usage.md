@@ -1,5 +1,39 @@
 # Public AI assistance disclosure
 
+## Current project summary
+
+OpenAI Codex assisted the student with project planning, implementation and review, using
+repository inspection, command-line tools and Unity Editor/CLI workflows. The student set
+the concept and constraints, selected and authorized stages, supplied and assessed assets,
+made project decisions, and performed the reported physical-device tests. Codex-generated
+or edited work is not presented as entirely handwritten, and a complete independent human
+line-by-line code review is not claimed. The detailed entries below retain their original
+dates and scope; later evidence can supersede an earlier pending status.
+
+| Area | Documented AI assistance and human role |
+| --- | --- |
+| Unity setup | Codex assisted with package and profile setup, foundation scene wiring, build guards and verification records. The student performed manual Quest OpenXR setup and device operation; not every serialized setting has established authorship. |
+| Flight and input | Codex drafted and edited shared movement, ground locomotion, separate Quest/touch/keyboard adapters and controller wingbeat handling. The student directed the shared-motor design and reported Editor and device observations. |
+| VR interaction | Codex implemented and investigated seated lean, controller/trigger input, first/third-person viewpoints, recentering and later head/body alignment and heading-follow corrections. Physical Quest feedback came from the student; the latest correction still needs physical acceptance. |
+| Mission and UI | Codex helped implement food collection, mission state, grounded refuge completion, restart and feedback, with scene wiring and focused checks. The student confirmed earlier Editor collection and later reported a complete Quest mission loop. |
+| Woodland | Codex assisted with scene integration, habitat authoring, collision cleanup and targeted verification. The student supplied the Skog package and approved the relevant scope and visual direction. Initial foundation smoke geometry was manually created by the student; no unverified manual authorship of the imported models is asserted. |
+| Debugging and documentation | Codex inspected reported problems, proposed or implemented scoped fixes and maintained specifications, test ledgers, README and attribution. The student supplied requirements and observations; review and attribution remain the student's responsibility. |
+| Git workflow | Codex inspected changes and prepared requested documentation and commits. For a rejected push, it inspected commit metadata, ran a scoped Gitleaks scan and, following explicit authorization, corrected three unpublished commit identities and performed a normal push. A scoped scan does not establish that the repository is free of all secrets. |
+
+The recorded review process combines source/scene inspection, compilation, isolated Editor
+assertions, reference and collision checks, and student-reported Editor or physical-device
+observations. These have different scopes: simulated poses and programmatic mission checks
+do not prove physical controller behavior, stereo readability, sustained performance or VR
+comfort. The student reported a complete Quest 2 food/refuge/restart loop before the latest
+viewpoint correction; the correction's physical acceptance and current Android multitouch
+and mission regression remain pending. See [woodland integration](../specs/005-woodland-terrain/final-integration.md),
+[Week 9 tasks](../specs/004-week9-gameplay/tasks.md) and [validation](foundation-validation.md).
+
+The available disclosure and selected excerpts identify Codex; they do not establish a
+separate contribution by another AI tool. No prompts, device results or authorship
+percentages are reconstructed. Unity/XRI samples and Skog retain separate provenance as
+described in [third-party assets](third-party-assets.md).
+
 ## Week 9 planning — 2026-11-13
 
 Focused placeholder refinement: Codex adjusted only 96 existing background-tree visual
