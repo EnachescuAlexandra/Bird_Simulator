@@ -63,3 +63,19 @@ Manual pending: human terrain/clearings/horizon approval, detailed boundary/ceil
 - [ ] T027 Separately diagnose/authorize and validate the smallest reversible VR yaw-follow/body-alignment correction; test physical turning, leaning, neutral return, recenter, tracking recovery, perspective switching and restart on Quest. No correction is included in this milestone.
 
 T024 remains open: the reported functional headset run does not complete boundary/comfort/performance coverage or Android physical acceptance.
+
+
+## Quest alignment stabilization - 2026-11-20
+
+- [x] T028 Resume partial edits; implement calibration-independent HMD-to-view-anchor bird-local lateral correction, retain 0.18m/12s^-1, one smoothing integration with before-render target refresh and existing transform restoration. Disable only the main-scene automatic yaw-follow flag; preserve lean steering/stick priority and all other systems. Unity compilation and 543 isolated production-path regression assertions passed; details and repeatable snippet in final-integration.md.
+- [ ] T029 Physical Quest regression of lean/turn/neutral return, independent looking/physical turning, X recenter, B switching, reset/restart and tracking recovery. Assess the no-yaw-follow tradeoff and rendering-phase jitter/comfort before presentation.
+
+T027's implementation proposal is now realized by T028; its device-acceptance portion remains open as T029. T024 and Android physical validation remain open.
+
+
+## Restore original heading-follow with corrected anchor pivot - 2026-11-20
+
+- [x] T030 Restore main-scene automatic yaw-follow and correct XR Origin pivot to the neutral viewpoint anchor in both perspectives. Preserve calibration-independent lateral compensation, 0.18m limit, single smoothing integration, tracked local pose, lean steering/stick priority and explicit recenter. Speed-limit recovery after discontinuity/suspend. Compilation and 6,361 isolated assertions passed, including old-pivot negative control and 16 quarter-turns/960 steering ticks.
+- [ ] T031 Physical Quest acceptance of restored heading-follow, 15cm lean/90deg/neutral sequence, repeated turns, joystick/lean priority, independent looking, B/X, reset/restart/tracking recovery, stereo jitter and comfort.
+
+The no-yaw-follow experiment in T028 is superseded by T030. T029/T027 physical acceptance is consolidated in T031; prior device results do not accept this new viewpoint change.

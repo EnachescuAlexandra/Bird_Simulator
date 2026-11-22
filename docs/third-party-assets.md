@@ -1,6 +1,8 @@
 # Third-party sources and licenses
 
-Updated 2026-10-25. No external bird model or forest environment has been introduced.
+The 2026-10-25 entries below document the foundation checkpoint. The current woodland
+includes the externally supplied Skog package described in the later entry below; the bird
+remains a project-authored placeholder.
 
 | Material | Author / source | Version and license evidence | Use |
 | --- | --- | --- | --- |
@@ -52,3 +54,15 @@ this documented finding. No exception/configuration change was made during this 
 ## Feature 002 procedural placeholders — 2026-10-30
 
 Woodland graybox and MockBlackbird are project-authored Unity primitive/ProBuilder 6.1.4 geometry and plain project materials, authored with Codex/Editor assistance. No external bird, vegetation, texture, sound or font was imported for this milestone. Existing Unity/XRI/Input System/ProBuilder package and sample provenance continues to apply. The dashboard uses system fonts and inline CSS/JavaScript with no external assets/dependencies. This provenance note does not assert independent license clearance.
+
+## Skog woodland assets — current prototype
+
+The user supplied the Skog v1.0 vegetation package, including trees, shrubs, plants and
+rocks, under `BirdLifeSimulator/Assets/Skog/`. Its local guides
+`Documentation/SkogGettingStarted.pdf` and `Documentation/SkogShaderGuide.pdf` credit
+Emily Cornell (2025). The habitat composition, terrain integration and gameplay landmarks
+are project work; the Skog source meshes, materials and prefabs are third-party assets.
+The local guides do not establish a separate license text or acquisition URL. Retain and
+verify the acquisition and license record before external distribution; no license or
+permission is inferred from the package being described as free. See the
+[integration record](../specs/005-woodland-terrain/skog-integration.md).

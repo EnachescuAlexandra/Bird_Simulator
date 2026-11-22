@@ -94,3 +94,9 @@ T030 simplifies CrownLower through centered oval scaling/yaw and disables CrownU
 ## Final submission pass T031
 
 Freeze runtime, scene and graphics behavior because no pre-submission Quest retest is possible. Inspect camera/posture responsibility boundaries and rendering configuration, reproduce translation association in a disposable preview, verify scene bindings/compilation health and Git/meta hygiene, update README/current evidence/AI attribution. See docs/foundation-validation.md for the inspected baseline and deferred conservative graphics experiment. Documentation completion is not T015/T019/T020 device acceptance; retain T021 final human/reproduction review as pending where not executed.
+
+
+Quest stabilization follow-up (2026-11-20): retain shared motor/inputs and explicit recenter; separate visual alignment from lean calibration, measure actual HMD-to-observation-anchor error in bird-local coordinates, keep 0.18m lateral limit, refresh before rendering without duplicate smoothing, and disable only main-scene automatic yaw-follow as a reversible comfort experiment. Implementation/543 isolated assertions and physical acceptance checklist: `../005-woodland-terrain/final-integration.md`, Quest alignment stabilization section. Physical device acceptance remains pending.
+
+
+Restored Quest heading-follow (2026-11-20): the temporary no-yaw-follow experiment above is superseded. Preserve automatic bird-heading follow in both perspectives by rotating XR Origin about the neutral observation anchor, preserving tracked camera local pose and physical lean displacement. Retain independent visual compensation and ease recovery after discontinuities/suspend. Compile/6,361 isolated assertions passed; Quest physical acceptance remains pending. See feature-005 final-integration.md, Restored heading-follow section and T030/T031.

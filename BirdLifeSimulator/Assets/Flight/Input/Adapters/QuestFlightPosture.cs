@@ -47,6 +47,8 @@ namespace BirdLife.Flight
         private Transform birdVisual;
         private Vector3 originalVisualPosition;
         private float visualOffset;
+        private int visualFrame = -1;
+        private float frameStartOffset, frameBlend;
 
         private void Awake()
         {
@@ -57,6 +59,16 @@ namespace BirdLife.Flight
 
         private void LateUpdate()
         {
+            ApplyVisualAlignment();
+        }
+
+        // TrackedPoseDriver updates again before rendering. Re-evaluate the target, but
+        // reuse this frame's smoothing step rather than integrating it a second time.
+        [BeforeRenderOrder(100)]
+        private void BeforeRender() => ApplyVisualAlignment();
+
+        private void ApplyVisualAlignment()
+        {
             if (!birdVisual || !viewpoint) return;
             if (!visualAlignmentEnabled || !viewpoint.IsFollowingFirstPerson)
             {
@@ -65,23 +77,27 @@ namespace BirdLife.Flight
             }
 
             float target = 0f;
-            if (IsCalibrated && viewpoint.Origin && viewpoint.Origin.Camera
-                && ReadHead(out var head, out var position, out _) && head == calibratedHead
-                && Finite(maximumVisualOffset) && maximumVisualOffset >= 0f
-                && (position - neutralPosition).magnitude <= maximumNeutralDistance)
+            if (viewpoint.Origin && viewpoint.Origin.Camera
+                && ReadHead(out _, out _, out _)
+                && Finite(maximumVisualOffset) && maximumVisualOffset >= 0f)
             {
-                // Device positions are tracking-space vectors; the camera parent maps them to world.
-                // Project in the visual parent's coordinates, independent of head orientation.
-                Transform trackingSpace = viewpoint.Origin.Camera.transform.parent;
-                if (trackingSpace && birdVisual.parent)
+                // Absolute head-to-anchor error; neither lean calibration nor head rotation
+                // defines this frame. Never measure against the already-offset Visual.
+                if (birdVisual.parent)
                 {
-                    Vector3 worldDelta = trackingSpace.TransformVector(position - neutralPosition);
-                    target = Mathf.Clamp(birdVisual.parent.InverseTransformVector(worldDelta).x,
-                        -maximumVisualOffset, maximumVisualOffset);
+                    Vector3 worldDelta = viewpoint.Origin.Camera.transform.position - viewpoint.ViewAnchorPosition;
+                    float lateral = birdVisual.parent.InverseTransformVector(worldDelta).x;
+                    if (Finite(lateral)) target = Mathf.Clamp(lateral, -maximumVisualOffset, maximumVisualOffset);
                 }
             }
-            float rate = Finite(visualSmoothing) ? Mathf.Max(0.01f, visualSmoothing) : 12f;
-            visualOffset = Mathf.Lerp(visualOffset, target, 1f - Mathf.Exp(-rate * Mathf.Min(Time.unscaledDeltaTime, 0.05f)));
+            if (visualFrame != Time.frameCount)
+            {
+                visualFrame = Time.frameCount;
+                frameStartOffset = visualOffset;
+                float rate = Finite(visualSmoothing) ? Mathf.Max(0.01f, visualSmoothing) : 12f;
+                frameBlend = 1f - Mathf.Exp(-rate * Mathf.Min(Time.unscaledDeltaTime, 0.05f));
+            }
+            visualOffset = Mathf.Lerp(frameStartOffset, target, frameBlend);
             birdVisual.localPosition = originalVisualPosition + Vector3.right * visualOffset;
         }
 
@@ -89,10 +105,12 @@ namespace BirdLife.Flight
         {
             if (birdVisual) birdVisual.localPosition = originalVisualPosition;
             visualOffset = 0f;
+            visualFrame = -1;
         }
 
         private void OnEnable()
         {
+            Application.onBeforeRender += BeforeRender;
             InvalidateCalibration();
             if (viewpoint) viewpoint.Recentered += CalibrateNeutral;
             SubsystemManager.GetSubsystems(subsystems);
@@ -102,6 +120,7 @@ namespace BirdLife.Flight
 
         private void OnDisable()
         {
+            Application.onBeforeRender -= BeforeRender;
             RestoreVisual();
             if (viewpoint) viewpoint.Recentered -= CalibrateNeutral;
             foreach (var subsystem in subsystems) subsystem.trackingOriginUpdated -= OnOriginUpdated;
