@@ -6,7 +6,7 @@ BirdLife Simulator is a university project exploring bird habitats through the p
 
 ## Week 9 — gameplay demonstrations and progress
 
-**[Watch the Week 9 gameplay recordings on Google Drive](https://drive.google.com/drive/folders/1Cb0nNx7krHu70sFa-SWQNlP1ESsbcQLz)**
+**[Watch the Week 9 gameplay recordings on Google Drive](https://drive.google.com/drive/folders/1AuVQAdSvT0b8H74Cma8exRmAb-1h6rgX)**
 
 The folder was supplied by the author for the Week 9 evaluation. Its contents and sharing permissions have not been independently verified; check access before the presentation.
 
