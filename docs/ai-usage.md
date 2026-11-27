@@ -263,3 +263,29 @@ unknown headset eye-buffer/frame-time values and unresolved comfort/quality gate
 combined read-only Editor query timed out; smaller queries completed. Git index was empty;
 no generated/secret/temp files were staged. Existing local changes were preserved for
 reviewed commit selection. No APK, commit or push; no full device/comfort acceptance.
+
+## Week 9 intermediate checkpoint — gameplay, food and presentation
+
+The student defined the modes, interaction and safety requirements, made design decisions,
+created the preliminary blackbird model and the animated earthworm in Blender, supplied
+the blackbird recording, and reported manual Editor testing of the working application,
+dynamic food distribution and earthworm animation. Codex assisted with SDD records, the
+menu and session implementation, UI separation and input gating, food selection and
+placement, presentation and audio integration, scene work through Unity Pipeline, and
+focused inspection and tests. The student retains authorship of the original Blender
+assets; Codex assistance with Unity integration does not imply authorship of their models.
+
+Following the student's report of visual issues, Codex compared temporary Unity renders,
+identified overlapping shoulder-coverts and tail-base meshes, and saved reversible 75%
+scale adjustments on those scene instances. It modified the first-person presentation
+component to reposition the visual model and beak while excluding obstructing mesh
+renderers, without intentionally changing the tracked camera, motor or HMD compensation.
+Unity recompile reported no errors, but Pipeline reloaded before Play Mode verification;
+these changes need visual and physical-device acceptance. Neither the FBX geometry nor
+the user's existing placeholder fallback was intentionally overwritten.
+
+At this checkpoint Codex reviewed repository changes, metadata and attribution, and
+updated the README and existing Feature 006/007 records. The student confirmed the
+academic label as Week 9. Earlier device reports do not validate this new source state.
+No new APK, commit, push, runtime change or scene edit was made during this documentation
+checkpoint.

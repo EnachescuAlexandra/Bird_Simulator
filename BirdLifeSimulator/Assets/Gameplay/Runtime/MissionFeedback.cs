@@ -37,12 +37,31 @@ namespace BirdLife.Gameplay
         private Camera layoutCamera;
         private bool vrLayout;
         private bool vrPlacementReady;
+        private bool menuObscured;
         private Vector3 previousCameraPosition;
         private Material nonVRTextMaterial;
         private readonly Vector3[] panelCorners = new Vector3[4];
         private readonly HashSet<int> uiHoverPointers = new HashSet<int>();
         private readonly Dictionary<int, float> restartHoverPointers = new Dictionary<int, float>();
         private int restartPressedPointer = int.MinValue;
+
+        // Session hides mission presentation without destroying or rewiring its scene objects.
+        public void SetPresentationVisible(bool visible)
+        {
+            if (!visible) ClearUIHover();
+            enabled = visible;
+            if (progressCanvas) progressCanvas.enabled = visible && !menuObscured;
+            if (vrRaycaster) vrRaycaster.enabled = visible && !menuObscured && vrLayout;
+        }
+
+        // Pause hides the HUD without restarting its introduction or mission subscription.
+        public void SetMenuObscured(bool obscured)
+        {
+            menuObscured = obscured;
+            if (obscured) ClearUIHover();
+            if (progressCanvas) progressCanvas.enabled = isActiveAndEnabled && !obscured;
+            if (vrRaycaster) vrRaycaster.enabled = isActiveAndEnabled && !obscured && vrLayout;
+        }
 
         private void Awake()
         {
@@ -229,7 +248,7 @@ namespace BirdLife.Gameplay
             textRect.localRotation = Quaternion.identity;
             progressCanvas.renderMode = vrLayout ? RenderMode.WorldSpace : RenderMode.ScreenSpaceOverlay;
             progressCanvas.worldCamera = vrLayout ? layoutCamera : null;
-            if (vrRaycaster) vrRaycaster.enabled = vrLayout;
+            if (vrRaycaster) vrRaycaster.enabled = vrLayout && !menuObscured;
             progressText.material = vrLayout && vrTextMaterial ? vrTextMaterial : nonVRTextMaterial;
             vrPlacementReady = false;
             progressText.alignment = TextAnchor.UpperLeft;

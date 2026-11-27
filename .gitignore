@@ -86,3 +86,8 @@ id_ed25519
 
 # Private learning notes and local audit evidence; public docs remain tracked.
 /local-notes/
+
+# Retain the focused selector test project, not generated .NET outputs.
+!/tests/FoodSpawnSelection/FoodSpawnSelection.csproj
+/tests/FoodSpawnSelection/bin/
+/tests/FoodSpawnSelection/obj/

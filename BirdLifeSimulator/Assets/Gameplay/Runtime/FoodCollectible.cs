@@ -15,6 +15,13 @@ namespace BirdLife.Gameplay
         [SerializeField, Tooltip("The shared MissionFeedback owns presentation instead of the standalone 1/1 message.")]
         private bool missionOwnsFeedback;
         private CharacterController controller;
+        private Vector3 interactionPosition;
+        private Vector3 visualOffset;
+        private bool available = true;
+        public bool Available => available;
+        public Vector3 InteractionPosition => interactionPosition;
+        public float InteractionRadius => interactionRadius;
+        public BirdMotor Bird => bird;
         public bool IsCollected { get; private set; }
         public event Action<FoodCollectible> Collected;
 
@@ -31,15 +38,30 @@ namespace BirdLife.Gameplay
                 enabled = false;
                 return;
             }
+            interactionPosition = transform.position;
+            visualOffset = foodVisual.transform.position - interactionPosition;
             UpdateStandaloneFeedback();
+        }
+
+        // Only presentation and the proximity target move; the scene anchor and HUD stay put.
+        public void SetInteractionPosition(Vector3 position)
+        {
+            interactionPosition = position;
+            if (foodVisual) foodVisual.transform.position = position + visualOffset;
+        }
+
+        public void SetAvailable(bool value)
+        {
+            available = value;
+            if (foodVisual) foodVisual.SetActive(value && !IsCollected);
         }
 
         private void LateUpdate()
         {
             // BirdMotor has already resolved this frame's movement and contacts in Update.
-            if (!IsCollected && bird.isActiveAndEnabled && controller.enabled
+            if (available && !IsCollected && bird.isActiveAndEnabled && controller.enabled
                 && controller.isGrounded && !bird.IsFlying
-                && (bird.transform.position - transform.position).sqrMagnitude <= interactionRadius * interactionRadius)
+                && (bird.transform.position - interactionPosition).sqrMagnitude <= interactionRadius * interactionRadius)
             {
                 IsCollected = true; // Set before side effects: re-entry cannot collect this portion again.
                 foodVisual.SetActive(false);
@@ -57,7 +79,7 @@ namespace BirdLife.Gameplay
         public void ResetCollection()
         {
             IsCollected = false;
-            if (foodVisual) foodVisual.SetActive(true);
+            if (foodVisual) foodVisual.SetActive(available);
             UpdateStandaloneFeedback();
         }
 

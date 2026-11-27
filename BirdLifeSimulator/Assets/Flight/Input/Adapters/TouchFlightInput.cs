@@ -17,6 +17,16 @@ namespace BirdLife.Flight
         private InputActionMap touch;
         private InputAction move, wingbeat, reset, restart;
         private bool wingbeatArmed, resetArmed, restartArmed;
+        private bool gameplayInputAllowed = true;
+
+        // The session can hide touch UI even when this adapter was already disabled.
+        public void SetGameplayInputAllowed(bool allowed)
+        {
+            gameplayInputAllowed = allowed;
+            if (allowed) return;
+            StopInput();
+            if (controlsCanvas && controlsCanvas.activeSelf) controlsCanvas.SetActive(false);
+        }
 
         private void Awake()
         {
@@ -37,7 +47,7 @@ namespace BirdLife.Flight
         private void Update()
         {
             if (touch == null) return;
-            bool useTouch = nonVRCamera.activeInHierarchy
+            bool useTouch = gameplayInputAllowed && nonVRCamera.activeInHierarchy
                 && !(Application.isEditor && keyboardInput.isActiveAndEnabled);
             if (controlsCanvas.activeSelf != useTouch) controlsCanvas.SetActive(useTouch);
             if (!useTouch || !Application.isFocused || !motor.isActiveAndEnabled)

@@ -13,6 +13,7 @@ namespace BirdLife.Gameplay
         [SerializeField] private FoodCollectible[] portions = new FoodCollectible[3];
         [SerializeField, Min(1)] private int requiredFoodCount = 3;
         [SerializeField] private BirdMotor bird;
+        [SerializeField] private FoodDistribution distribution; // Optional until Feature 007 is installed.
         [SerializeField] private Transform refuge;
         [SerializeField, Min(0.01f)] private float arrivalRadius = 0.55f;
         private CharacterController controller;
@@ -93,17 +94,29 @@ namespace BirdLife.Gameplay
         }
 
         // Platform adapter UnityEvents call this operation. No scene/app reload.
-        public void RestartMission()
+        public void RestartMission() => TryRestartMission(true);
+
+        // Feature 006 also resets on entering Free Exploration and returning to menu;
+        // those transitions must not choose or consume a food distribution.
+        public bool TryRestartMission(bool distributeFood)
         {
-            if (!isActiveAndEnabled || !bird || !bird.isActiveAndEnabled || !controller.enabled) return;
+            if (!isActiveAndEnabled || !bird || !bird.isActiveAndEnabled || !controller || !controller.enabled) return false;
+            Vector3[] positions = null; int[] ids = null;
+            if (distributeFood && distribution && !distribution.TryPrepare(requiredFoodCount, out positions, out ids))
+            {
+                Debug.LogError("Food mission cannot start: fewer than three safe feeding locations and no valid fallback.", this);
+                return false;
+            }
             bird.ResetToRefuge();
-            if (!bird.isActiveAndEnabled) return; // Retain progress if refuge placement fails.
+            if (!bird.isActiveAndEnabled) return false;
+            if (positions != null) distribution.Apply(positions, ids);
             foreach (var portion in portions) portion.ResetCollection();
             CollectedCount = 0;
             State = MissionState.Collecting;
             returnApproachArmed = ReturnRequiresReentry = false;
             previousBirdPosition = bird.transform.position;
             ProgressChanged?.Invoke();
+            return true;
         }
 
         private void Fail()

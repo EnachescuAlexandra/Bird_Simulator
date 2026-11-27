@@ -1,8 +1,7 @@
 # Third-party sources and licenses
 
 The 2026-10-25 entries below document the foundation checkpoint. The current woodland
-includes the externally supplied Skog package described in the later entry below; the bird
-remains a project-authored placeholder.
+includes the externally supplied Skog package described in the later entry below; the preliminary bird is a project-authored Blender asset.
 
 | Material | Author / source | Version and license evidence | Use |
 | --- | --- | --- | --- |
@@ -66,3 +65,11 @@ The local guides do not establish a separate license text or acquisition URL. Re
 verify the acquisition and license record before external distribution; no license or
 permission is inferred from the package being described as free. See the
 [integration record](../specs/005-woodland-terrain/skog-integration.md).
+
+## Blackbird (isolated) - woodland ambience
+
+**Blackbird (isolated)**, by **richwise**, [Freesound sound 811988](https://freesound.org/people/richwise/sounds/811988/). The original source page was checked on 2026-11-27 and identifies the sound as **Creative Commons 0 (CC0)**. The file supplied for this project is `BirdLifeSimulator/Assets/Bird/Audio/811988__richwise__blackbird-isolated.wav`; the original is 58.875 seconds, stereo, 48 kHz, 24-bit. Unity imports it as mono Vorbis compressed in memory for spatial playback on Android and Quest. The original recording remains unchanged. Credit is retained as project attribution although the listed CC0 dedication does not require attribution. This is a source-record check, not an independent audit of the uploader's rights.
+
+The preliminary blackbird model `BirdLifeSimulator/Assets/Bird/Models/blackbird_static_v1_CLEAN.fbx` is the student's original Blender-created work, not a third-party asset. It is a static preliminary model with no added rig or animation.
+
+The animated earthworm `BirdLifeSimulator/Assets/Gameplay/Food/Models/earthworm_animated.fbx`, including its Blender modelling and animation, is also the student's original work. Unity integration was AI-assisted.
