@@ -1,7 +1,7 @@
 # Feature Specification: Cross-Platform Gameplay Modes
 
-**Created**: 2026-11-27  
-**Status**: Implemented; acceptance validation pending  
+**Created**: 2026-11-27
+**Status**: Implemented; acceptance validation pending
 **Input**: Feature 006 request and existing flight and food prototype.
 
 ## User Scenarios & Testing
@@ -54,6 +54,12 @@ Activity mode, habitat state and weather are separate choices; a session combine
 
 The player begins in normal woodland with clear weather. No scientific biological claims are introduced without separately validated references. Free Exploration has no energy constraint because no energy system exists yet.
 
-## Checkpoint status
+## Current validation status — 2026-11-29
 
-Implementation and scene integration have progressed; see [tasks.md](tasks.md) for the evidence, student-reported Editor observations and outstanding regression and physical-device checks. Historical plans do not assert device acceptance.
+Manual Android and Quest 2 tests confirmed working gameplay modes, mission completion,
+food collection, restart and recovery, menu interactions, HUD and flight controls; no
+new tracking or recentering issue was encountered. The Android menu button can appear
+outside a 6.7-inch display, and the Quest pause menu occasionally appears off-center.
+See [tasks.md](tasks.md) for exact confirmed cases and remaining acceptance criteria.
+All candidate locations, interruption/multitouch, complete profile validation, measured
+performance and formal VR comfort remain open. Earlier milestone statements are historical.

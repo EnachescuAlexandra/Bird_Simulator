@@ -31,6 +31,12 @@ Compile in the current Editor; exercise both session modes, mission state resets
 
 Mission restart requires the active bird/controller and mission; scene load order, XR UI event routing, held triggers and paused time can cause stale state or accidental propulsion. Existing user changes to XR configuration must remain untouched. Profile guard validation cannot prove a build succeeds.
 
-## Checkpoint status
+## Current validation status — 2026-11-29
 
-Implementation and scene integration have progressed; see [tasks.md](tasks.md) for the evidence, student-reported Editor observations and outstanding regression and physical-device checks. Historical plans do not assert device acceptance.
+Manual Android and Quest 2 tests confirmed working gameplay modes, mission completion,
+food collection, restart and recovery, menu interactions, HUD and flight controls; no
+new tracking or recentering issue was encountered. The Android menu button can appear
+outside a 6.7-inch display, and the Quest pause menu occasionally appears off-center.
+See [tasks.md](tasks.md) for exact confirmed cases and remaining acceptance criteria.
+All candidate locations, interruption/multitouch, complete profile validation, measured
+performance and formal VR comfort remain open. Earlier milestone statements are historical.

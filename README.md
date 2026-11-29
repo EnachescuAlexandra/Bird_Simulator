@@ -1,111 +1,146 @@
 # Blackbird: First Flight
 
-Blackbird: First Flight is a Computer Science bachelor's thesis project exploring bird habitats and environmental challenges through the perspective of a common blackbird (*Turdus merula*). Its intended educational experience combines woodland exploration and interactive learning. The current prototype focuses on flight and one feeding mission; educational modules and environmental scenarios are future work.
+Blackbird: First Flight is my Computer Science bachelor's thesis project, an educational bird simulation exploring woodland habitats and environmental challenges through the perspective of a common blackbird (*Turdus merula*). The current prototype focuses on flight, exploration and a feeding mission; educational content and environmental scenarios are planned.
 
-**Author:** Alexandra-Maria Enăchescu · Group 3E1, Faculty of Computer Science, Alexandru Ioan Cuza University of Iași
+Alexandra-Maria Enăchescu · Group 3E1, Faculty of Computer Science, Alexandru Ioan Cuza University of Iași
 
-## Demonstrations
+## Development progress
 
-**[Week 9 gameplay recordings — Google Drive](https://drive.google.com/drive/folders/1AuVQAdSvT0b8H74Cma8exRmAb-1h6rgX)**
+Weeks follow the project calendar; historical SDD feature labels are unchanged.
 
-- [Week 3 — Meta Quest](demos/video_Meta_week3.mp4)
-- [Week 3 — Android](demos/video_android_week3.mp4)
-
-### Week 9 — Gameplay Modes and Dynamic Food Checkpoint
+### Week 9 — Gameplay Expansion and Visual Integration (23–29 November 2026)
 
 **Progress:**
 
-- Added the Blackbird: First Flight main menu, Free Exploration and Food for Survival, with platform-specific instructions and shared gameplay for Quest, Android and desktop Editor input.
-- Implemented pause, resume, restart and return to menu, and reviewed the UI and session architecture using separation of responsibilities and SOLID principles.
-- Added dynamic food placement using 20 editable candidate locations, normally selecting 5–7 available portions while retaining the objective of collecting three and returning to the refuge.
-- Integrated the student's original animated Blender earthworm and preliminary static Blender blackbird, plus intermittent spatial blackbird ambience.
-- The student reports the current application, randomized food and earthworm animation working in manual Editor testing. The latest bird presentation correction still needs focused visual testing; Quest and Android device acceptance remains pending.
+- Adopted the Blackbird: First Flight title and added a main menu, scenario selection, Free Exploration and Food for Survival, with platform-specific instructions and cross-platform UI.
+- Added pause, resume, restart and return-to-menu transitions, with flight-input gating and HUD visibility management.
+- Implemented randomized food distribution across 20 editable candidate locations: 5–7 portions are normally available and collecting three starts the return-to-refuge objective.
+- Created the earthworm model and animation and the preliminary static blackbird in Blender, integrated both into Unity, and added intermittent spatial blackbird audio.
+- Reviewed modularity, separation of concerns and SOLID tradeoffs. A read-only comparison confirmed that bird visual integration did not modify the existing motor, camera components, HMD compensation, lean steering, yaw-follow or recentering code.
+- Manually tested both modes, menu transitions, HUD and flight controls in the Editor, on Android and on Quest 2. Food collection, three-portion mission completion, randomized restart, recovery and state preservation also worked in the device tests.
+- Recorded updated Android, Quest and Blender demonstrations. Two device-specific menu positioning issues and preliminary bird visuals remain for future work.
 
 **Demo Video:**
 
-- [Week 9 gameplay recordings — Google Drive](https://drive.google.com/drive/folders/1AuVQAdSvT0b8H74Cma8exRmAb-1h6rgX) (partial-presentation recordings; the subsequent changes above do not yet have a linked video).
+- [Meta Quest 2 — Updated Gameplay Demo](https://drive.google.com/file/d/1zIZ9L2gqPEQ5g31PHVTFnBJ409loVm3b/view?usp=drive_link)
+- [Android — Updated Gameplay Demo](https://drive.google.com/file/d/1xsl9unTcoNydoHWF8LGeJlABgqYGGMEj/view?usp=drive_link)
+- [Blender — Original Earthworm Model and Animation](https://drive.google.com/file/d/17KiLtlmHOFGt_EDvSAfgmGhxokN09VIR/view?usp=drive_link)
 
-## Week 9 prototype
+**AI Usage:**
 
-The player chooses Free Exploration or Food for Survival from the main menu. In Food for Survival, the player explores the woodland, collects three portions from a randomized distribution and returns to the refuge and lands to complete the mission. Normally 5–7 portions are available from 20 editable candidate locations; safe fallback behavior applies when insufficient locations pass validation. The compact HUD presents an introduction, the current objective, food progress from 0/3 to 3/3, and completion feedback. Restart resets the mission without reloading the scene. Return to Nest is a separate recovery action: it preserves food progress and does not itself satisfy the return objective.
+- [AI Usage and Development Contributions](docs/ai-usage.md)
+- [Selected Week 9 Interaction Excerpts](docs/ai-evidence/selected-excerpts.md#e13--independent-scenario-dimensions)
 
-The prototype implements takeoff, landing, steering, wingbeats, gliding and ground movement through one shared motor. On Quest, tracked head movement and bird-relative first- and third-person viewpoints support experiencing the environment from the bird's perspective. VR is used to explore embodied viewing and seated interaction; comfort and the effectiveness of the educational experience have not been established by a formal study.
+### Week 8 — Partial Presentation and Prototype Validation (16–22 November 2026)
 
-### Controls and perspectives
+**Progress:**
 
-| Platform | Implemented interaction | Validation scope |
-| --- | --- | --- |
-| Meta Quest standalone | Left joystick steering/speed; seated positional lean steering; two-controller wingbeat gestures or right-trigger fallback; passive glide and optional extended-arm support; first/third person and recenter | Physical Quest 2 use has been reported; the latest viewpoint alignment changes need a new headset test. |
-| Android touch | On-screen steering, wingbeat, recovery and mission restart; non-VR bird-follow camera | Earlier basic flight was reported on a device. Current mission, simultaneous touch and interruption cases need device testing. |
-| Unity Editor | Keyboard flight in non-VR mode; XR Device Simulator for Quest interaction | Useful for development and inspection; simulated input does not establish headset or touchscreen behavior. |
+- Demonstrated a cross-platform woodland prototype with takeoff, landing, steering, wingbeats, gliding and ground movement on Android and Quest.
+- Integrated tracked Quest viewpoints, lean steering, yaw-follow and recentering with the shared flight motor; earlier device reports recorded remaining alignment and visual-quality concerns.
+- Developed the woodland habitat, terrain, vegetation, obstacle collisions, flight boundary and refuge.
+- Completed the food mission: collect three portions, then physically return to the refuge and land. Tested and recorded the prototype on both target platforms.
 
-For keyboard debugging, focus Game view in non-VR mode: **A/D** steer, **W/S** control speed, **Space** takes off or triggers a wingbeat, **R** returns to the refuge, and **N** restarts the mission. The Quest joystick has priority over lean when actively used. A tracked head can look independently; held **X** recenters and calibrates seated lean, while right-controller **B** switches viewpoints. For detailed bindings and simulator setup, see the [flight quickstart](specs/002-flight-system/quickstart.md) and [setup guide](docs/manual-setup.md); earlier sections of those records describe historical stages.
+**Demo Video:**
 
-### Woodland environment
+- [Partial Presentation — Gameplay Recordings](https://drive.google.com/drive/folders/1AuVQAdSvT0b8H74Cma8exRmAb-1h6rgX)
 
-`FlightPrototype` contains an editable terrain, imported trees and plants, rocks, food locations and a refuge. Project-authored graybox landmarks and gameplay anchors were retained while visible vegetation and rock placeholders were replaced or supplemented with Skog assets. Terrain, reachable tree trunks and selected rocks provide collision surfaces; foliage and decorative background are not all solid. A shared circular flight boundary limits access to the playable area. See the [integration record](specs/005-woodland-terrain/final-integration.md) and [collision policy and checks](specs/005-woodland-terrain/collision-cleanup.md).
+### Week 7 — Preparation for the Partial Presentation (9–15 November 2026)
 
-The bird uses the student's original preliminary static Blender blackbird model. The previous primitive placeholder remains inactive as a reversible fallback; rigging and animation are future work. The model remains preliminary: the latest first-person presentation and shoulder/tail adjustments require visual refinement and device validation; a final rig and animations are planned.
+**Progress:**
 
-## Architecture and project structure
+- Extended the feeding mission to track three distinct portions and require a physical return to the refuge.
+- Improved Quest yaw-follow, seated lean, arm-glide and mission UI, with focused checks and device observations.
+- Refined woodland landmarks, collision handling and atmosphere, and prepared the prototype for presentation.
+- Documented the remaining viewpoint alignment and visual-quality concerns from Quest testing.
 
-The platform-independent `BirdMotor` and flight dynamics handle shared movement. Keyboard, Android touch and Quest adapters translate platform input into flight commands rather than duplicating movement rules. `FoodCollectible`, `FoodMission` and `MissionFeedback` handle detection, mission state and presentation separately from the motor. The bird's visual hierarchy is separate from the physics and gameplay root. `VRViewpoint` and Quest posture/input components handle the tracked rig, viewpoints and interaction.
+**Demo Video:**
 
-```text
-BirdLifeSimulator/
-  Assets/Scenes/                 FlightPrototype and FoundationSmoke scenes
-  Assets/Flight/                 Shared flight, input adapters and placeholder assets
-  Assets/Gameplay/               Collectibles, mission logic and feedback
-  Assets/Foundation/             Technical foundation, modes and build guard
-  Assets/WoodlandVegetation/     Habitat integration and authoring assets
-  Assets/Skog/                   User-supplied third-party woodland package
-  Assets/Settings/Build Profiles/ AndroidTouch and QuestStandalone profiles
-  Packages/                      Package manifest and lock file
-  ProjectSettings/               Unity project configuration
-docs/                            Setup, validation, attribution and AI disclosure
-specs/                           Specifications, implementation plans and test ledgers
-demos/                           Historical Week 3 recordings
-tests/                           Focused Quest alignment regression snippet
-```
+- No separate recording is linked for this milestone.
 
-## Technology and setup
+### Week 6 — Movement, Viewpoints and Food Collection (2–8 November 2026)
 
-- **Unity 6000.3.25f1**, C# and Universal Render Pipeline 17.3.0.
-- Input System 1.20.0, XR Interaction Toolkit 3.3.2 and OpenXR 1.17.0; ProBuilder 6.1.4 supports editable prototype geometry.
-- Meta Quest standalone is the primary target, Android touch the secondary target. The Windows Unity Editor supports keyboard and simulator testing; a standalone Windows build is not a current validated target.
-- Blender was used for the preliminary blackbird model; rigging and animations are planned. Package versions and resolved dependencies are recorded in [manifest.json](BirdLifeSimulator/Packages/manifest.json) and [packages-lock.json](BirdLifeSimulator/Packages/packages-lock.json).
+**Progress:**
 
-Install the matching Unity Editor and Android Build Support with its SDK, NDK and OpenJDK. Open `BirdLifeSimulator/` as the Unity project, then open `Assets/Scenes/FlightPrototype.unity`. `FoundationSmoke.unity` remains the technical reference scene. In the Editor, `StaticObservation`/`FoundationMode` selects the non-VR or Quest preview; keyboard input must be enabled for keyboard debugging. The [setup guide](docs/manual-setup.md) and [quickstart](specs/002-flight-system/quickstart.md) provide the mode and simulator details.
+- Added ground movement, bird-relative VR viewpoints, recentering and a reusable food collectible.
+- Continued Editor, simulator and Quest testing; some viewpoint and device edge cases remained open.
 
-For a device build, stop Play mode, select **BirdLife > Select AndroidTouch** or **BirdLife > Select QuestStandalone**, wait for synchronization and use **BirdLife > Validate Active Profile**. In **File > Build Profiles**, check the matching profile and its enabled `FlightPrototype` scene before building. The profiles override the global scene list and require different XR policies; stop and investigate a validation error. Full setup, build paths and prerequisites are in the [manual guide](docs/manual-setup.md) and [build handoff](specs/002-flight-system/quickstart.md#user-build-handoff-t011-prepared-no-apk-built-by-codex).
+**Demo Video:**
 
-## Verification and limitations
+- [Week 6 — Meta Quest](demos/video_Meta_week3.mp4)
+- [Week 6 — Android](demos/video_android_week3.mp4)
 
-| Evidence | Result and limits |
+### Week 5 — Woodland Graybox and Flight (26 October–1 November 2026)
+
+**Progress:**
+
+- Defined and documented the application's [Main Modules](https://docs.google.com/document/d/1s0xvUugMEB8GFLSb5C0Golx6jKGv3lgCni7PzFzqHis/edit?tab=t.0).
+- Created an editable woodland graybox with a refuge, landmarks, feeding placeholders and a temporary bird.
+- Added a shared flight motor and separate Quest, Android touch and keyboard inputs; tested the prototype on Quest 2 and Android.
+
+**Demo Video:**
+
+- No separate recording is linked for this milestone.
+
+### Week 4 — Technical Foundation (19–25 October 2026)
+
+**Progress:**
+
+- Worked on the [State of the Art Research](https://docs.google.com/document/d/18zvAq05GNr29XjrC6TAuxqI5UiN1kP1nkBq7VYK1ikQ/edit?tab=t.0#heading=h.bcldxwdefncd).
+- Set up the Unity project, separate Android and Quest configurations, and a shared technical foundation scene.
+- Built both platform prototypes and performed basic device tests; detailed comfort and performance checks remained open.
+
+**Demo Video:**
+
+- No separate recording is linked for this milestone.
+
+## Current prototype
+
+Choose Free Exploration or Food for Survival from the main menu. In Food for Survival, collect three portions and physically return to the refuge and land. The HUD displays the objective and progress. Restart resets the mission and selects a new distribution where possible. Return to Nest is a recovery action that preserves food progress and does not itself complete the return objective. If insufficient candidate locations pass safety checks, the mission uses a validated fallback or refuses to start.
+
+The shared motor handles walking, takeoff, landing, steering, wingbeats and gliding. Platform adapters provide input without duplicating movement rules. The environment is the editable `FlightPrototype` woodland, with terrain, trees, plants, rocks, refuge, feeding locations and a circular flight boundary. Some foliage and decorative background elements are not solid. See the [woodland integration record](specs/005-woodland-terrain/final-integration.md) and [collision policy](specs/005-woodland-terrain/collision-cleanup.md).
+
+The blackbird is my preliminary static Blender model. It still needs visual refinement, a final rig and animations; the earlier primitive placeholder remains available as an inactive fallback.
+
+### Controls
+
+| Platform | Controls and presentation |
 | --- | --- |
-| Editor and automated checks | Recorded compilation, scene-reference, mission, selected collision and boundary checks passed. The later viewpoint correction passed isolated simulated-pose regression checks; these do not establish real headset behavior. |
-| Quest 2 | The student reported completing the three-food/refuge/restart loop with generally smooth flight and basic tree/rock collision in November 2026. The report predates the latest alignment correction. |
-| Android | Earlier device use confirmed launch and basic touch flight; a full current-mission and multitouch/interruption regression remains pending. |
-| Builds | An Editor log records `MetaQuestFeature Android` policy mismatch failures followed by a successful build on 20 November 2026. Neither that result nor older APKs prove the current source and profile settings build successfully. |
+| Meta Quest 2 | Left joystick for steering and speed; seated lean steering; two-controller wingbeats or right-trigger fallback; glide, first/third-person view and recentering. |
+| Android | On-screen steering, wingbeat, recovery and mission controls with a non-VR follow camera. |
+| Unity Editor | Keyboard and mouse in non-VR mode; XR Device Simulator for Quest development. |
 
-Physical acceptance remains necessary for Quest body/head alignment during lean and turns, recenter, perspective switching, tracking recovery and mission restart. Stereo UI readability, boundary/contact cases, measured frame timing, sustained thermal behavior and VR comfort remain open. The latest alignment correction is not a comfort certification. Earlier notes about pixelated edges and render settings describe a historical checkpoint; later woodland records report improved clarity but do not provide measured headset performance. Details and dated evidence are in the [validation report](docs/foundation-validation.md), [Week 9 tasks](specs/004-week9-gameplay/tasks.md) and [woodland integration record](specs/005-woodland-terrain/final-integration.md).
+For keyboard debugging, focus the non-VR Game view: **A/D** steer, **W/S** control speed, **Space** takes off or triggers a wingbeat, **R** returns to the refuge and **N** restarts the mission. On Quest, active joystick input takes priority over lean; hold **X** to recenter and calibrate seated lean, and press right-controller **B** to switch viewpoints. See the [flight quickstart](specs/002-flight-system/quickstart.md) and [setup guide](docs/manual-setup.md) for details.
 
-## Planned improvements
+## Architecture and setup
 
-- Refine the preliminary blackbird model and add a rig and animations.
-- Add educational elements, further missions and environmental feedback.
-- Refine visuals and validate collision/readability on both target devices.
-- Complete Quest comfort/performance and Android touch regression testing.
+`BirdMotor` and shared flight dynamics are independent of platform inputs. `GameplaySession` coordinates modes and transitions; `FoodDistribution`, `FoodCollectible` and `FoodMission` handle placement, collection and mission state, while UI components present feedback. The bird's visual hierarchy is separate from the physics root. `VRViewpoint` and Quest posture/input components work with the tracked rig. The [architecture review](specs/006-gameplay-modes/architecture-review.md) records the current tradeoffs and future boundaries.
+
+The project uses **Unity 6000.3.25f1**, C# and URP 17.3.0, with Input System 1.20.0, XR Interaction Toolkit 3.3.2, OpenXR 1.17.0 and ProBuilder 6.1.4. Package versions are in [manifest.json](BirdLifeSimulator/Packages/manifest.json) and [packages-lock.json](BirdLifeSimulator/Packages/packages-lock.json).
+
+Install the matching Unity Editor and Android Build Support with SDK, NDK and OpenJDK. Open `BirdLifeSimulator/` and then `Assets/Scenes/FlightPrototype.unity`; `FoundationSmoke.unity` remains the technical reference scene. For a device build, stop Play mode, choose **BirdLife > Select AndroidTouch** or **BirdLife > Select QuestStandalone**, wait for synchronization, run **BirdLife > Validate Active Profile**, and check the matching build profile and enabled scene. See the [manual setup guide](docs/manual-setup.md) and [build handoff](specs/002-flight-system/quickstart.md#user-build-handoff-t011-prepared-no-apk-built-by-codex).
+
+## Testing and known limitations
+
+On 29 November 2026, I manually verified both gameplay modes, main menu and mode selection, pause/resume/restart/return, HUD visibility and flight controls on Android and Meta Quest 2. Quest menu text and rays were usable, and no new tracking or recentering issue was encountered. Android touch and menu interactions worked apart from the positioning issue below.
+
+I also verified 5–7 food portions, three-portion mission completion and return to the refuge, randomized restart and progress reset, preservation of distribution during pause, viewpoint switching and recovery, and clean Free Exploration transitions. Earthworms, animation, indicators and food collection were visible and working on both devices; the locations encountered were accessible. This does not establish accessibility of every candidate point.
+
+Known limitations:
+
+- On a 6.7-inch Android phone, a menu interaction button appears above the visible screen; responsive sizing, aspect ratios and safe areas need review.
+- The Quest pause menu occasionally opens off-center; the objective UI did not show the same issue.
+- The preliminary blackbird needs geometry and first-person presentation refinement, rigging and final animations.
+- Android multitouch/interruption cases, full profile validation, measured frame timing, sustained thermals and formal VR comfort evaluation remain open.
+
+Next, I plan to refine the model in Blender, address the two menu issues, continue device testing and add educational and environmental content. See the [validation report](docs/foundation-validation.md) and Feature [006](specs/006-gameplay-modes/tasks.md) and [007](specs/007-dynamic-food-distribution/tasks.md) task records.
 
 ## Credits and documentation
 
-The preliminary blackbird and animated earthworm models are the student's original Blender work. The placeholder bird, original graybox and gameplay layout are project-authored with Codex/Editor assistance. The user supplied the Skog vegetation package; its local documentation credits Emily Cornell (2025). Its acquisition and license record still requires confirmation; availability as a free package does not establish redistribution rights. The woodland ambience includes "Blackbird (isolated)" by richwise, listed as CC0 on its Freesound source page. Unity packages and samples retain their own notices. See [third-party attribution](docs/third-party-assets.md) and [Skog integration notes](specs/005-woodland-terrain/skog-integration.md).
+I created the preliminary blackbird and animated earthworm models in Blender. The original graybox and gameplay layout were developed with Codex/Editor assistance. The woodland includes the Skog package, whose local documentation credits Emily Cornell (2025); its acquisition and license record still needs confirmation before redistribution. The ambience uses [Blackbird (isolated) by richwise](https://freesound.org/people/richwise/sounds/811988/), listed as CC0. Unity packages and samples retain their own notices. See [third-party attribution](docs/third-party-assets.md) and [Skog integration notes](specs/005-woodland-terrain/skog-integration.md).
 
-Codex assisted with planning, implementation, debugging, testing workflows and documentation under the student's direction. The student made project decisions and performed the reported physical device tests. See the [AI assistance disclosure](docs/ai-usage.md) and [selected genuine interaction excerpts](docs/ai-evidence/selected-excerpts.md); automated checks and functional tests are not an independent code or license review.
+Codex assisted with planning, implementation, debugging and documentation under my direction. My modelling, animation, design decisions and manual tests are distinguished in the [AI Usage Documentation](docs/ai-usage.md) and [selected interaction excerpts](docs/ai-evidence/selected-excerpts.md).
 
 - [Main Modules](https://docs.google.com/document/d/1s0xvUugMEB8GFLSb5C0Golx6jKGv3lgCni7PzFzqHis/edit?tab=t.0) · [State of the Art research](https://docs.google.com/document/d/18zvAq05GNr29XjrC6TAuxqI5UiN1kP1nkBq7VYK1ikQ/edit?tab=t.0#heading=h.bcldxwdefncd)
-- [Week 9 specification](specs/004-week9-gameplay/spec.md) · [plan](specs/004-week9-gameplay/plan.md) · [task and evidence ledger](specs/004-week9-gameplay/tasks.md)
+- [Partial Presentation Specification](specs/004-week9-gameplay/spec.md) · [plan](specs/004-week9-gameplay/plan.md) · [task and evidence ledger](specs/004-week9-gameplay/tasks.md)
 - [Technical setup](docs/manual-setup.md) · [validation and outstanding checks](docs/foundation-validation.md)
-- Foundation [specification](specs/001-technical-foundation/spec.md), [plan](specs/001-technical-foundation/plan.md) and [tasks](specs/001-technical-foundation/tasks.md); the [dashboard](docs/dashboard.html) is an older snapshot.
-
-The dated feature records preserve earlier development milestones and their original test scope; their historical pending statements should be read alongside later evidence, not treated as current results automatically.
+- Foundation [specification](specs/001-technical-foundation/spec.md), [plan](specs/001-technical-foundation/plan.md) and [tasks](specs/001-technical-foundation/tasks.md); the [dashboard](docs/dashboard.html) is a historical snapshot.

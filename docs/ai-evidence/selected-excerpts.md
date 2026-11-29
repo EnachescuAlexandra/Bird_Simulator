@@ -100,3 +100,39 @@ Source: current conversation, focused end-of-week review request.
 > The latest Quest APK builds and runs successfully.
 
 **Result / interpretation:** The same student report identified occasional yaw misalignment after large turns, possible tree collision gaps and controller visibility near ground level. Codex performed a focused read-only diagnosis and recorded follow-up checks; it did not generate a build or claim that these issues were fixed. This week's requested prototype work is implemented, while physical validation continues.
+
+## E13 — Independent scenario dimensions
+
+Source: current conversation, Feature 006 implementation request.
+
+> Weather must remain independent of habitat state. For example, wind should be available in both normal and drought-affected woodland.
+
+**Result / interpretation:** Scenario data separates gameplay mode, habitat and weather. Future habitat and weather effects were documented rather than implemented.
+
+## E14 — Food availability and mission target
+
+Source: current conversation, Feature 007 final refinements request.
+
+> Randomly spawn between 5 and 7 food portions per mission.
+>
+> Keep the mission objective at three collected portions.
+
+**Result / interpretation:** Availability and mission target are configured independently. Selector tests and the later reported device checks have different scopes; see [Feature 007 tasks](../../specs/007-dynamic-food-distribution/tasks.md).
+
+## E15 — Preserve the flight architecture
+
+Source: current conversation, custom bird visual integration correction request.
+
+> Never directly override the tracked HMD camera transform.
+
+**Result / interpretation:** The visual work was constrained to the bird presentation. A later read-only comparison found no changes to the existing motor or tracked viewpoint and posture components; the preliminary bird still requires visual refinement.
+
+## E16 — Manual device-test results
+
+Source: current conversation, final Week 9 documentation and validation request.
+
+> - Both gameplay modes work.
+> - Main menu and mode selection work.
+> - Pause, resume, restart and return-to-menu functionality work.
+
+**Result / interpretation:** These are reported manual test results on Android and Quest 2. The same report identified an Android menu button outside the screen and an occasionally off-center Quest pause menu; detailed performance and comfort validation remain open.

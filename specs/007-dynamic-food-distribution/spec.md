@@ -46,6 +46,12 @@ An author adjusts or adds feeding locations under a dedicated scene hierarchy. A
 
 Normal Woodland configures 5-7 available portions independently of the collection target of 3. A future drought scenario is planned to offer exactly 3 portions with a target of 3; drought behavior is not implemented. Floating food markers and obsolete fixed feeding patches are removed; animated earthworms use configurable beige ground indicators.
 
-## Checkpoint status
+## Current validation status — 2026-11-29
 
-Implementation and scene integration have progressed; see [tasks.md](tasks.md) for the evidence, student-reported Editor observations and outstanding regression and physical-device checks. Historical plans do not assert device acceptance.
+Manual Android and Quest 2 tests confirmed working gameplay modes, mission completion,
+food collection, restart and recovery, menu interactions, HUD and flight controls; no
+new tracking or recentering issue was encountered. The Android menu button can appear
+outside a 6.7-inch display, and the Quest pause menu occasionally appears off-center.
+See [tasks.md](tasks.md) for exact confirmed cases and remaining acceptance criteria.
+All candidate locations, interruption/multitouch, complete profile validation, measured
+performance and formal VR comfort remain open. Earlier milestone statements are historical.

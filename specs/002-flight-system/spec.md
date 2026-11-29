@@ -3,7 +3,7 @@
 **Feature directory**: `specs/002-flight-system`  
 **Git branch**: existing `main`; no branch created or switched  
 **Created**: 2026-10-25  
-**Status**: Step 1 static graybox implemented; student visual review, XR and device validation pending
+**Status**: Flight prototype implemented; detailed device acceptance remains open
 **Window**: Week 2, 26 October–1 November 2026; approximately eight working hours.
 
 **Input**: First deliver an editable static woodland-edge graybox, temporary blackbird and
@@ -180,3 +180,13 @@ provisional and must be prototyped before adoption. No food collection, objectiv
 complex landing, final forest/bird assets, Blender detail work or detailed wing animation.
 No kiosk/inter-app/panel integration; deployment assumptions remain open. Later weeks are
 roadmap intentions, not acceptance claims or authorization to implement them now.
+
+## Current validation status — 2026-11-29
+
+Manual Android and Quest 2 tests confirmed working gameplay modes, mission completion,
+food collection, restart and recovery, menu interactions, HUD and flight controls; no
+new tracking or recentering issue was encountered. The Android menu button can appear
+outside a 6.7-inch display, and the Quest pause menu occasionally appears off-center.
+See [tasks.md](tasks.md) for exact confirmed cases and remaining acceptance criteria.
+All candidate locations, interruption/multitouch, complete profile validation, measured
+performance and formal VR comfort remain open. Earlier milestone statements are historical.

@@ -2,37 +2,21 @@
 
 ## Current project summary
 
-OpenAI Codex assisted the student with project planning, implementation and review, using
-repository inspection, command-line tools and Unity Editor/CLI workflows. The student set
-the concept and constraints, selected and authorized stages, supplied and assessed assets,
-made project decisions, and performed the reported physical-device tests. Codex-generated
-or edited work is not presented as entirely handwritten, and a complete independent human
-line-by-line code review is not claimed. The detailed entries below retain their original
-dates and scope; later evidence can supersede an earlier pending status.
+OpenAI Codex assisted with planning, implementation and review using repository inspection, command-line tools and Unity Editor/CLI workflows. I developed the project concept, research and design, selected and approved stages, created the original blackbird and animated earthworm in Blender, and performed the reported Editor and device tests and recordings. The detailed entries below preserve historical evidence and its original scope; later results supersede earlier pending statements only where explicitly confirmed.
 
-| Area | Documented AI assistance and human role |
+| Area | AI assistance and my role |
 | --- | --- |
-| Unity setup | Codex assisted with package and profile setup, foundation scene wiring, build guards and verification records. The student performed manual Quest OpenXR setup and device operation; not every serialized setting has established authorship. |
-| Flight and input | Codex drafted and edited shared movement, ground locomotion, separate Quest/touch/keyboard adapters and controller wingbeat handling. The student directed the shared-motor design and reported Editor and device observations. |
-| VR interaction | Codex implemented and investigated seated lean, controller/trigger input, first/third-person viewpoints, recentering and later head/body alignment and heading-follow corrections. Physical Quest feedback came from the student; the latest correction still needs physical acceptance. |
-| Mission and UI | Codex helped implement food collection, mission state, grounded refuge completion, restart and feedback, with scene wiring and focused checks. The student confirmed earlier Editor collection and later reported a complete Quest mission loop. |
-| Woodland | Codex assisted with scene integration, habitat authoring, collision cleanup and targeted verification. The student supplied the Skog package and approved the relevant scope and visual direction. Initial foundation smoke geometry was manually created by the student; no unverified manual authorship of the imported models is asserted. |
-| Debugging and documentation | Codex inspected reported problems, proposed or implemented scoped fixes and maintained specifications, test ledgers, README and attribution. The student supplied requirements and observations; review and attribution remain the student's responsibility. |
-| Git workflow | Codex inspected changes and prepared requested documentation and commits. For a rejected push, it inspected commit metadata, ran a scoped Gitleaks scan and, following explicit authorization, corrected three unpublished commit identities and performed a normal push. A scoped scan does not establish that the repository is free of all secrets. |
+| Research and planning | I worked on the State of the Art and Main Modules; Codex assisted with Spec-Driven Development, specifications, plans and task records. |
+| Unity setup | Codex assisted with package and profile setup, foundation scene wiring, build guards and verification. I configured Quest OpenXR and operated the devices; not every serialized setting has established authorship. |
+| Flight and input | Codex drafted and edited shared movement, ground locomotion, separate Quest/touch/keyboard adapters and wingbeat handling. I directed the design and reported Editor and device observations. |
+| VR interaction | Codex implemented and investigated seated lean, viewpoints, recentering, head/body alignment and yaw-follow. I supplied physical Quest feedback and tested the current application. |
+| Mission, menu and food | Codex assisted with collection, mission state, menus, gameplay modes, input gating and randomized distribution, including focused tests. I chose the gameplay and manually tested both modes on Android and Quest. |
+| Woodland and visuals | Codex assisted with graybox and habitat integration, collision cleanup and bird presentation. I supplied Skog and created the preliminary blackbird and animated earthworm in Blender; the bird corrections remain preliminary. |
+| Documentation and Git | Codex maintained evidence, attribution and documentation, reviewed repository changes and prepared explicitly requested commits. Scoped scans are not a guarantee that all secrets or licensing issues have been found. |
 
-The recorded review process combines source/scene inspection, compilation, isolated Editor
-assertions, reference and collision checks, and student-reported Editor or physical-device
-observations. These have different scopes: simulated poses and programmatic mission checks
-do not prove physical controller behavior, stereo readability, sustained performance or VR
-comfort. The student reported a complete Quest 2 food/refuge/restart loop before the latest
-viewpoint correction; the correction's physical acceptance and current Android multitouch
-and mission regression remain pending. See [woodland integration](../specs/005-woodland-terrain/final-integration.md),
-[Week 9 tasks](../specs/004-week9-gameplay/tasks.md) and [validation](foundation-validation.md).
+On 29 November 2026, manual Android and Quest tests confirmed the main gameplay and mission flows, while an Android menu button positioning issue and an occasionally off-center Quest pause menu remained. Tracking recovery, multitouch interruptions, complete profile validation, measured performance and formal comfort remain open. See [feature 006 tasks](../specs/006-gameplay-modes/tasks.md), [feature 007 tasks](../specs/007-dynamic-food-distribution/tasks.md) and [validation](foundation-validation.md).
 
-The available disclosure and selected excerpts identify Codex; they do not establish a
-separate contribution by another AI tool. No prompts, device results or authorship
-percentages are reconstructed. Unity/XRI samples and Skog retain separate provenance as
-described in [third-party assets](third-party-assets.md).
+The available records and selected excerpts identify Codex; they do not establish a separate contribution by another AI tool or a complete record of every interaction. No missing prompts, results or authorship percentages are reconstructed. Unity/XRI samples and Skog retain their separate provenance as described in [third-party assets](third-party-assets.md).
 
 ## Week 9 planning — 2026-11-13
 
@@ -132,10 +116,10 @@ Codex inspected the relevant existing code, scene references, feature 002/003 re
 constitution and dependency files, then prepared `specs/004-week9-gameplay/` from the
 student's milestone brief. This contribution covers SDD documents only; no Week 9
 runtime implementation, Editor test, physical-device test or human acceptance is claimed.
-Existing local scene/profile edits were preserved. The student still needs to review
+Existing scene and profile edits were preserved. The student still needs to review
 the plan and confirm any later physical Quest/Android results.
 
-AI tool: OpenAI Codex, used with source inspection, PowerShell and Unity CLI/Pipeline. This prototype is AI-assisted work directed and physically tested by the student; it is not presented as entirely handwritten or independently audited code.
+AI tool: OpenAI Codex, used with source inspection and Unity Editor tools. This prototype is AI-assisted work directed and physically tested by the student; it is not presented as entirely handwritten or independently audited code.
 
 ## What AI helped with, and who decided
 
@@ -167,18 +151,17 @@ Timed route/glide checks, interruption/rearming/rejection cases, Android simulta
 
 1. Read the [source inventory and privacy limits](ai-evidence/sources.md) and [genuine selected interaction excerpts](ai-evidence/selected-excerpts.md).
 2. Compare those instructions/reports with the [feature-002 tasks](../specs/002-flight-system/tasks.md), [contract](../specs/002-flight-system/contracts/flight.md) and [actual source](../BirdLifeSimulator/Assets/Flight/).
-3. Inspect the named commits with git show. Git establishes the recorded implementation changes; it does not independently prove device behavior.
+3. Review the recorded implementation changes; they do not independently prove device behavior.
 4. Read the [validation record](foundation-validation.md) for reported results and remaining limitations. Original logs exist privately; no raw session export is published.
 
-Five project-associated Codex logs were found and a targeted message review was performed. Only selected genuine excerpts are published, with their original meaning preserved; headers/private context are omitted. Exact local filenames and raw messages remain private. Earlier unavailable brainstorming or missing device recordings are not reconstructed. This disclosure is prepared for professor review; the student should still check the attribution and choose what to demonstrate privately.
+Selected genuine excerpts were reviewed and published with their original meaning preserved; private context and raw messages are omitted. Earlier unavailable brainstorming or missing device recordings are not reconstructed. This disclosure is prepared for professor review; the student should still check the attribution and choose what to demonstrate privately.
 
 <details>
 <summary>Historical component-level register and supporting evidence (retain original scope)</summary>
 
 # AI assistance record
 
-Historical register. Tool: OpenAI Codex in VS Code, with PowerShell/file inspection
-and official Unity CLI/Pipeline MCP. This records material assistance, not human authorship
+Historical register. Tool: OpenAI Codex, with source inspection and Unity Editor tools. This records material assistance, not human authorship
 or an assertion that every generated line has received a human code review.
 
 ## Where AI was used
@@ -209,7 +192,7 @@ samples retain their separate provenance in [third-party assets](third-party-ass
 | Stage | Contribution and affected artifacts | Verification / human involvement |
 | --- | --- | --- |
 | Foundation planning | Spec Kit constitution and technical-foundation specification, plan, research, contracts and tasks under `.specify/` and `specs/001-technical-foundation/` | User supplied scope, principles and staged instructions; future features excluded |
-| Tooling setup | Official CLI/Pipeline setup, local Unity skill and minimal user MCP entry | Executable/package/tool discovery and reversible Editor-object evidence recorded; user performed server starts/reloads; policies preserved |
+| Tooling setup | Unity Editor tooling setup | Tool discovery and Editor-object checks recorded; restarts were performed when needed |
 | Smoke implementation | `Assets/Foundation/` shared target, input adapters, input asset, mode selector, VRRig and scene wiring | User supplied initial smoke geometry, approved non-VR scene save, and manually checked keyboard/button/simulator behavior; MCP verified isolation/compilation |
 | Build configuration | Native build profiles, OpenXR/XRI setup and `FoundationBuildGuard.cs` | User configured Quest OpenXR validation; guard regression reported by user and corrected; post-fix Play and restart checks confirmed; effective XR policies checked |
 | Foundation builds | Both APK builds and manifest/report inspection | Both succeeded; SHA256, messages and limitations recorded; user subsequently reported Quest 2 tracking/trigger and Android 15 functionality |
@@ -260,32 +243,17 @@ current 0.8 render scale / MSAA-off baseline. No runtime, scene, tracking or gra
 change was applied because no further physical retest is available. README, Week 9 SDD
 and validation evidence now distinguish implemented features, partial user observations,
 unknown headset eye-buffer/frame-time values and unresolved comfort/quality gates. One
-combined read-only Editor query timed out; smaller queries completed. Git index was empty;
-no generated/secret/temp files were staged. Existing local changes were preserved for
-reviewed commit selection. No APK, commit or push; no full device/comfort acceptance.
+combined read-only Editor query timed out; smaller queries completed. Full device and
+comfort acceptance remained open.
 
-## Week 9 intermediate checkpoint — gameplay, food and presentation
+## Week 9 gameplay expansion and validation — through 2026-11-29
 
-The student defined the modes, interaction and safety requirements, made design decisions,
-created the preliminary blackbird model and the animated earthworm in Blender, supplied
-the blackbird recording, and reported manual Editor testing of the working application,
-dynamic food distribution and earthworm animation. Codex assisted with SDD records, the
-menu and session implementation, UI separation and input gating, food selection and
-placement, presentation and audio integration, scene work through Unity Pipeline, and
-focused inspection and tests. The student retains authorship of the original Blender
-assets; Codex assistance with Unity integration does not imply authorship of their models.
+I defined the project concept, gameplay and design requirements, made and reviewed implementation decisions, created the original preliminary blackbird model and the animated earthworm in Blender, and supplied the blackbird recording. I performed Unity Editor, Android and Meta Quest 2 testing and recorded gameplay and Blender demonstrations. I identified the Android button outside the visible screen and the occasionally off-center Quest pause menu. My modelling and animation were not AI-generated.
 
-Following the student's report of visual issues, Codex compared temporary Unity renders,
-identified overlapping shoulder-coverts and tail-base meshes, and saved reversible 75%
-scale adjustments on those scene instances. It modified the first-person presentation
-component to reposition the visual model and beak while excluding obstructing mesh
-renderers, without intentionally changing the tracked camera, motor or HMD compensation.
-Unity recompile reported no errors, but Pipeline reloaded before Play Mode verification;
-these changes need visual and physical-device acceptance. Neither the FBX geometry nor
-the user's existing placeholder fallback was intentionally overwritten.
+Codex assisted with SDD planning, gameplay modes, menus, input gating, dynamic food distribution, selector tests, scene integration, audio and documentation. The 19 independent selector checks passed; they do not replace Unity physics or device tests. The existing asset attribution records preserve third-party provenance and the unresolved Skog license question.
 
-At this checkpoint Codex reviewed repository changes, metadata and attribution, and
-updated the README and existing Feature 006/007 records. The student confirmed the
-academic label as Week 9. Earlier device reports do not validate this new source state.
-No new APK, commit, push, runtime change or scene edit was made during this documentation
-checkpoint.
+To investigate the bird presentation, Codex compared temporary Unity renders, applied reversible scene-instance shoulder and tail adjustments and introduced a first-person visual configuration. The result remains preliminary and was not accepted as a finished visual correction. Pipeline disconnected or remained in script reload during Codex Play Mode verification; a Unity recompile reported no errors. The original FBX was not overwritten. Read-only comparison later found the flight motor, camera, HMD compensation, lean steering, yaw-follow and recentering code unchanged by the bird integration. Codex also reviewed SOLID tradeoffs, noting concrete coupling and extension limitations rather than claiming complete compliance.
+
+On 29 November 2026, my Android and Quest 2 tests confirmed both modes, menu interaction, pause/resume/restart/return, HUD and flight controls; Quest rays and readable menus; 5–7 food portions, mission completion, randomized restart, recovery and state preservation; visible animated earthworms and indicators; and food collection at accessible encountered locations. No new tracking or recentering issue was observed. These results do not establish accessibility of every candidate point, interruption/multitouch edge cases, exhaustive profile validation, measured performance or formal comfort.
+
+Codex reviewed asset references, attribution and security, and reorganized the README and SDD documentation using the confirmed manual results.

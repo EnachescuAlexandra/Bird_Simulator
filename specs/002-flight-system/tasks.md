@@ -2,7 +2,7 @@
 
 **Input**: [spec](spec.md), [plan](plan.md), [research](research.md),
 [state model](data-model.md), [contract](contracts/flight.md), [validation](quickstart.md).
-**Status**: Weekly milestone complete. T019 ground walking confirmed in Editor/XR Device Simulator; physical regression acceptance remains pending. T020 has simulator results and partial physical Quest observations, including incomplete alignment after large/repeated turns; it is not closed. Latest Quest APK build/launch succeeded by user report. Tree collision and ground-level controller visibility observations remain under investigation; T021 detailed validation remains open.
+**Status**: Weekly milestone complete. Manual Android and Quest tests on 2026-11-29 confirmed working flight controls and no new tracking or recentering issue. T020 and T021 retain the outstanding detailed tracking, interruption and comfort criteria below.
 **Paths**: Assets paths below are under BirdLifeSimulator/. Preserve .meta/GUIDs; scene/prefab
 edits through Editor/MCP. No package changes planned. Request/execute a stage before proceeding.
 
@@ -111,3 +111,13 @@ Only the requested step is authorized; scene mutations remain serialized.
 - [ ] T021 Targeted validation carried forward from T009/T011/T012/T013/T015/T017: timed two-cycle/60-second route with two resets and two-second post-apex glide; held activation across reset/focus/mode changes; gesture single-hand/jitter/upward rejection, upward rearming, tracking-loss/regain/recenter safety and trigger fallback interruptions; physical Android simultaneous multi-touch/interruption/release; static Quest scale/viewpoint/comfort assessment and performance measurements if required. Preserve original tolerances and guard rejection policies. Functional Quest/Android launch/control tests already passed by student report; do not repeat absent a relevant change. No unperformed check is marked passed. Prioritize after T020/professor discussion.
 
 **T020 Week 9 follow-up (2026-11-13):** see feature 004 T009–T011. Immediate yaw following implemented in the existing VRViewpoint, preserving calibration through suspension/discontinuity instead of storing transient yaw error. Existing gradual/off comfort fallbacks retained. Compilation and 27 isolated origin/pose assertions passed, including 1080-degree turns and an injected recovery offset. Actual tracking loss/reacquisition, held-X recenter, physical repeated-turn behavior and comfort remain pending; T020 is not physically accepted.
+
+
+## Current device validation — 2026-11-29
+
+Manual Android and Quest testing confirmed functional flight controls and no new tracking
+or recentering issues. Earlier alignment observations remain historical; they are not
+claimed to recur in the new test. T020 and T021 remain open for their specific remaining
+repeated-turn, tracking-loss/reacquisition, interruption, measured performance and comfort
+criteria. The bird visual integration did not change the shared motor, camera, HMD
+compensation or relevant input code in the read-only diff review.

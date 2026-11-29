@@ -1,7 +1,7 @@
 # Implementation Plan: First Flight Prototype
 
 **Feature**: `002-flight-system` | **Date**: 2026-10-25 | **Spec**: [spec.md](spec.md)  
-**Branch**: existing `main`, unchanged. Step 1 static graybox implemented; manual review and later work pending.
+**Branch**: existing `main`, unchanged. Historical plan; current implementation and validation are recorded in tasks.md.
 
 ## Summary
 
@@ -166,3 +166,13 @@ Execution follows tasks.md. Physical scale/comfort and device flight checks rema
 No constitutional violation. Scene-local mode coordination avoids a general framework;
 one narrow guard extension is justified by an observed existing scene restriction.
 Research decisions/sources are in [research.md](research.md); validation is in [quickstart.md](quickstart.md).
+
+## Current validation status — 2026-11-29
+
+Manual Android and Quest 2 tests confirmed working gameplay modes, mission completion,
+food collection, restart and recovery, menu interactions, HUD and flight controls; no
+new tracking or recentering issue was encountered. The Android menu button can appear
+outside a 6.7-inch display, and the Quest pause menu occasionally appears off-center.
+See [tasks.md](tasks.md) for exact confirmed cases and remaining acceptance criteria.
+All candidate locations, interruption/multitouch, complete profile validation, measured
+performance and formal VR comfort remain open. Earlier milestone statements are historical.
