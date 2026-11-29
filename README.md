@@ -15,7 +15,8 @@ Weeks follow the project calendar; historical SDD feature labels are unchanged.
 - Adopted the Blackbird: First Flight title and added a main menu, scenario selection, Free Exploration and Food for Survival, with platform-specific instructions and cross-platform UI.
 - Added pause, resume, restart and return-to-menu transitions, with flight-input gating and HUD visibility management.
 - Implemented randomized food distribution across 20 editable candidate locations: 5–7 portions are normally available and collecting three starts the return-to-refuge objective.
-- Created the earthworm model and animation and the preliminary static blackbird in Blender, integrated both into Unity, and added intermittent spatial blackbird audio.
+- Created an original animated earthworm model and a preliminary blackbird model in Blender and integrated both into Unity.
+- Implemented spatial ambient audio using blackbird recordings, played intermittently from different locations in the woodland to enhance immersion (spatial blackbird audio can be heard clearly after 1:00 meta demo).
 - Reviewed modularity, separation of concerns and SOLID tradeoffs. A read-only comparison confirmed that bird visual integration did not modify the existing motor, camera components, HMD compensation, lean steering, yaw-follow or recentering code.
 - Manually tested both modes, menu transitions, HUD and flight controls in the Editor, on Android and on Quest 2. Food collection, three-portion mission completion, randomized restart, recovery and state preservation also worked in the device tests.
 - Recorded updated Android, Quest and Blender demonstrations. Two device-specific menu positioning issues and preliminary bird visuals remain for future work.
