@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="470" viewBox="0 0 920 470" role="img">
+<title>Energy consumption and recovery</title>
+<desc>Exclusive activity categories; signed percentage points per active second. Food is a separate +5-point event.</desc>
+<rect width="920" height="470" fill="#fff"/>
+<g font-family="Arial, sans-serif" fill="#19352e">
+<text x="30" y="32" font-size="23" fill="#19352e" text-anchor="start">Energy consumption and recovery</text>
+<text x="30" y="57" font-size="14" fill="#19352e" text-anchor="start">Exclusive activity categories; signed percentage points per active second. Food is a separate +5-point event.</text>
+<text x="30" y="450" font-size="13" fill="#19352e" text-anchor="start">Configured/theoretical gameplay values; not measured results or biological data.</text>
+<path d="M410.0,103 L410.0,375" fill="none" stroke="#e4ece8" stroke-width="1"/>
+<text x="410.0" y="400" font-size="14" fill="#19352e" text-anchor="middle">-0.5</text>
+<path d="M515,103 L515,375" fill="none" stroke="#a8bdb5" stroke-width="1"/>
+<text x="515" y="400" font-size="14" fill="#19352e" text-anchor="middle">0</text>
+<path d="M620.0,103 L620.0,375" fill="none" stroke="#e4ece8" stroke-width="1"/>
+<text x="620.0" y="400" font-size="14" fill="#19352e" text-anchor="middle">+0.5</text>
+<path d="M725,103 L725,375" fill="none" stroke="#e4ece8" stroke-width="1"/>
+<text x="725" y="400" font-size="14" fill="#19352e" text-anchor="middle">+1</text>
+<path d="M830.0,103 L830.0,375" fill="none" stroke="#e4ece8" stroke-width="1"/>
+<text x="830.0" y="400" font-size="14" fill="#19352e" text-anchor="middle">+1.5</text>
+<text x="30" y="137" font-size="14" fill="#19352e" text-anchor="start">Active flight / accepted-wingbeat window</text>
+<rect x="378.5" y="115" width="136.5" height="30" rx="5" fill="#b8613d"/>
+<text x="370.5" y="137" font-size="14" fill="#19352e" text-anchor="end">-0.65</text>
+<text x="30" y="187" font-size="14" fill="#19352e" text-anchor="start">Airborne gliding</text>
+<rect x="494.0" y="165" width="21.0" height="30" rx="5" fill="#b8613d"/>
+<text x="486.0" y="187" font-size="14" fill="#19352e" text-anchor="end">-0.10</text>
+<text x="30" y="237" font-size="14" fill="#19352e" text-anchor="start">Ground movement</text>
+<rect x="504.5" y="215" width="10.5" height="30" rx="5" fill="#b8613d"/>
+<text x="496.5" y="237" font-size="14" fill="#19352e" text-anchor="end">-0.05</text>
+<text x="30" y="287" font-size="14" fill="#19352e" text-anchor="start">Stationary grounded rest</text>
+<rect x="515" y="265" width="168.0" height="30" rx="5" fill="#24785c"/>
+<text x="691.0" y="287" font-size="14" fill="#19352e" text-anchor="start">+0.80</text>
+<text x="30" y="337" font-size="14" fill="#19352e" text-anchor="start">Stationary rest near refuge</text>
+<rect x="515" y="315" width="294.0" height="30" rx="5" fill="#24785c"/>
+<text x="817.0" y="337" font-size="14" fill="#19352e" text-anchor="start">+1.40</text>
+<text x="550" y="426" font-size="15" fill="#19352e" text-anchor="middle">Energy change (percentage points / second)</text>
+</g></svg>

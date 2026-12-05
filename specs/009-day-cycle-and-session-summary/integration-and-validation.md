@@ -88,3 +88,8 @@ The existing shared GameplayMenu now places full VR panels in LateUpdate after v
 ## Superseding VR placement correction - 2026-12-05
 
 Physical feedback identified the gameplay Pause button as the original issue and a regression in the subsequent full-menu placement change. Full main/Pause/summary panels now use their original Update placement, camera rotation and observer translation; only the small gameplay Pause button gains the objective HUD viewing-region correction in LateUpdate. Summary geometry checked in a temporary untracked Editor scene: centre (.5,.5), distance 1.7m, XR raycaster enabled. Summary callbacks remain GameplaySession.Restart / ReturnToMenu. Timing, statistics, termination and environmental presentation are unchanged. Physical Quest positioning/ray acceptance remains open. See Feature 006 final focused correction record.
+
+
+## Human Quest demonstration evidence update
+
+The student's [full-session and critical-hunger Quest recordings](../008-needs-based-survival/tasks.md#human-quest-demonstration-evidence-update) are now linked in the Week 10 README. They are physical Survival demonstrations, not comprehensive validation of day visuals, statistics accuracy, summary rays or the latest menu positioning. Existing Editor evidence retains its original scope; remaining physical acceptance and Android recordings stay pending. No new AI-run test or independent video assessment was performed.

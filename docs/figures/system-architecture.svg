@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="670" viewBox="0 0 920 670" role="img">
+<title>Week 10 system architecture</title>
+<desc>Selected call, event and data-flow directions; other lifecycle calls and presentation omitted.</desc>
+<rect width="920" height="670" fill="#fff"/>
+<g font-family="Arial, sans-serif" fill="#19352e">
+<text x="30" y="32" font-size="23" fill="#19352e" text-anchor="start">Week 10 system architecture</text>
+<text x="30" y="57" font-size="14" fill="#19352e" text-anchor="start">Selected call, event and data-flow directions; other lifecycle calls and presentation omitted.</text>
+<text x="30" y="650" font-size="13" fill="#19352e" text-anchor="start">Solid arrows: calls/events. Dashed arrows: observed data. Clock has no condition dependency.</text>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#647970"/></marker></defs>
+<path d="M290,132 L330,132" fill="none" stroke="#647970" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M590,132 L630,132" fill="none" stroke="#647970" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="600" y="91" font-size="12" fill="#19352e" text-anchor="start">events</text>
+<path d="M420,165 L420,230" fill="none" stroke="#647970" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="410" y="202" font-size="12" fill="#19352e" text-anchor="end">motion / beats</text>
+<path d="M500,230 L500,165" fill="none" stroke="#647970" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="510" y="202" font-size="12" fill="#19352e" text-anchor="start">modifiers</text>
+<path d="M290,262 L330,262" fill="none" stroke="#647970" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="275" y="222" font-size="12" fill="#19352e" text-anchor="start">Collected</text>
+<path d="M630,262 L590,262" fill="none" stroke="#647970" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="605" y="222" font-size="12" fill="#19352e" text-anchor="start">begin / stop</text>
+<text x="30" y="340" font-size="15" fill="#19352e" text-anchor="start">Clock consumers (separate components; condition reads are named inside each observer)</text>
+<path d="M270,455 L310,455 L310,415 L360,415" fill="none" stroke="#647970" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M270,455 L310,455 L310,535 L360,535" fill="none" stroke="#647970" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="165" y="407" font-size="12" fill="#19352e" text-anchor="start">Advanced (dt)</text>
+<path d="M150,490 L150,610 L775,610 L775,570" fill="none" stroke="#647970" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="430" y="601" font-size="12" fill="#19352e" text-anchor="start">Advanced</text>
+<path d="M610,415 L910,415 L910,262 L890,262" fill="none" stroke="#647970" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="740" y="404" font-size="12" fill="#19352e" text-anchor="start">Expired → EndSurvival</text>
+<rect x="30" y="100" width="260" height="65" rx="5" fill="#e9f2ee"/>
+<text x="160.0" y="126" font-size="14" fill="#19352e" text-anchor="middle">Keyboard / Touch / Quest adapters</text>
+<text x="160.0" y="150" font-size="12" fill="#19352e" text-anchor="middle">Submit shared FlightCommand</text>
+<rect x="330" y="100" width="260" height="65" rx="5" fill="#e9f2ee"/>
+<text x="460.0" y="126" font-size="14" fill="#19352e" text-anchor="middle">BirdMotor → FlightDynamics</text>
+<text x="460.0" y="150" font-size="12" fill="#19352e" text-anchor="middle">Movement authority; actual motion</text>
+<rect x="630" y="100" width="260" height="65" rx="5" fill="#e9f2ee"/>
+<text x="760.0" y="126" font-size="14" fill="#19352e" text-anchor="middle">GameplayHapticFeedback</text>
+<text x="760.0" y="150" font-size="12" fill="#19352e" text-anchor="middle">Motor / food events → XRI players</text>
+<rect x="30" y="230" width="260" height="65" rx="5" fill="#e9f2ee"/>
+<text x="160.0" y="256" font-size="14" fill="#19352e" text-anchor="middle">FoodCollectible</text>
+<text x="160.0" y="280" font-size="12" fill="#19352e" text-anchor="middle">Placement: FoodDistribution / respawn</text>
+<rect x="330" y="230" width="260" height="65" rx="5" fill="#e9f2ee"/>
+<text x="460.0" y="256" font-size="14" fill="#19352e" text-anchor="middle">SurvivalCondition + pure math</text>
+<text x="460.0" y="280" font-size="12" fill="#19352e" text-anchor="middle">State, activity and flight modifiers</text>
+<rect x="630" y="230" width="260" height="65" rx="5" fill="#e9f2ee"/>
+<text x="760.0" y="256" font-size="14" fill="#19352e" text-anchor="middle">GameplaySession</text>
+<text x="760.0" y="280" font-size="12" fill="#19352e" text-anchor="middle">Begins/stops services; ends session</text>
+<rect x="30" y="420" width="240" height="70" rx="5" fill="#e9f2ee"/>
+<text x="150.0" y="446" font-size="14" fill="#19352e" text-anchor="middle">SessionClock</text>
+<text x="150.0" y="470" font-size="12" fill="#19352e" text-anchor="middle">Independent active-play time</text>
+<rect x="360" y="380" width="250" height="70" rx="5" fill="#e9f2ee"/>
+<text x="485.0" y="406" font-size="14" fill="#19352e" text-anchor="middle">CriticalHunger</text>
+<text x="485.0" y="430" font-size="12" fill="#19352e" text-anchor="middle">Reads SurvivalCondition.Hunger</text>
+<rect x="360" y="500" width="250" height="70" rx="5" fill="#e9f2ee"/>
+<text x="485.0" y="526" font-size="14" fill="#19352e" text-anchor="middle">SurvivalStatistics</text>
+<text x="485.0" y="550" font-size="12" fill="#19352e" text-anchor="middle">Reads condition / activity; result data</text>
+<rect x="660" y="500" width="230" height="70" rx="5" fill="#e9f2ee"/>
+<text x="775.0" y="526" font-size="14" fill="#19352e" text-anchor="middle">DayCycleController + profile</text>
+<text x="775.0" y="550" font-size="12" fill="#19352e" text-anchor="middle">Reads clock progress; light / sky</text>
+</g></svg>

@@ -1,12 +1,35 @@
 # Blackbird: First Flight
 
-Blackbird: First Flight is my Computer Science bachelor's thesis project, an educational bird simulation exploring woodland habitats and environmental challenges through the perspective of a common blackbird (*Turdus merula*). The current prototype focuses on flight, exploration and a feeding mission; educational content and environmental scenarios are planned.
+Blackbird: First Flight is my Computer Science bachelor's thesis project, an educational bird simulation exploring woodland habitats and environmental challenges through the perspective of a common blackbird (*Turdus merula*). The current alpha includes flight, exploration, a foraging mission and needs-based Survival; sourced educational content and environmental scenarios are planned.
 
 Alexandra-Maria Enăchescu · Group 3E1, Faculty of Computer Science, Alexandru Ioan Cuza University of Iași
 
 ## Development progress
 
 Weeks follow the project calendar; historical SDD feature labels are unchanged.
+
+### Week 10 — Needs-Based Survival and a Virtual Day (30 November–6 December 2026)
+
+**Progress:**
+
+- Added Survival Experience alongside unrestricted Free Exploration and Predefined Missions → the existing three-portion Foraging Mission with physical refuge return.
+- Implemented Hunger/Energy, food recovery, observed-activity energy costs, stationary/refuge recovery, gradual bounded flight penalties and continuous critical-hunger warning/early termination.
+- Reused dynamic food distribution/respawn, retained all 20 candidates and improved feeding accessibility within the existing boundary.
+- Added a configurable five-minute day, sunrise-to-nightfall lighting, sky, original woodland clouds and stars; compact time/condition HUD; statistics and a reason-specific final summary.
+- Added event-driven Quest haptic feedback; corrected Android UI and the Quest gameplay Pause button; centralized supported restart commands through the session lifecycle.
+- Completed a focused architecture review, compilation/reference checks, controlled Editor gameplay and accelerated smoke tests. Later UI checks used simulated camera geometry. Physical Quest Survival demonstrations are now available;
+
+See [gameplay rules and exact configuration](docs/survival-mechanics.md), [architecture and concrete design patterns](docs/architecture.md), and Feature [008](specs/008-needs-based-survival/tasks.md) / [009](specs/009-day-cycle-and-session-summary/integration-and-validation.md) evidence.
+
+**Demo Video:**
+
+- [Meta Quest 2 — Survival: Full 5-minute Session](https://youtu.be/oeDSuj1336I)
+- [Meta Quest 2 — Survival: Critical Hunger Scenario](https://youtu.be/ajJuo8wYfi0)
+
+**AI Usage:**
+
+- [AI Usage and Development Contributions](docs/ai-usage.md#week-10-documentation-and-contribution-summary--2026-12-05)
+- [Week 10 Prompt Summaries and Evidence](docs/ai-evidence/selected-excerpts.md#e17--needs-based-survival-balancing-and-accessibility)
 
 ### Week 9 — Gameplay Expansion and Visual Integration (23–29 November 2026)
 
@@ -23,8 +46,8 @@ Weeks follow the project calendar; historical SDD feature labels are unchanged.
 
 **Demo Video:**
 
-- [Meta Quest 2 — Updated Gameplay Demo](https://drive.google.com/file/d/1zIZ9L2gqPEQ5g31PHVTFnBJ409loVm3b/view?usp=drive_link)
-- [Android — Updated Gameplay Demo](https://drive.google.com/file/d/1xsl9unTcoNydoHWF8LGeJlABgqYGGMEj/view?usp=drive_link)
+- [Meta Quest 2 — Updated Gameplay Demo](https://youtu.be/mWvTrV0-bmU)
+- [Android — Updated Gameplay Demo](https://youtu.be/o5giAwRZrok)
 - [Blender — Original Earthworm Model and Animation](https://drive.google.com/file/d/17KiLtlmHOFGt_EDvSAfgmGhxokN09VIR/view?usp=drive_link)
 
 **AI Usage:**
@@ -43,7 +66,8 @@ Weeks follow the project calendar; historical SDD feature labels are unchanged.
 
 **Demo Video:**
 
-- [Partial Presentation — Gameplay Recordings](https://drive.google.com/drive/folders/1AuVQAdSvT0b8H74Cma8exRmAb-1h6rgX)
+- [Partial Presentation — Gameplay Recordings](https://youtu.be/0auMEFcCduk)
+- [Partial Presentation — Android](https://youtu.be/VdesTKArf44)
 
 ### Week 7 — Preparation for the Partial Presentation (9–15 November 2026)
 
@@ -67,8 +91,10 @@ Weeks follow the project calendar; historical SDD feature labels are unchanged.
 
 **Demo Video:**
 
-- [Week 6 — Meta Quest](demos/video_Meta_week3.mp4)
-- [Week 6 — Android](demos/video_android_week3.mp4)
+- [Week 6 — Meta Quest](https://youtu.be/03YimunzMkQ)
+- [Week 6 — Android](https://youtu.be/R94lK_2XW2E)
+
+These recordings originally used the development label “Week 3”; they remain in project-calendar Week 6 here.
 
 ### Week 5 — Woodland Graybox and Flight (26 October–1 November 2026)
 
@@ -96,7 +122,9 @@ Weeks follow the project calendar; historical SDD feature labels are unchanged.
 
 ## Current prototype
 
-Choose Free Exploration or Food for Survival from the main menu. In Food for Survival, collect three portions and physically return to the refuge and land. The HUD displays the objective and progress. Restart resets the mission and selects a new distribution where possible. Return to Nest is a recovery action that preserves food progress and does not itself complete the return objective. If insufficient candidate locations pass safety checks, the mission uses a validated fallback or refuses to start.
+Choose Free Exploration, Predefined Missions or Survival Experience. Free Exploration has no needs or time limit. Predefined Missions contains the original Foraging Mission: collect three portions, physically return to the refuge and land. Survival starts with Hunger/Energy at 100%, runs a 300-second virtual day, and lets the player choose when to forage and rest; prolonged critical hunger can end it early. The HUD shows conditions/time rather than a collection quota.
+
+Restart resets the current session and selects a new food distribution where applicable. Use the Pause menu or available completion/summary action; Android no longer has a separate gameplay Restart button. Return to Nest preserves needs/food/day state and does not itself complete the mission return. Unsafe food placement can use a validated fallback or refuse to start. See [mechanics](docs/survival-mechanics.md) for formulas, timers and limits.
 
 The shared motor handles walking, takeoff, landing, steering, wingbeats and gliding. Platform adapters provide input without duplicating movement rules. The environment is the editable `FlightPrototype` woodland, with terrain, trees, plants, rocks, refuge, feeding locations and a circular flight boundary. Some foliage and decorative background elements are not solid. See the [woodland integration record](specs/005-woodland-terrain/final-integration.md) and [collision policy](specs/005-woodland-terrain/collision-cleanup.md).
 
@@ -107,14 +135,14 @@ The blackbird is my preliminary static Blender model. It still needs visual refi
 | Platform | Controls and presentation |
 | --- | --- |
 | Meta Quest 2 | Left joystick for steering and speed; seated lean steering; two-controller wingbeats or right-trigger fallback; glide, first/third-person view and recentering. |
-| Android | On-screen steering, wingbeat, recovery and mission controls with a non-VR follow camera. |
+| Android | On-screen steering, wingbeat, recovery and Pause with a non-VR follow camera; restart through menus. |
 | Unity Editor | Keyboard and mouse in non-VR mode; XR Device Simulator for Quest development. |
 
-For keyboard debugging, focus the non-VR Game view: **A/D** steer, **W/S** control speed, **Space** takes off or triggers a wingbeat, **R** returns to the refuge and **N** restarts the mission. On Quest, active joystick input takes priority over lean; hold **X** to recenter and calibrate seated lean, and press right-controller **B** to switch viewpoints. See the [flight quickstart](specs/002-flight-system/quickstart.md) and [setup guide](docs/manual-setup.md) for details.
+For keyboard debugging, focus the non-VR Game view: **A/D** steer, **W/S** control speed, **Space** takes off or triggers a wingbeat, **R** returns to the refuge and **N** restarts the current session. On Quest, active joystick input takes priority over lean; hold **X** to recenter and calibrate seated lean, and press right-controller **B** to switch viewpoints. See the [flight quickstart](specs/002-flight-system/quickstart.md) and [setup guide](docs/manual-setup.md) for details.
 
 ## Architecture and setup
 
-`BirdMotor` and shared flight dynamics are independent of platform inputs. `GameplaySession` coordinates modes and transitions; `FoodDistribution`, `FoodCollectible` and `FoodMission` handle placement, collection and mission state, while UI components present feedback. The bird's visual hierarchy is separate from the physics root. `VRViewpoint` and Quest posture/input components work with the tracked rig. The [architecture review](specs/006-gameplay-modes/architecture-review.md) records the current tradeoffs and future boundaries.
+`BirdMotor` and shared flight dynamics are independent of platform inputs. `GameplaySession` coordinates modes and transitions; `FoodDistribution`, `FoodCollectible` and `FoodMission` handle placement, collection and mission state, while UI components present feedback. The bird's visual hierarchy is separate from the physics root. `VRViewpoint` and Quest posture/input components work with the tracked rig. The [current architecture](docs/architecture.md) describes the concrete dependencies and patterns; the earlier [architecture review](specs/006-gameplay-modes/architecture-review.md) remains historical context.
 
 The project uses **Unity 6000.3.25f1**, C# and URP 17.3.0, with Input System 1.20.0, XR Interaction Toolkit 3.3.2, OpenXR 1.17.0 and ProBuilder 6.1.4. Package versions are in [manifest.json](BirdLifeSimulator/Packages/manifest.json) and [packages-lock.json](BirdLifeSimulator/Packages/packages-lock.json).
 
@@ -122,18 +150,23 @@ Install the matching Unity Editor and Android Build Support with SDK, NDK and Op
 
 ## Testing and known limitations
 
+Week 10: I reported functional Survival/day-cycle Editor play and supplied the two physical Quest Survival demonstrations above. Existing ledgers record compilation, controlled movement/food/lifecycle checks and accelerated completion/restart tests; final UI corrections have static/geometric evidence. **Android recordings and remaining physical Android/Quest acceptance are pending.** Historical Week 9 results below do not validate the latest APKs.
+
 On 29 November 2026, I manually verified both gameplay modes, main menu and mode selection, pause/resume/restart/return, HUD visibility and flight controls on Android and Meta Quest 2. Quest menu text and rays were usable, and no new tracking or recentering issue was encountered. Android touch and menu interactions worked apart from the positioning issue below.
 
 I also verified 5–7 food portions, three-portion mission completion and return to the refuge, randomized restart and progress reset, preservation of distribution during pause, viewpoint switching and recovery, and clean Free Exploration transitions. Earthworms, animation, indicators and food collection were visible and working on both devices; the locations encountered were accessible. This does not establish accessibility of every candidate point.
 
 Known limitations:
 
-- On a 6.7-inch Android phone, a menu interaction button appears above the visible screen; responsive sizing, aspect ratios and safe areas need review.
-- The Quest pause menu occasionally opens off-center; the objective UI did not show the same issue.
+- **Confirmed Quest 2 observations:** right-trigger wingbeat fallback works intermittently; physical controller wingbeats work correctly. Lean steering becomes functional only after manual recentering with **X** (pre-existing issue). Root causes have not been established.
+- **Preliminary Quest 2 observation:** haptic feedback appears functional; event coverage, intensity and comfort are not yet fully validated.
+- **Pending validation:** the Android Pause safe-area correction and latest Quest gameplay Pause-button/main-menu positioning fixes still need final physical confirmation. These observations do not close remaining UI/ray checks or Week 10 device acceptance.
 - The preliminary blackbird needs geometry and first-person presentation refinement, rigging and final animations.
 - Android multitouch/interruption cases, full profile validation, measured frame timing, sustained thermals and formal VR comfort evaluation remain open.
 
-Next, I plan to refine the model in Blender, address the two menu issues, continue device testing and add educational and environmental content. See the [validation report](docs/foundation-validation.md) and Feature [006](specs/006-gameplay-modes/tasks.md) and [007](specs/007-dynamic-food-distribution/tasks.md) task records.
+Separate [technical debt](docs/architecture.md#technical-debt-and-potential-risks): legacy Feature 006 installer, potential scaled/unscaled time discrepancies, and optional Runtime directory organization. These are not additional confirmed device bugs.
+
+Next, I will complete the remaining Android/Quest checks and supply the Week 10 Android demonstrations. Educational feedback/quiz and environmental scenarios remain future work; model refinement is separate. See the [validation report](docs/foundation-validation.md) and Feature [006](specs/006-gameplay-modes/tasks.md) and [007](specs/007-dynamic-food-distribution/tasks.md) task records.
 
 ## Credits and documentation
 

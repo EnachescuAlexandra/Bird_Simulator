@@ -1,8 +1,8 @@
 # Selected genuine AI-workflow excerpts
 
-These are selected verbatim slices from user messages in an original Codex session log and the current conversation, not reconstructed prompts. IDE headers and all unselected surrounding content are omitted. The English wording and Markdown in each selected slice are unchanged; result paragraphs below are editorial summaries, not transcript quotations. Source aliases and message line numbers locate the earlier excerpts; later entries identify their source messages in the current conversation. No raw logs, hidden reasoning, tool payloads, screenshots, account paths or device identifiers are published.
+Earlier entries contain selected verbatim slices from user messages in an original Codex session log and the current conversation, not reconstructed prompts. Entries E17-E22 are explicitly labelled editorial prompt summaries of available Week 10 messages; they are not transcript quotations. IDE headers and all unselected surrounding content are omitted. The English wording and Markdown in each selected slice are unchanged; result paragraphs below are editorial summaries, not transcript quotations. Source aliases and message line numbers locate the earlier excerpts; later entries identify their source messages in the current conversation. No raw logs, hidden reasoning, tool payloads, screenshots, account paths or device identifiers are published.
 
-Source S5 is defined in [sources.md](sources.md). Only the quoted slices, not complete messages, are approved for publication in this review. These excerpts show instructions and reports; they do not independently prove APK behavior or human code review.
+Source S5 is defined in [sources.md](sources.md). Publication uses selected quoted slices and explicitly labelled editorial summaries, not complete messages. These entries show instructions and reports; they do not independently prove APK behavior or human code review.
 
 
 ## E01 — Inspect first and preserve the foundation
@@ -136,3 +136,52 @@ Source: current conversation, final Week 9 documentation and validation request.
 > - Pause, resume, restart and return-to-menu functionality work.
 
 **Result / interpretation:** These are reported manual test results on Android and Quest 2. The same report identified an Android menu button outside the screen and an occasionally off-center Quest pause menu; detailed performance and comfort validation remain open.
+
+
+## E17 — Needs-based Survival, balancing and accessibility
+
+Source: current conversation, Week 10 roadmap/Feature 008 implementation, gameplay balancing and food-accessibility requests.
+
+**Prompt summary (editorial, not a quotation):** Following the supervisor's implicit-needs feedback, the student approved Hunger/Energy Survival alongside unrestricted exploration and the original three-food mission. The student supplied balancing targets, requested actual-movement classification and meaningful applied-penalty warnings, and reported inaccessible food points. Later requests specified progressive Energy penalties without changing hunger curves or recovery rates.
+
+**Result / evidence:** AI-assisted SDD, condition/modifier/HUD/respawn work and focused Editor checks are recorded in [Feature 008](../../specs/008-needs-based-survival/tasks.md). Shared candidate validation/relocation and controlled accessibility evidence are in [Feature 007](../../specs/007-dynamic-food-distribution/tasks.md). Targets and gameplay choices are human-directed abstractions, not scientific measurements; existing measurements have their recorded configurations and limits.
+
+## E18 — Modular day, procedural sky and original clouds
+
+Source: current conversation, Feature 009 implementation and original-cloud restoration requests.
+
+**Prompt summary (editorial, not a quotation):** The student requested a configurable 300-second day, distinct visual phases, lightweight stars, statistics and a summary; then reported missing original clouds and asked to reuse their appearance without changing gameplay.
+
+**Result / evidence:** AI assisted with independent clock/profile/environment components, procedural sky/stars, original-panorama-derived cloud mask and summary integration. [Feature 009 validation](../../specs/009-day-cycle-and-session-summary/integration-and-validation.md) separates accelerated clock/end/restoration evidence from visual/device acceptance. The student reported Editor visual functionality; this is not an AI-performed physical test.
+
+## E19 — Critical hunger, session termination and haptics
+
+Source: current conversation, Final Survival Refinements and VR Haptic Feedback request.
+
+**Prompt summary (editorial, not a quotation):** The student specified continuous critical-hunger grace/warning/reset rules, safe early termination through the existing summary, stronger activity-based Energy balancing and short actual-event Quest haptic impulses.
+
+**Result / evidence:** [Feature 008 refinement records](../../specs/008-needs-based-survival/tasks.md) disclose AI implementation, serialized rates and the accelerated critical-end/restart/normal-end smoke. Haptics use a separate event bridge and existing XRI outputs. The student later reported apparently functional physical haptics; complete event coverage, intensity and comfort remain pending. No new test is inferred from this summary.
+
+## E20 — Architecture review and focused UI/restart corrections
+
+Source: current conversation, pre-commit technical/architecture review and Final Focused Corrections Before Commit requests, including the Pause-button clarification.
+
+**Prompt summary (editorial, not a quotation):** The student requested a read-only concrete SOLID/regression/commit review, then authorized removal of Android's redundant direct Restart and centralized remaining restart routes. The student clarified that the original Quest issue concerned the gameplay Pause BUTTON and requested restoration of the previously satisfactory main menu after the overly broad LateUpdate correction.
+
+**Result / evidence:** AI reviewed existing responsibilities and tradeoffs without a broad refactor. [Feature 006 final correction record](../../specs/006-gameplay-modes/tasks.md) and [Feature 008](../../specs/008-needs-based-survival/tasks.md) document button removal, existing-event routing to GameplaySession.Restart, restored full-panel behavior and objective-HUD-style Pause-button reanchoring. [Feature 009](../../specs/009-day-cycle-and-session-summary/integration-and-validation.md) records the superseding summary placement. Earlier placement work was revised, not presented as final headset success. Latest Pause-button/main-menu physical confirmation remains open.
+
+## E21 — Technical documentation and reproducible figures
+
+Source: current conversation, Week 10 Technical Documentation, Architecture and Gameplay Rules request and subsequent documentation-only refinements.
+
+**Prompt summary (editorial, not a quotation):** The student requested concise documentation based on committed configuration, four prioritized figures, concrete patterns rather than generic SOLID explanations, and separation of known bugs, potential risks and optional debt. The student requested removal of commit labels from figures while preserving the Markdown reproducibility reference.
+
+**Result / evidence:** AI drafted [mechanics](../survival-mechanics.md), [architecture](../architecture.md) and [the portable figure generator](../figures/generate.py). Source configuration is commit `4f92810`; graph curves use serialized Hermite tangents, and calculated rates are not experimental or biological evidence. Independent clock consumers and actual event/data directions are distinguished. Documentation checks cover local links, UTF-8, SVG and deterministic regeneration; they are not runtime validation.
+
+## E22 — Human physical observations and Quest recordings
+
+Source: current conversation, final documentation refinements and Week 10 Quest Demonstrations and AI Evidence Update.
+
+**Prompt summary (editorial, not a quotation):** The student reported intermittent right-trigger fallback, working physical wingbeats, pre-existing lean steering requiring initial X recenter, and apparently functional haptics. The student supplied physical Quest recordings labelled [full five-minute Survival](https://youtu.be/oeDSuj1336I) and [critical hunger](https://youtu.be/ajJuo8wYfi0), explicitly retaining remaining control/UI acceptance and Android recordings as pending.
+
+**Result / evidence:** Testing, controller operation, gameplay observations and recordings are human contributions. AI added links and bounded disclosure; it did not view/independently assess the videos or perform new device tests. The supplied recordings demonstrate current Survival, not comprehensive control, ray, performance or comfort acceptance. No root cause is assigned to the trigger/lean observations, and latest Pause-button/main-menu fixes are not marked physically confirmed.

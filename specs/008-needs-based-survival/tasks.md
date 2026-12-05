@@ -228,3 +228,8 @@ Changed for this follow-up: SurvivalCondition.cs (curve/configuration and evalua
 ## Final pre-commit correction - 2026-12-05
 
 After physical feedback, Android direct Restart was removed and existing Keyboard/Quest/Touch restart UnityEvents were rewired through GameplaySession.Restart (all three targets verified in Editor). Pause and summary keep central restart; mission completion keeps its existing Quest request chain, now reaching the session lifecycle. Removed only obsolete SurvivalHud restart-label presentation. No changes to condition math, rates, critical hunger, respawn or session transitions. Live curve values remain energy 100/90/80/60/40/20/10/0 -> penalty 0/0/.05/.12/.20/.25/.30/.35. Stopped Unity compilation passed; UI geometry/reference checks are recorded in Feature 006. Physical mode/restart acceptance remains pending; no previous pending device task is closed.
+
+
+## Human Quest demonstration evidence update
+
+The student supplied physical Quest 2 recordings labelled [full five-minute Survival](https://youtu.be/oeDSuj1336I) and [critical hunger](https://youtu.be/ajJuo8wYfi0). These demonstrate the current Survival implementation; no additional acceptance checkbox is closed from the links alone. Intermittent right-trigger fallback, initial X recenter required for lean and apparently functional preliminary haptics remain human-reported observations, without diagnosed causes. Latest Pause-button/main-menu positioning, full control/haptic/comfort/regression acceptance and Android recordings remain pending. Codex only updated documentation; it did not inspect the video contents or run new tests. See [Week 10 AI evidence](../../docs/ai-evidence/selected-excerpts.md#e22--human-physical-observations-and-quest-recordings).
