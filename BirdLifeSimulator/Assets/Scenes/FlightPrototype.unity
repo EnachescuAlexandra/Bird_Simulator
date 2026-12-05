@@ -14829,85 +14829,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2568520969624289885, guid: 92ca12a45a7fc5a4595293462cab2616, type: 3}
   m_PrefabInstance: {fileID: 234885151}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &235698456
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 235698457}
-  - component: {fileID: 235698459}
-  - component: {fileID: 235698458}
-  m_Layer: 0
-  m_Name: Label
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &235698457
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 235698456}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 436968822}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -12, y: -8}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &235698458
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 235698456}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 20
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
-    m_LineSpacing: 1
-  m_Text: Restart Mission
---- !u!222 &235698459
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 235698456}
-  m_CullTransparentMesh: 1
 --- !u!1001 &237126325
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19541,9 +19462,9 @@ MonoBehaviour:
   restartMissionRequested:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2098134388}
-        m_TargetAssemblyTypeName: BirdLife.Gameplay.FoodMission, Assembly-CSharp
-        m_MethodName: RestartMission
+      - m_Target: {fileID: 1226854318}
+        m_TargetAssemblyTypeName: BirdLife.Gameplay.GameplaySession, Assembly-CSharp
+        m_MethodName: Restart
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -19572,9 +19493,9 @@ MonoBehaviour:
   restartMissionRequested:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2098134388}
-        m_TargetAssemblyTypeName: BirdLife.Gameplay.FoodMission, Assembly-CSharp
-        m_MethodName: RestartMission
+      - m_Target: {fileID: 1226854318}
+        m_TargetAssemblyTypeName: BirdLife.Gameplay.GameplaySession, Assembly-CSharp
+        m_MethodName: Restart
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -19608,9 +19529,9 @@ MonoBehaviour:
   restartMissionRequested:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2098134388}
-        m_TargetAssemblyTypeName: BirdLife.Gameplay.FoodMission, Assembly-CSharp
-        m_MethodName: RestartMission
+      - m_Target: {fileID: 1226854318}
+        m_TargetAssemblyTypeName: BirdLife.Gameplay.GameplaySession, Assembly-CSharp
+        m_MethodName: Restart
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -19996,7 +19917,7 @@ Transform:
   m_GameObject: {fileID: 348381501}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -20, y: 3.5767922, z: -56}
+  m_LocalPosition: {x: -15.807808, y: 0.83737946, z: -44.761864}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -23877,96 +23798,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 462942066013090988, guid: 65f806d7df4ab2b439b578b4f1f0928f, type: 3}
   m_PrefabInstance: {fileID: 436957557}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &436968821
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 436968822}
-  - component: {fileID: 436968825}
-  - component: {fileID: 436968824}
-  - component: {fileID: 436968823}
-  m_Layer: 0
-  m_Name: RestartMission
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &436968822
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 436968821}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 235698457}
-  m_Father: {fileID: 1115495637}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -140, y: 305}
-  m_SizeDelta: {x: 180, y: 56}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &436968823
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 436968821}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6d54531977ecb194c95e2d3aa7a5d72a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.OnScreen.OnScreenButton
-  m_ControlPath: <Gamepad>/buttonWest
---- !u!114 &436968824
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 436968821}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 0.42, g: 0.23, b: 0.1, a: 0.95}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &436968825
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 436968821}
-  m_CullTransparentMesh: 1
 --- !u!1 &441098953
 GameObject:
   m_ObjectHideFlags: 0
@@ -27813,7 +27644,7 @@ Transform:
   m_GameObject: {fileID: 538648102}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -56, y: 2.3353105, z: 4.0000076}
+  m_LocalPosition: {x: -47.380554, y: 0.5746155, z: 3.3486252}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -33858,6 +33689,28 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4990737221031483353, guid: f936b7deb15100e4c9ccdb03e8528be3, type: 3}
   m_PrefabInstance: {fileID: 665628863}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &665628867 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7513739563728518059, guid: f936b7deb15100e4c9ccdb03e8528be3, type: 3}
+  m_PrefabInstance: {fileID: 665628863}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b734f2bd29eeddd4d85afb0c266228c3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+--- !u!114 &665628868 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 19336364405582199, guid: f936b7deb15100e4c9ccdb03e8528be3, type: 3}
+  m_PrefabInstance: {fileID: 665628863}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b734f2bd29eeddd4d85afb0c266228c3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!114 &665628871 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4813827972243560024, guid: f936b7deb15100e4c9ccdb03e8528be3, type: 3}
@@ -49754,7 +49607,7 @@ Transform:
   m_GameObject: {fileID: 927942715}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 28, y: 1.7683368, z: 52.000015}
+  m_LocalPosition: {x: 23.282684, y: 0.50203896, z: 41.38214}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -52347,7 +52200,7 @@ Transform:
   m_GameObject: {fileID: 989449213}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 46, y: 1.7413745, z: -32}
+  m_LocalPosition: {x: 37.58255, y: 0.23640966, z: -28.840027}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -57484,7 +57337,6 @@ RectTransform:
   - {fileID: 771095550}
   - {fileID: 796433691}
   - {fileID: 1017266377}
-  - {fileID: 436968822}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -61022,7 +60874,7 @@ Transform:
   m_GameObject: {fileID: 1203460799}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -50, y: 1.6334379, z: -32}
+  m_LocalPosition: {x: -40.086754, y: 0.24122667, z: -25.335526}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -61925,6 +61777,15 @@ GameObject:
   - component: {fileID: 1226854319}
   - component: {fileID: 1226854318}
   - component: {fileID: 1226854317}
+  - component: {fileID: 1226854322}
+  - component: {fileID: 1226854321}
+  - component: {fileID: 1226854320}
+  - component: {fileID: 1226854326}
+  - component: {fileID: 1226854325}
+  - component: {fileID: 1226854324}
+  - component: {fileID: 1226854323}
+  - component: {fileID: 1226854328}
+  - component: {fileID: 1226854327}
   m_Layer: 0
   m_Name: Gameplay Session
   m_TagString: Untagged
@@ -61969,6 +61830,14 @@ MonoBehaviour:
   catalog: {fileID: 11400000, guid: 06df59cc7c5a92447918f10c174ed2d5, type: 2}
   bird: {fileID: 1779563028}
   mission: {fileID: 2098134388}
+  survival: {fileID: 1226854322}
+  respawn: {fileID: 1226854321}
+  clock: {fileID: 1226854326}
+  dayCycle: {fileID: 1226854325}
+  statistics: {fileID: 1226854324}
+  summary: {fileID: 1226854323}
+  criticalHunger: {fileID: 1226854328}
+  haptics: {fileID: 1226854327}
   feedback: {fileID: 1984858603}
   food:
   - {fileID: 1622683592}
@@ -61996,6 +61865,440 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1226854320
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1226854316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b358b574ab9cc3a4785c9b2581f10f51, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::BirdLife.Gameplay.SurvivalHud
+  condition: {fileID: 1226854322}
+  session: {fileID: 1226854318}
+  clock: {fileID: 1226854326}
+  dayCycle: {fileID: 1226854325}
+  criticalHunger: {fileID: 1226854328}
+  vrOffset: {x: -0.55, y: 0.36, z: 1.6}
+  backgroundColor: {r: 0.035, g: 0.09, b: 0.07, a: 0.88}
+  hungerColor: {r: 0.86, g: 0.65, b: 0.32, a: 1}
+  energyColor: {r: 0.5, g: 0.76, b: 0.55, a: 1}
+--- !u!114 &1226854321
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1226854316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f15863710de590642bac26b2521cc80c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::BirdLife.Gameplay.SurvivalFoodRespawn
+  distribution: {fileID: 2098134389}
+  portions:
+  - {fileID: 1622683592}
+  - {fileID: 864404952}
+  - {fileID: 989306677}
+  - {fileID: 2128048981}
+  - {fileID: 515178146}
+  - {fileID: 300213124}
+  - {fileID: 1891294541}
+  delaySeconds: 35
+  retrySeconds: 3
+  playerExclusionDistance: 4
+--- !u!114 &1226854322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1226854316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 218183e5ef61b5d428a00f85f2d7ca55, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::BirdLife.Gameplay.SurvivalCondition
+  bird: {fileID: 1779563028}
+  refuge: {fileID: 232007238}
+  food:
+  - {fileID: 1622683592}
+  - {fileID: 864404952}
+  - {fileID: 989306677}
+  - {fileID: 2128048981}
+  - {fileID: 515178146}
+  - {fileID: 300213124}
+  - {fileID: 1891294541}
+  initialHunger: 100
+  initialEnergy: 100
+  hungerPerSecond: 0.035
+  flightHungerExtra: 0.025
+  wingbeatEnergyPerSecond: 0.65
+  glideEnergyPerSecond: 0.1
+  groundEnergyPerSecond: 0.05
+  restEnergyPerSecond: 0.8
+  refugeEnergyPerSecond: 1.4
+  foodHungerReduction: 28
+  foodEnergyRecovery: 5
+  refugeRadius: 2
+  wingbeatWindow: 1
+  stationarySpeed: 0.08
+  hungerSpeed:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 30
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 50
+      value: 0.95
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 75
+      value: 0.8
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 100
+      value: 0.65
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  hungerWing:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 30
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 50
+      value: 0.95
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 75
+      value: 0.8
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 100
+      value: 0.65
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  hungerClimb:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 30
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 50
+      value: 0.9
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 75
+      value: 0.7
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 100
+      value: 0.5
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  energyPenalty:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.35
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 10
+      value: 0.3
+      inSlope: -0.005
+      outSlope: -0.005
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 20
+      value: 0.25
+      inSlope: -0.0033333336
+      outSlope: -0.0033333336
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 40
+      value: 0.2
+      inSlope: -0.0032499998
+      outSlope: -0.0032499998
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 60
+      value: 0.12
+      inSlope: -0.0037500001
+      outSlope: -0.0037500001
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 80
+      value: 0.05
+      inSlope: -0.0039999997
+      outSlope: -0.0039999997
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 90
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 100
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 137
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  maximumEnergyPenalty: 0.35
+  minimumSpeed: 0.5
+  minimumWing: 0.55
+  minimumClimb: 0.5
+  modifierChangePerSecond: 0.1
+  warningPenaltyThreshold: 0.05
+--- !u!114 &1226854323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1226854316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8ab2760e5a5db0408cb7f1259415bac, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::BirdLife.Gameplay.SessionSummary
+--- !u!114 &1226854324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1226854316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cf634ca494c27847a737a79c68e7854, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::BirdLife.Gameplay.SurvivalStatistics
+  clock: {fileID: 1226854326}
+  condition: {fileID: 1226854322}
+  severeHunger: 75
+  lowEnergy: 20
+--- !u!114 &1226854325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1226854316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e660a303aae60d40ac9655b9dd1a5d1, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::BirdLife.Gameplay.DayCycleController
+  clock: {fileID: 1226854326}
+  profile: {fileID: 11400000, guid: eee861011b70d69478883efa0b99c4dc, type: 2}
+  sun: {fileID: 443898655}
+--- !u!114 &1226854326
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1226854316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d03b759a42ca5e468ac378186226e39, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::BirdLife.Gameplay.SessionClock
+  durationSeconds: 300
+  startHour: 6
+  endHour: 20
+--- !u!114 &1226854327
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1226854316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19869016eda8ca94c990dc4ce040792d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::BirdLife.Gameplay.GameplayHapticFeedback
+  bird: {fileID: 1779563028}
+  food:
+  - {fileID: 1622683592}
+  - {fileID: 864404952}
+  - {fileID: 989306677}
+  - {fileID: 2128048981}
+  - {fileID: 515178146}
+  - {fileID: 300213124}
+  - {fileID: 1891294541}
+  controllers:
+  - {fileID: 665628868}
+  - {fileID: 665628867}
+  hapticsEnabled: 1
+  cooldown: 0.12
+  wingbeat:
+    amplitude: 0.1
+    duration: 0.035
+  takeoff:
+    amplitude: 0.16
+    duration: 0.06
+  landing:
+    amplitude: 0.12
+    duration: 0.05
+  feeding:
+    amplitude: 0.18
+    duration: 0.07
+--- !u!114 &1226854328
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1226854316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4299a23d0bb9d874f8e57fe5a7187b15, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::BirdLife.Gameplay.CriticalHunger
+  condition: {fileID: 1226854322}
+  clock: {fileID: 1226854326}
+  failureEnabled: 1
+  criticalThreshold: 100
+  recoveryThreshold: 90
+  maximumDuration: 150
+  warningAfter: 60
+  thresholdTolerance: 0.001
 --- !u!1001 &1230818668
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -69099,7 +69402,7 @@ Transform:
   m_GameObject: {fileID: 1414033946}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 40.000008, y: 2.1284037, z: -44}
+  m_LocalPosition: {x: 31.615623, y: 0.111246586, z: -35.277184}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -77507,7 +77810,7 @@ Transform:
   m_GameObject: {fileID: 1620142321}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 16, y: 0.5291581, z: -50}
+  m_LocalPosition: {x: 14.324463, y: 0.1039443, z: -45.26393}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -96809,6 +97112,7 @@ MonoBehaviour:
     m_Extent: {x: 60, y: 10, z: 60}
   circularBoundary: 1
   boundaryRadius: 60
+  boundaryApproachInset: 11.5
   minimumSeparation: 3
   minimumAvailable: 5
   maximumAvailable: 7

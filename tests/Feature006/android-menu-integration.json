@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval_file",
+    "parameters": {
+      "file": "C:/Users/crist/UnityProjects/Bird_Simulator/tests/Feature006/android-menu-verify.cs"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "scene": "Assets/Scenes/FlightPrototype.unity",
+        "dirty": false,
+        "playing": false,
+        "compiling": false,
+        "menu": "Gameplay Session",
+        "sessionReference": true,
+        "questReference": true,
+        "script": "Assets/Gameplay/Runtime/GameplayMenu.cs"
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\crist\\UnityProjects\\Bird_Simulator\\BirdLifeSimulator"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

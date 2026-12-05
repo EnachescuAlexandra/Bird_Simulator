@@ -190,3 +190,9 @@ outside a 6.7-inch display, and the Quest pause menu occasionally appears off-ce
 See [tasks.md](tasks.md) for exact confirmed cases and remaining acceptance criteria.
 All candidate locations, interruption/multitouch, complete profile validation, measured
 performance and formal VR comfort remain open. Earlier milestone statements are historical.
+
+## Gameplay haptic feedback — authorized 2026-12-05
+
+A separate GameplayHapticFeedback bridge observes BirdMotor's accepted-wingbeat and post-contact takeoff/landing events, plus successful FoodCollectible.Collected events. Motor changes are observations only; no movement formulas, input rules or camera transforms change. The bridge reuses existing left/right XRI 3.3.2 HapticImpulsePlayers and their existing action references, with no additional package/configuration. It supports all session modes and an external TryPulse event entry point. Session input activation gates haptics at start/pause/end; disable/unsubscribe prevents duplicates. Optional outputs and absent devices return false through XRI rather than throwing. Pulse defaults: wingbeat .10/35ms, takeoff .16/60ms, landing .12/50ms, feeding .18/70ms; shared cooldown .12s, configurable enabled toggle and per-event amplitudes/durations. A zero-amplitude cancellation is sent for an in-progress owned pulse when the session is gated off. Controller multiplier remains unchanged.
+
+Acceptance is split: stopped compilation, serialized wiring and no-controller call path in Editor; actual Quest delivery/intensity/comfort remains student validation. This is lightweight feedback, not a new flight or survival system. See tasks T022/T023.

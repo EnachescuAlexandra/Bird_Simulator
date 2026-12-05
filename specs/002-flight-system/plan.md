@@ -176,3 +176,7 @@ outside a 6.7-inch display, and the Quest pause menu occasionally appears off-ce
 See [tasks.md](tasks.md) for exact confirmed cases and remaining acceptance criteria.
 All candidate locations, interruption/multitouch, complete profile validation, measured
 performance and formal VR comfort remain open. Earlier milestone statements are historical.
+
+## Haptic integration note - 2026-12-05
+
+GameplayHapticFeedback is a feedback bridge on the existing Gameplay Session object, with serialized BirdMotor/food/output references. BirdMotor emits only System.Action observations after resolving movement; XR APIs remain in the bridge. GameplaySession gates feedback through existing input activation; no rule depends on Survival. Existing left/right XRI HapticImpulsePlayers are reused, with no duplicated controller manager or input actions. Configuration/verification and manual Quest checks are recorded in [Feature 008 final refinement evidence](../008-needs-based-survival/tasks.md#final-refinement-evidence---2026-12-05).

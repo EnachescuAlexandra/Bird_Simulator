@@ -1,0 +1,97 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval_file",
+    "parameters": {
+      "file": "C:/Users/crist/UnityProjects/Bird_Simulator/tests/Feature009/verify-integration.cs"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "scene": "Assets/Scenes/FlightPrototype.unity",
+        "dirty": true,
+        "playing": false,
+        "compiling": false,
+        "duration": 300,
+        "configured": true,
+        "sessionClock": true,
+        "sessionCycle": true,
+        "sessionStats": true,
+        "sessionSummary": true,
+        "statsClock": true,
+        "statsCondition": true,
+        "hudClock": true,
+        "hudCycle": true,
+        "sky": "Skybox/Panoramic",
+        "sun": "Directional Light",
+        "shaderErrors": [],
+        "profileSamples": [
+          {
+            "progress": 0,
+            "phase": "Sunrise",
+            "sunElevation": 7,
+            "intensity": 0.65,
+            "horizon": "RGBA(1.000, 0.600, 0.370, 1.000)",
+            "zenith": "RGBA(0.300, 0.230, 0.470, 1.000)",
+            "stars": 0
+          },
+          {
+            "progress": 0.2,
+            "phase": "Morning",
+            "sunElevation": 31.18656,
+            "intensity": 1.01384842,
+            "horizon": "RGBA(0.820, 0.700, 0.665, 1.000)",
+            "zenith": "RGBA(0.215, 0.315, 0.625, 1.000)",
+            "stars": 0
+          },
+          {
+            "progress": 0.43,
+            "phase": "Midday",
+            "sunElevation": 64.66648,
+            "intensity": 1.22583354,
+            "horizon": "RGBA(0.640, 0.800, 0.960, 1.000)",
+            "zenith": "RGBA(0.130, 0.400, 0.780, 1.000)",
+            "stars": 0
+          },
+          {
+            "progress": 0.65,
+            "phase": "Afternoon",
+            "sunElevation": 35.0000076,
+            "intensity": 1.08240008,
+            "horizon": "RGBA(0.712, 0.698, 0.792, 1.000)",
+            "zenith": "RGBA(0.166, 0.352, 0.700, 1.000)",
+            "stars": 0
+          },
+          {
+            "progress": 0.86,
+            "phase": "Sunset",
+            "sunElevation": 4.83437061,
+            "intensity": 0.494011849,
+            "horizon": "RGBA(0.941, 0.283, 0.132, 1.000)",
+            "zenith": "RGBA(0.291, 0.152, 0.363, 1.000)",
+            "stars": 0.0824345052
+          },
+          {
+            "progress": 1,
+            "phase": "Nightfall",
+            "sunElevation": -8,
+            "intensity": 0.03,
+            "horizon": "RGBA(0.120, 0.180, 0.300, 1.000)",
+            "zenith": "RGBA(0.025, 0.045, 0.120, 1.000)",
+            "stars": 1
+          }
+        ]
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\crist\\UnityProjects\\Bird_Simulator\\BirdLifeSimulator"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,562 @@
+[
+  {
+    "point": "Feeding Point 01",
+    "approach": "walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": false,
+    "seconds": 30.0,
+    "remaining": 0.6805106,
+    "travelled": 1.35305035,
+    "final": [
+      -19.77721,
+      3.396851,
+      -55.3826828
+    ]
+  },
+  {
+    "point": "Feeding Point 01",
+    "approach": "takeoff-glide-walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": false,
+    "seconds": 30.0,
+    "remaining": 0.861815453,
+    "travelled": 2.91848922,
+    "final": [
+      -19.718792,
+      3.349565,
+      -55.2176857
+    ]
+  },
+  {
+    "point": "Feeding Point 02",
+    "approach": "walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 2.98,
+    "remaining": 0.298156649,
+    "travelled": 1.67455053,
+    "final": [
+      15.9083738,
+      0.491965353,
+      -49.71872
+    ]
+  },
+  {
+    "point": "Feeding Point 02",
+    "approach": "takeoff-glide-walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 3.46,
+    "remaining": 0.298523515,
+    "travelled": 3.01517487,
+    "final": [
+      15.9067135,
+      0.49196744,
+      -49.7188759
+    ]
+  },
+  {
+    "point": "Feeding Point 03",
+    "approach": "walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": false,
+    "seconds": 30.0,
+    "remaining": 0.6621483,
+    "travelled": 1.35610974,
+    "final": [
+      39.56188,
+      1.98126841,
+      -43.5258331
+    ]
+  },
+  {
+    "point": "Feeding Point 03",
+    "approach": "takeoff-glide-walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": false,
+    "seconds": 30.0,
+    "remaining": 0.8392788,
+    "travelled": 2.93208122,
+    "final": [
+      39.4483681,
+      1.94311857,
+      -43.3952255
+    ]
+  },
+  {
+    "point": "Feeding Point 04",
+    "approach": "walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": false,
+    "seconds": 30.0,
+    "remaining": 0.5561548,
+    "travelled": 1.43587828,
+    "final": [
+      -49.5325661,
+      1.54681587,
+      -31.7113647
+    ]
+  },
+  {
+    "point": "Feeding Point 04",
+    "approach": "takeoff-glide-walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": false,
+    "seconds": 30.0,
+    "remaining": 0.7175974,
+    "travelled": 3.03677869,
+    "final": [
+      -49.39865,
+      1.52230787,
+      -31.6245327
+    ]
+  },
+  {
+    "point": "Feeding Point 05",
+    "approach": "walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 5.79999971,
+    "remaining": 0.296950161,
+    "travelled": 1.711796,
+    "final": [
+      45.7545662,
+      1.67932,
+      -31.8447876
+    ]
+  },
+  {
+    "point": "Feeding Point 05",
+    "approach": "takeoff-glide-walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 7.02,
+    "remaining": 0.299057871,
+    "travelled": 3.10464549,
+    "final": [
+      45.753006,
+      1.67889321,
+      -31.8433933
+    ]
+  },
+  {
+    "point": "Feeding Point 06",
+    "approach": "walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 2.8,
+    "remaining": 0.296506077,
+    "travelled": 1.67725933,
+    "final": [
+      39.74271,
+      0.3296872,
+      -25.8548965
+    ]
+  },
+  {
+    "point": "Feeding Point 06",
+    "approach": "takeoff-glide-walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 3.24,
+    "remaining": 0.291259319,
+    "travelled": 3.05274224,
+    "final": [
+      39.7474861,
+      0.3300356,
+      -25.8570881
+    ]
+  },
+  {
+    "point": "Feeding Point 07",
+    "approach": "walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 2.78,
+    "remaining": 0.298996955,
+    "travelled": 1.66792762,
+    "final": [
+      21.7690659,
+      0.00212206412,
+      -19.8101025
+    ]
+  },
+  {
+    "point": "Feeding Point 07",
+    "approach": "takeoff-glide-walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 3.15999985,
+    "remaining": 0.298109323,
+    "travelled": 3.07493162,
+    "final": [
+      21.7697,
+      0.00212206319,
+      -19.81073
+    ]
+  },
+  {
+    "point": "Feeding Point 08",
+    "approach": "walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 2.78,
+    "remaining": 0.2922788,
+    "travelled": 1.66794419,
+    "final": [
+      -1.95587754,
+      0.00212206412,
+      -13.7110777
+    ]
+  },
+  {
+    "point": "Feeding Point 08",
+    "approach": "takeoff-glide-walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 3.15999985,
+    "remaining": 0.291445553,
+    "travelled": 3.0749073,
+    "final": [
+      -1.95598912,
+      0.00212206319,
+      -13.7119036
+    ]
+  },
+  {
+    "point": "Feeding Point 09",
+    "approach": "walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 2.8,
+    "remaining": 0.293293267,
+    "travelled": 1.679877,
+    "final": [
+      -19.7213326,
+      0.00212206412,
+      -7.90855932
+    ]
+  },
+  {
+    "point": "Feeding Point 09",
+    "approach": "takeoff-glide-walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 3.17999983,
+    "remaining": 0.292510927,
+    "travelled": 3.0868063,
+    "final": [
+      -19.7220516,
+      0.00212206319,
+      -7.90887737
+    ]
+  },
+  {
+    "point": "Feeding Point 10",
+    "approach": "walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 2.82,
+    "remaining": 0.293272763,
+    "travelled": 1.68932378,
+    "final": [
+      -37.707325,
+      0.207980484,
+      -2.003629
+    ]
+  },
+  {
+    "point": "Feeding Point 10",
+    "approach": "takeoff-glide-walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 3.26,
+    "remaining": 0.288083673,
+    "travelled": 3.065073,
+    "final": [
+      -37.7125168,
+      0.2082501,
+      -2.004284
+    ]
+  },
+  {
+    "point": "Feeding Point 11",
+    "approach": "walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 6.22,
+    "remaining": 0.2962508,
+    "travelled": 1.75323427,
+    "final": [
+      -55.7163849,
+      2.25457525,
+      3.97156787
+    ]
+  },
+  {
+    "point": "Feeding Point 11",
+    "approach": "takeoff-glide-walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 7.52,
+    "remaining": 0.296598554,
+    "travelled": 3.136104,
+    "final": [
+      -55.7160835,
+      2.254495,
+      3.97118068
+    ]
+  },
+  {
+    "point": "Feeding Point 12",
+    "approach": "walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 2.84,
+    "remaining": 0.298381954,
+    "travelled": 1.69488657,
+    "final": [
+      39.7075157,
+      0.7518639,
+      3.94884682
+    ]
+  },
+  {
+    "point": "Feeding Point 12",
+    "approach": "takeoff-glide-walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 3.36,
+    "remaining": 0.289764822,
+    "travelled": 3.03165221,
+    "final": [
+      39.71594,
+      0.75283134,
+      3.95039439
+    ]
+  },
+  {
+    "point": "Feeding Point 13",
+    "approach": "walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 2.82,
+    "remaining": 0.296719551,
+    "travelled": 1.69212544,
+    "final": [
+      21.73795,
+      0.00212206412,
+      9.860846
+    ]
+  },
+  {
+    "point": "Feeding Point 13",
+    "approach": "takeoff-glide-walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 3.19999981,
+    "remaining": 0.295939654,
+    "travelled": 3.09902215,
+    "final": [
+      21.7386456,
+      0.00212206319,
+      9.861197
+    ]
+  },
+  {
+    "point": "Feeding Point 14",
+    "approach": "walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 2.84,
+    "remaining": 0.295828432,
+    "travelled": 1.7040329,
+    "final": [
+      -1.96577072,
+      0.00212206412,
+      15.7061653
+    ]
+  },
+  {
+    "point": "Feeding Point 14",
+    "approach": "takeoff-glide-walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 3.22,
+    "remaining": 0.295025021,
+    "travelled": 3.11096978,
+    "final": [
+      -1.96587038,
+      0.00212206319,
+      15.7069626
+    ]
+  },
+  {
+    "point": "Feeding Point 15",
+    "approach": "walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 2.84,
+    "remaining": 0.2930758,
+    "travelled": 1.70399618,
+    "final": [
+      -13.8517609,
+      0.00212206412,
+      21.7471943
+    ]
+  },
+  {
+    "point": "Feeding Point 15",
+    "approach": "takeoff-glide-walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 3.22,
+    "remaining": 0.292344838,
+    "travelled": 3.11088,
+    "final": [
+      -13.8521976,
+      0.00212206319,
+      21.7477856
+    ]
+  },
+  {
+    "point": "Feeding Point 16",
+    "approach": "walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 2.84,
+    "remaining": 0.294107,
+    "travelled": 1.70392621,
+    "final": [
+      -13.8765354,
+      0.00212206412,
+      27.73307
+    ]
+  },
+  {
+    "point": "Feeding Point 16",
+    "approach": "takeoff-glide-walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 3.22,
+    "remaining": 0.293331146,
+    "travelled": 3.11083317,
+    "final": [
+      -13.8768826,
+      0.00212206319,
+      27.7337646
+    ]
+  },
+  {
+    "point": "Feeding Point 17",
+    "approach": "walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 2.84,
+    "remaining": 0.2946672,
+    "travelled": 1.70453358,
+    "final": [
+      -13.8949213,
+      -0.0453034341,
+      33.7249031
+    ]
+  },
+  {
+    "point": "Feeding Point 17",
+    "approach": "takeoff-glide-walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 3.19999981,
+    "remaining": 0.297492653,
+    "travelled": 3.11885858,
+    "final": [
+      -13.8938866,
+      -0.0452277027,
+      33.7222748
+    ]
+  },
+  {
+    "point": "Feeding Point 18",
+    "approach": "walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 2.84,
+    "remaining": 0.295463622,
+    "travelled": 1.70377421,
+    "final": [
+      -13.909276,
+      -0.08330479,
+      39.71892
+    ]
+  },
+  {
+    "point": "Feeding Point 18",
+    "approach": "takeoff-glide-walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 3.24,
+    "remaining": 0.290752739,
+    "travelled": 3.11322045,
+    "final": [
+      -13.9106045,
+      -0.0832067356,
+      39.7234421
+    ]
+  },
+  {
+    "point": "Feeding Point 19",
+    "approach": "walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 2.84,
+    "remaining": 0.298999965,
+    "travelled": 1.7026726,
+    "final": [
+      -1.9871105,
+      0.3583199,
+      45.70154
+    ]
+  },
+  {
+    "point": "Feeding Point 19",
+    "approach": "takeoff-glide-walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": true,
+    "seconds": 3.28,
+    "remaining": 0.294212133,
+    "travelled": 3.078202,
+    "final": [
+      -1.98767281,
+      0.3585078,
+      45.7063065
+    ]
+  },
+  {
+    "point": "Feeding Point 20",
+    "approach": "walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": false,
+    "seconds": 30.0,
+    "remaining": 0.3231483,
+    "travelled": 1.699312,
+    "final": [
+      27.8420944,
+      1.71441853,
+      51.723278
+    ]
+  },
+  {
+    "point": "Feeding Point 20",
+    "approach": "takeoff-glide-walk",
+    "modifiers": "0.5/0.5/0.5",
+    "collected": false,
+    "seconds": 30.0,
+    "remaining": 0.465511173,
+    "travelled": 3.27264762,
+    "final": [
+      27.7729721,
+      1.69171381,
+      51.6009064
+    ]
+  }
+]

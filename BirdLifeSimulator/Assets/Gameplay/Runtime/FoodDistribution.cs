@@ -14,6 +14,8 @@ namespace BirdLife.Gameplay
         [SerializeField] private Bounds flightBounds;
         [SerializeField] private bool circularBoundary;
         [SerializeField] private float boundaryRadius;
+        [SerializeField, Min(0f), Tooltip("Inset from the hard boundary for feeding access. Include the motor's soft boundary width and an approach margin.")]
+        private float boundaryApproachInset;
         [SerializeField, Min(0f)] private float minimumSeparation = 3f;
         [SerializeField, Min(1)] private int minimumAvailable = 5;
         [SerializeField, Min(1)] private int maximumAvailable = 7;
@@ -52,7 +54,7 @@ namespace BirdLife.Gameplay
             var center = grounded + birdCapsule.center + Vector3.up * (birdCapsule.skinWidth + 0.02f);
             var extents = new Vector3(radius, birdCapsule.height * 0.5f, radius);
             if (!flightBounds.Contains(center - extents) || !flightBounds.Contains(center + extents)) return false;
-            if (circularBoundary && new Vector2(center.x - flightBounds.center.x, center.z - flightBounds.center.z).magnitude + radius > boundaryRadius) return false;
+            if (circularBoundary && new Vector2(center.x - flightBounds.center.x, center.z - flightBounds.center.z).magnitude + radius > boundaryRadius - boundaryApproachInset) return false;
             float half = Mathf.Max(0f, birdCapsule.height * 0.5f - radius);
             int count = Physics.OverlapCapsuleNonAlloc(center - Vector3.up * half, center + Vector3.up * half,
                 radius, overlaps, ~0, QueryTriggerInteraction.Ignore);
@@ -114,6 +116,35 @@ namespace BirdLife.Gameplay
                 if (i < positions.Length) portions[i].SetInteractionPosition(positions[i]);
             }
             previous = ids == null ? null : (int[])ids.Clone();
+        }
+        // Respawn only one consumed portion; retain every other portion's position.
+        public bool TryRespawnPosition(FoodCollectible consumed, float playerExclusionDistance, out Vector3 position)
+        {
+            position = default;
+            if (!consumed || !birdCapsule || points == null || portions == null) return false;
+            Physics.SyncTransforms();
+            var alternatives = new List<Vector3>(); var previousLocation = new List<Vector3>();
+            foreach (var point in points)
+            {
+                if (!point || !point.EligibleInNormalWoodland || !TryValidate(point.transform.position, out var candidate)) continue;
+                Vector3 toPoint = candidate - birdCapsule.transform.position; toPoint.y = 0f;
+                Vector3 forward = birdCapsule.transform.forward; forward.y = 0f;
+                if (toPoint.magnitude < playerExclusionDistance && Vector3.Dot(toPoint.normalized, forward.normalized) > 0.3f) continue;
+                bool occupied = false;
+                foreach (var other in portions)
+                    if (other && other != consumed && other.Available && !other.IsCollected)
+                    {
+                        Vector3 delta = candidate - other.InteractionPosition; delta.y = 0f;
+                        if (delta.sqrMagnitude < minimumSeparation * minimumSeparation) { occupied = true; break; }
+                    }
+                if (occupied) continue;
+                Vector3 old = candidate - consumed.InteractionPosition; old.y = 0f;
+                (old.sqrMagnitude < 0.01f ? previousLocation : alternatives).Add(candidate);
+            }
+            var choices = alternatives.Count > 0 ? alternatives : previousLocation;
+            if (choices.Count == 0) return false;
+            if (random == null) random = new System.Random(useFixedSeed ? seed : Environment.TickCount);
+            position = choices[random.Next(choices.Count)]; return true;
         }
         private static bool Finite(Vector3 v) => !float.IsNaN(v.x) && !float.IsInfinity(v.x)
             && !float.IsNaN(v.y) && !float.IsInfinity(v.y) && !float.IsNaN(v.z) && !float.IsInfinity(v.z);

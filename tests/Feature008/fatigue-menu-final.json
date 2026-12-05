@@ -1,0 +1,38 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval_file",
+    "parameters": {
+      "file": "C:/Users/crist/UnityProjects/Bird_Simulator/tests/Feature008/fatigue-menu-final.cs"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "scene": "Assets/Scenes/FlightPrototype.unity",
+        "dirty": false,
+        "playing": false,
+        "compiling": false,
+        "menuDistance": 1.7,
+        "menuScale": 0.0015,
+        "sessionRef": true,
+        "questRef": true,
+        "clockDuration": 300,
+        "criticalDuration": 150,
+        "criticalWarning": 60,
+        "criticalEnabled": true,
+        "energyCap": 0.35,
+        "curveKeys": 8
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\crist\\UnityProjects\\Bird_Simulator\\BirdLifeSimulator"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

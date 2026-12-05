@@ -1,0 +1,47 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval_file",
+    "parameters": {
+      "file": "C:/Users/crist/UnityProjects/Bird_Simulator/tests/Feature006/vr-menu-projection.cs"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "checks": [
+          {
+            "surface": "Pause",
+            "viewport": "(0.50, 0.50, 1.70)",
+            "distance": 1.70000017,
+            "centered": true,
+            "trackedRaycaster": true,
+            "screenRaycaster": false
+          },
+          {
+            "surface": "Survival summary",
+            "viewport": "(0.50, 0.50, 1.70)",
+            "distance": 1.70000124,
+            "centered": true,
+            "trackedRaycaster": true,
+            "screenRaycaster": false
+          }
+        ],
+        "actualTrackedCamerasModified": false,
+        "playModeTest": false,
+        "sceneDirty": true,
+        "liveSessionReference": true,
+        "liveQuestReference": true
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\crist\\UnityProjects\\Bird_Simulator\\BirdLifeSimulator"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

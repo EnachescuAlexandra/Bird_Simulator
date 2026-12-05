@@ -68,7 +68,7 @@ namespace BirdLife.Flight
             IsFlying = false;
         }
 
-        public void Step(FlightCommand command, float deltaTime)
+        public void Step(FlightCommand command, float deltaTime, float speedModifier = 1f, float wingModifier = 1f, float climbModifier = 1f)
         {
             if (command.Reset) { Reset(Heading); return; }
             if (deltaTime <= 0f || float.IsNaN(deltaTime) || float.IsInfinity(deltaTime)) return;
@@ -85,8 +85,10 @@ namespace BirdLife.Flight
                 }
                 else
                 {
-                    vertical += tuning.upwardImpulse;
-                    forwardSpeed += tuning.forwardImpulse;
+                    // Wing effectiveness controls the impulse; climb has its own ascent cap.
+                    // Avoid multiplying both penalties into a beat and making recovery impossible.
+                    vertical += tuning.upwardImpulse * wingModifier;
+                    forwardSpeed += tuning.forwardImpulse * wingModifier;
                     AcceptedWingbeats++;
                 }
                 Cooldown = tuning.wingbeatCooldown;
@@ -104,15 +106,36 @@ namespace BirdLife.Flight
             }
 
             // Zero speed after an obstacle stays zero until throttle or another impulse requests motion.
-            forwardSpeed = Mathf.Clamp(forwardSpeed + command.Throttle * tuning.throttleAcceleration * deltaTime,
-                forwardSpeed > 0f ? tuning.minimumForwardSpeed : 0f, tuning.maximumForwardSpeed);
+            float speedLimit = Mathf.Max(tuning.minimumForwardSpeed, tuning.maximumForwardSpeed * Mathf.Clamp(speedModifier, 0.5f, 1f));
+            // Approach a reduced limit over time instead of clipping existing velocity.
+            // Neutral modes retain the original immediate impulse cap. In Survival only,
+            // reduce an existing overspeed gradually, but never let a new beat raise it further.
+            if (speedModifier < 1f && forwardSpeed > speedLimit)
+                forwardSpeed = Mathf.MoveTowards(Mathf.Min(forwardSpeed,
+                    Mathf.Max(speedLimit, new Vector2(Velocity.x, Velocity.z).magnitude)),
+                    speedLimit, tuning.throttleAcceleration * deltaTime);
+            else forwardSpeed = Mathf.Clamp(forwardSpeed + command.Throttle * tuning.throttleAcceleration * deltaTime,
+                forwardSpeed > 0f ? tuning.minimumForwardSpeed : 0f, speedLimit);
             // Optional device-independent descent support. Never take off, climb or amplify a beat.
             float support = vertical <= 0f && !command.Activate ? command.Glide : 0f;
             float gravity = tuning.gravity * Mathf.Lerp(1f, tuning.glideGravityMultiplier, support);
             float descentLimit = Mathf.Lerp(tuning.minimumVerticalSpeed, -tuning.glideDescentSpeed, support);
-            vertical = Mathf.Clamp(vertical - gravity * deltaTime, descentLimit, tuning.maximumVerticalSpeed);
+            vertical -= gravity * deltaTime;
+            float climbLimit = tuning.maximumVerticalSpeed * Mathf.Clamp(climbModifier, 0.5f, 1f);
+            // A lower condition cap cannot cut existing ascent in one frame. Gravity
+            // brings it down naturally; subsequent beats cannot exceed that envelope.
+            float ascentLimit = climbModifier < 1f
+                ? Mathf.Min(tuning.maximumVerticalSpeed, Mathf.Max(climbLimit, Velocity.y - gravity * deltaTime))
+                : tuning.maximumVerticalSpeed;
+            vertical = Mathf.Clamp(vertical, descentLimit, ascentLimit);
+            // Apply the speed condition to the total flight limit too: otherwise the
+            // vector cap masks wingbeat differences and all conditions still reach 3 m/s.
+            float totalLimit = tuning.maximumSpeed * Mathf.Clamp(speedModifier, .5f, 1f);
+            float smoothLimit = speedModifier < 1f
+                ? Mathf.Max(totalLimit, Velocity.magnitude - tuning.throttleAcceleration * deltaTime)
+                : tuning.maximumSpeed;
             Velocity = Vector3.ClampMagnitude(Quaternion.Euler(0f, Heading, 0f) * Vector3.forward * forwardSpeed
-                + Vector3.up * vertical, tuning.maximumSpeed);
+                + Vector3.up * vertical, smoothLimit);
             forwardSpeed = new Vector2(Velocity.x, Velocity.z).magnitude;
         }
 

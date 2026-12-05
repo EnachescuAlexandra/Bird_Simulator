@@ -24,11 +24,23 @@ namespace BirdLife.Flight
         private readonly List<Vector3> contactNormals = new List<Vector3>(4);
         private readonly Collider[] overlaps = new Collider[8];
 
+        private float speedModifier = 1f, wingModifier = 1f, climbModifier = 1f;
+        public Vector3 ConditionModifiers => new Vector3(speedModifier, wingModifier, climbModifier);
+        public void SetConditionModifiers(float speed, float wing, float climb)
+        {
+            speedModifier = Mathf.Clamp(speed, 0.5f, 1f);
+            wingModifier = Mathf.Clamp(wing, 0.5f, 1f);
+            climbModifier = Mathf.Clamp(climb, 0.5f, 1f);
+        }
         public Vector3 Velocity => dynamics?.Velocity ?? Vector3.zero;
         public bool IsFlying => dynamics != null && dynamics.IsFlying;
         public int AcceptedWingbeats => dynamics?.AcceptedWingbeats ?? 0;
         public Vector3 ActualDisplacement { get; private set; }
         public float ActualSpeed { get; private set; }
+        // Observations only: feedback consumers never participate in movement decisions.
+        public event System.Action WingbeatAccepted;
+        public event System.Action TookOff;
+        public event System.Action Landed;
 
         private void Awake()
         {
@@ -65,7 +77,9 @@ namespace BirdLife.Flight
             if (!ValidSetup()) { Fail(); return; }
             if (command.Reset) { ResetToRefuge(); return; }
             if (deltaTime <= 0f || !FlightTuning.Finite(deltaTime)) return;
-            dynamics.Step(command, deltaTime);
+            bool wasFlying = IsFlying;
+            int previousWingbeats = AcceptedWingbeats;
+            dynamics.Step(command, deltaTime, speedModifier, wingModifier, climbModifier);
             transform.rotation = Quaternion.Euler(0f, dynamics.Heading, 0f);
 
             Vector3 desired = dynamics.Velocity * deltaTime;
@@ -105,6 +119,9 @@ namespace BirdLife.Flight
                 flags |= below ? CollisionFlags.Below : CollisionFlags.Above;
             }
             dynamics.ResolveContacts(flags, wasDescending); // Fresh upward takeoff ignores Below.
+            if (!wasFlying && IsFlying) TookOff?.Invoke();
+            else if (wasFlying && !IsFlying) Landed?.Invoke();
+            if (AcceptedWingbeats > previousWingbeats) WingbeatAccepted?.Invoke();
         }
 
         public void ResetToRefuge()

@@ -1,0 +1,84 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval_file",
+    "parameters": {
+      "file": "C:/Users/crist/UnityProjects/Bird_Simulator/tests/Feature008/progressive-fatigue-integrate.cs"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "scene": "Assets/Scenes/FlightPrototype.unity",
+        "saved": true,
+        "curve": [
+          {
+            "energy": 0,
+            "penalty": 0.35,
+            "factor": 0.65
+          },
+          {
+            "energy": 10,
+            "penalty": 0.3,
+            "factor": 0.7
+          },
+          {
+            "energy": 20,
+            "penalty": 0.25,
+            "factor": 0.75
+          },
+          {
+            "energy": 40,
+            "penalty": 0.2,
+            "factor": 0.8
+          },
+          {
+            "energy": 60,
+            "penalty": 0.12,
+            "factor": 0.88
+          },
+          {
+            "energy": 80,
+            "penalty": 0.05,
+            "factor": 0.95
+          },
+          {
+            "energy": 90,
+            "penalty": 0,
+            "factor": 1
+          },
+          {
+            "energy": 100,
+            "penalty": 0,
+            "factor": 1
+          }
+        ],
+        "monotonic": true,
+        "cap": 0.35,
+        "floors": [
+          0.5,
+          0.55,
+          0.5
+        ],
+        "smoothing": 0.1,
+        "warning": 0.05,
+        "rates": [
+          0.65,
+          0.1,
+          0.05,
+          0.8,
+          1.4
+        ]
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\crist\\UnityProjects\\Bird_Simulator\\BirdLifeSimulator"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

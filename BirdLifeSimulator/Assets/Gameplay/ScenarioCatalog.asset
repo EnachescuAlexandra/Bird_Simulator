@@ -16,8 +16,11 @@ MonoBehaviour:
   - label: Free Exploration
     mode: 0
     implemented: 1
-  - label: Food for Survival
+  - label: Foraging Mission
     mode: 1
+    implemented: 1
+  - label: Survival Experience
+    mode: 2
     implemented: 1
   habitats:
   - label: Normal woodland

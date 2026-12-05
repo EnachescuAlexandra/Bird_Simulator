@@ -1,0 +1,33 @@
+[
+  {
+    "point": "Feeding Point 06",
+    "angle": 112.5,
+    "obstacles": []
+  },
+  {
+    "point": "Feeding Point 06",
+    "angle": 135.0,
+    "obstacles": []
+  },
+  {
+    "point": "Feeding Point 10",
+    "angle": 112.5,
+    "obstacles": [
+      "Rock_03_0509"
+    ]
+  },
+  {
+    "point": "Feeding Point 10",
+    "angle": 135.0,
+    "obstacles": [
+      "Rock_03_0509"
+    ]
+  },
+  {
+    "point": "Feeding Point 10",
+    "angle": 157.5,
+    "obstacles": [
+      "Rock_03_0509"
+    ]
+  }
+]

@@ -1,0 +1,191 @@
+{
+  "validGridNodes": 7309,
+  "reachableGridNodes": 7309,
+  "start": [
+    0.0,
+    0.000122070313,
+    -15.0
+  ],
+  "rows": [
+    {
+      "point": "Feeding Point 01",
+      "connectedGrid": true,
+      "walkCollected": true,
+      "blocked": false,
+      "seconds": 75.85003,
+      "walked": 45.5258255,
+      "remaining": 0.2955779
+    },
+    {
+      "point": "Feeding Point 02",
+      "connectedGrid": true,
+      "walkCollected": true,
+      "blocked": false,
+      "seconds": 73.34988,
+      "walked": 44.0649033,
+      "remaining": 0.291624755
+    },
+    {
+      "point": "Feeding Point 03",
+      "connectedGrid": true,
+      "walkCollected": true,
+      "blocked": false,
+      "seconds": 86.55068,
+      "walked": 52.0295,
+      "remaining": 0.2953997
+    },
+    {
+      "point": "Feeding Point 04",
+      "connectedGrid": true,
+      "walkCollected": true,
+      "blocked": false,
+      "seconds": 83.30048,
+      "walked": 50.02206,
+      "remaining": 0.2777114
+    },
+    {
+      "point": "Feeding Point 05",
+      "connectedGrid": true,
+      "walkCollected": true,
+      "blocked": false,
+      "seconds": 86.6006851,
+      "walked": 52.0314026,
+      "remaining": 0.285078436
+    },
+    {
+      "point": "Feeding Point 06",
+      "connectedGrid": true,
+      "walkCollected": true,
+      "blocked": false,
+      "seconds": 84.40055,
+      "walked": 50.6813545,
+      "remaining": 0.274154335
+    },
+    {
+      "point": "Feeding Point 07",
+      "connectedGrid": true,
+      "walkCollected": true,
+      "blocked": false,
+      "seconds": 44.39961,
+      "walked": 26.6870823,
+      "remaining": 0.272258461
+    },
+    {
+      "point": "Feeding Point 08",
+      "connectedGrid": true,
+      "walkCollected": true,
+      "blocked": false,
+      "seconds": 4.34999847,
+      "walked": 2.6566534,
+      "remaining": 0.293333948
+    },
+    {
+      "point": "Feeding Point 09",
+      "connectedGrid": true,
+      "walkCollected": true,
+      "blocked": false,
+      "seconds": 44.34961,
+      "walked": 26.6567345,
+      "remaining": 0.293039471
+    },
+    {
+      "point": "Feeding Point 10",
+      "connectedGrid": true,
+      "walkCollected": true,
+      "blocked": false,
+      "seconds": 84.35055,
+      "walked": 50.6523,
+      "remaining": 0.2942312
+    },
+    {
+      "point": "Feeding Point 11",
+      "connectedGrid": true,
+      "walkCollected": true,
+      "blocked": false,
+      "seconds": 108.102,
+      "walked": 64.9927139,
+      "remaining": 0.2998699
+    },
+    {
+      "point": "Feeding Point 12",
+      "connectedGrid": true,
+      "walkCollected": true,
+      "blocked": false,
+      "seconds": 97.7513657,
+      "walked": 58.6847267,
+      "remaining": 0.2772306
+    },
+    {
+      "point": "Feeding Point 13",
+      "connectedGrid": true,
+      "walkCollected": true,
+      "blocked": false,
+      "seconds": 77.70014,
+      "walked": 46.6664124,
+      "remaining": 0.292305171
+    },
+    {
+      "point": "Feeding Point 14",
+      "connectedGrid": true,
+      "walkCollected": true,
+      "blocked": false,
+      "seconds": 54.3494568,
+      "walked": 32.65667,
+      "remaining": 0.293169171
+    },
+    {
+      "point": "Feeding Point 15",
+      "connectedGrid": true,
+      "walkCollected": true,
+      "blocked": false,
+      "seconds": 84.35055,
+      "walked": 50.65609,
+      "remaining": 0.29294315
+    },
+    {
+      "point": "Feeding Point 16",
+      "connectedGrid": true,
+      "walkCollected": true,
+      "blocked": false,
+      "seconds": 94.35116,
+      "walked": 56.6558456,
+      "remaining": 0.2927982
+    },
+    {
+      "point": "Feeding Point 17",
+      "connectedGrid": true,
+      "walkCollected": true,
+      "blocked": false,
+      "seconds": 104.351768,
+      "walked": 62.6561623,
+      "remaining": 0.2929542
+    },
+    {
+      "point": "Feeding Point 18",
+      "connectedGrid": true,
+      "walkCollected": true,
+      "blocked": false,
+      "seconds": 114.352379,
+      "walked": 68.65645,
+      "remaining": 0.293864429
+    },
+    {
+      "point": "Feeding Point 19",
+      "connectedGrid": true,
+      "walkCollected": true,
+      "blocked": false,
+      "seconds": 104.401772,
+      "walked": 62.67783,
+      "remaining": 0.278824836
+    },
+    {
+      "point": "Feeding Point 20",
+      "connectedGrid": true,
+      "walkCollected": true,
+      "blocked": false,
+      "seconds": 131.353409,
+      "walked": 78.936,
+      "remaining": 0.27459687
+    }
+  ]
+}

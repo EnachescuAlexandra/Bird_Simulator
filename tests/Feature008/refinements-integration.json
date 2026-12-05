@@ -1,0 +1,52 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval_file",
+    "parameters": {
+      "file": "C:/Users/crist/UnityProjects/Bird_Simulator/tests/Feature008/refinements-integrate.cs"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "scene": "Assets/Scenes/FlightPrototype.unity",
+        "saved": true,
+        "owner": "Gameplay Session",
+        "criticalThreshold": 100,
+        "criticalDuration": 150,
+        "warning": 60,
+        "recovery": 90,
+        "duration": 300,
+        "rates": [
+          0.65,
+          0.1,
+          0.05,
+          0.8,
+          1.4
+        ],
+        "players": [
+          {
+            "name": "Left Controller",
+            "mode": "InputActionReference",
+            "action": "Assets/Samples/XR Interaction Toolkit/3.3.2/Starter Assets/XRI Default Input Actions.inputactions"
+          },
+          {
+            "name": "Right Controller",
+            "mode": "InputActionReference",
+            "action": "Assets/Samples/XR Interaction Toolkit/3.3.2/Starter Assets/XRI Default Input Actions.inputactions"
+          }
+        ],
+        "foodCount": 7
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\crist\\UnityProjects\\Bird_Simulator\\BirdLifeSimulator"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

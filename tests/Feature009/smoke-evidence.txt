@@ -1,0 +1,16 @@
+Feature 009 accelerated smoke: 2026-12-04T09:24:48.1454163Z
+Frames advanced: 192
+Countdown start: 00:06; final: 00:00; clock progress: 1
+Completed: True; motor stopped: True; conditions stopped: True
+Exclusive activity partition: True
+Result: {"duration":6.0,"finalHunger":100.0,"averageHunger":99.99996948242188,"energy":100.0,"foodConsumed":0,"flying":0.0,"gliding":0.0,"resting":6.0,"groundMovement":0.0,"severeCondition":6.0,"endedNearRefuge":true}
+Summary feedback: Your bird spent much of the day hungry. Feeding more frequently could improve flight capability.
+Phase telemetry (presentation values, not visual acceptance):
+Sunrise: frame=2109, time=06:00, remaining=00:06, sunIntensity=0.650, skyHorizon=RGBA(1.000, 0.600, 0.370, 1.000), stars=0.000
+Afternoon: frame=2110, time=14:55, remaining=00:03, sunIntensity=1.110, skyHorizon=RGBA(0.694, 0.723, 0.834, 1.000), stars=0.000
+Sunset: frame=2170, time=16:56, remaining=00:02, sunIntensity=0.620, skyHorizon=RGBA(0.901, 0.430, 0.351, 1.000), stars=0.000
+Nightfall: frame=2264, time=19:09, remaining=00:01, sunIntensity=0.195, skyHorizon=RGBA(0.472, 0.224, 0.228, 1.000), stars=0.714
+Original sky, sun transform/colour/intensity and all ambient settings restored: True
+Motor enabled after menu: True
+Default duration restored: 300
+Essential smoke PASS: False

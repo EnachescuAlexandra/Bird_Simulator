@@ -6,7 +6,8 @@ namespace BirdLife.Gameplay
     [CreateAssetMenu(menuName = "BirdLife/Scenario Catalog")]
     public sealed class ScenarioCatalog : ScriptableObject
     {
-        public enum Mode { FreeExploration, FoodForSurvival }
+        // Append new modes so existing serialized catalog values remain unchanged.
+        public enum Mode { FreeExploration, FoodForSurvival, Survival }
         [System.Serializable] public sealed class ModeOption
         {
             public string label;

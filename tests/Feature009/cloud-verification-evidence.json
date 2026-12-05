@@ -1,0 +1,41 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval_file",
+    "parameters": {
+      "file": "C:/Users/crist/UnityProjects/Bird_Simulator/tests/Feature009/verify-clouds.cs"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "playing": false,
+        "sceneDirty": false,
+        "profile": "Assets/Gameplay/DayCycle/DefaultDayCycle.asset",
+        "mask": "Assets/Gameplay/DayCycle/WoodlandCloudMask.png",
+        "maskWidth": 512,
+        "maskHeight": 256,
+        "textureBinding": true,
+        "opacity": 1.5,
+        "rotationDegrees": 0,
+        "cloudDawn": "RGBA(0.960, 0.720, 0.570, 1.000)",
+        "cloudNoon": "RGBA(0.930, 0.960, 1.000, 1.000)",
+        "cloudSunset": "RGBA(0.950, 0.480, 0.300, 1.000)",
+        "cloudNight": "RGBA(0.160, 0.200, 0.300, 1.000)",
+        "originalSky": "Assets/Flight/Materials/Atmosphere/WoodlandDaySky.mat",
+        "originalShader": "Skybox/Panoramic",
+        "shaderMessages": [],
+        "duration": 300
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\crist\\UnityProjects\\Bird_Simulator\\BirdLifeSimulator"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

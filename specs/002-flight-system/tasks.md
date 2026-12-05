@@ -121,3 +121,8 @@ claimed to recur in the new test. T020 and T021 remain open for their specific r
 repeated-turn, tracking-loss/reacquisition, interruption, measured performance and comfort
 criteria. The bird visual integration did not change the shared motor, camera, HMD
 compensation or relevant input code in the read-only diff review.
+
+## Gameplay haptic extension — 2026-12-05
+
+- [x] T022 Add reusable GameplayHapticFeedback driven by accepted wingbeat, post-contact takeoff/landing and successful food collection events. Reuse existing XRI 3.3.2 HapticImpulsePlayers, configurable short pulses, enabled toggle and shared cooldown; no physics/input/XR configuration changes. Session pause/end gates output. Compilation/integration and no-controller false/no-exception path passed in the 2026-12-05 refinement smoke; actual Quest event delivery remains T023.
+- [ ] T023 Student Quest acceptance of actual pulse delivery, intensity, event timing/cooldown and comfort in all modes; Android/keyboard sessions must remain quiet and error-free. Do not mark device acceptance from Editor checks.

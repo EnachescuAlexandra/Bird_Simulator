@@ -1,0 +1,218 @@
+[
+  {
+    "hunger": 0.0,
+    "energy": 100.0,
+    "modifiers": [
+      0.9999994,
+      0.9999994,
+      0.9999994
+    ],
+    "warning": false,
+    "probes": [
+      {
+        "cadence": "single-beat",
+        "seconds": 3,
+        "horizontalDistance": 6.138925,
+        "heightChange": -1.00653887,
+        "maximumActualSpeed": 3.00001287,
+        "finalVelocity": [
+          0.0,
+          -2.235904,
+          2.00018334
+        ]
+      },
+      {
+        "cadence": "repeat-beats",
+        "seconds": 3,
+        "horizontalDistance": 5.78185368,
+        "heightChange": 6.2150774,
+        "maximumActualSpeed": 3.000013,
+        "finalVelocity": [
+          0.0,
+          1.74466419,
+          2.200553
+        ]
+      }
+    ]
+  },
+  {
+    "hunger": 21.0,
+    "energy": 100.0,
+    "modifiers": [
+      0.957999,
+      0.957999,
+      0.957999
+    ],
+    "warning": true,
+    "probes": [
+      {
+        "cadence": "single-beat",
+        "seconds": 3,
+        "horizontalDistance": 6.021943,
+        "heightChange": -1.05778313,
+        "maximumActualSpeed": 3.000016,
+        "finalVelocity": [
+          0.0,
+          -2.27357244,
+          1.95726037
+        ]
+      },
+      {
+        "cadence": "repeat-beats",
+        "seconds": 3,
+        "horizontalDistance": 5.80938625,
+        "heightChange": 6.194936,
+        "maximumActualSpeed": 3.00000978,
+        "finalVelocity": [
+          0.0,
+          1.74466419,
+          2.200553
+        ]
+      }
+    ]
+  },
+  {
+    "hunger": 50.0,
+    "energy": 100.0,
+    "modifiers": [
+      0.899998963,
+      0.899998963,
+      0.899998963
+    ],
+    "warning": true,
+    "probes": [
+      {
+        "cadence": "single-beat",
+        "seconds": 3,
+        "horizontalDistance": 5.83006859,
+        "heightChange": -1.12287807,
+        "maximumActualSpeed": 3.00001359,
+        "finalVelocity": [
+          0.0,
+          -2.32849836,
+          1.89158535
+        ]
+      },
+      {
+        "cadence": "repeat-beats",
+        "seconds": 3,
+        "horizontalDistance": 5.82875347,
+        "heightChange": 6.181876,
+        "maximumActualSpeed": 3.00000978,
+        "finalVelocity": [
+          0.0,
+          1.74466419,
+          2.200553
+        ]
+      }
+    ]
+  },
+  {
+    "hunger": 75.0,
+    "energy": 100.0,
+    "modifiers": [
+      0.849999,
+      0.849999,
+      0.849999
+    ],
+    "warning": true,
+    "probes": [
+      {
+        "cadence": "single-beat",
+        "seconds": 3,
+        "horizontalDistance": 5.638534,
+        "heightChange": -1.1734066,
+        "maximumActualSpeed": 3.00001574,
+        "finalVelocity": [
+          0.0,
+          -2.37770557,
+          1.82934856
+        ]
+      },
+      {
+        "cadence": "repeat-beats",
+        "seconds": 3,
+        "horizontalDistance": 5.81444073,
+        "heightChange": 6.171934,
+        "maximumActualSpeed": 3.00002,
+        "finalVelocity": [
+          0.0,
+          1.74466419,
+          2.12499762
+        ]
+      }
+    ]
+  },
+  {
+    "hunger": 100.0,
+    "energy": 100.0,
+    "modifiers": [
+      0.8,
+      0.8,
+      0.8
+    ],
+    "warning": true,
+    "probes": [
+      {
+        "cadence": "single-beat",
+        "seconds": 3,
+        "horizontalDistance": 5.41709232,
+        "heightChange": -1.3655982,
+        "maximumActualSpeed": 3.00001383,
+        "finalVelocity": [
+          0.0,
+          -2.43433452,
+          1.75328732
+        ]
+      },
+      {
+        "cadence": "repeat-beats",
+        "seconds": 3,
+        "horizontalDistance": 5.674351,
+        "heightChange": 6.131193,
+        "maximumActualSpeed": 3.00000978,
+        "finalVelocity": [
+          0.0,
+          1.74466419,
+          2.0
+        ]
+      }
+    ]
+  },
+  {
+    "hunger": 100.0,
+    "energy": 0.0,
+    "modifiers": [
+      0.8,
+      0.8,
+      0.8
+    ],
+    "warning": true,
+    "probes": [
+      {
+        "cadence": "single-beat",
+        "seconds": 3,
+        "horizontalDistance": 5.41709232,
+        "heightChange": -1.3655982,
+        "maximumActualSpeed": 3.00001383,
+        "finalVelocity": [
+          0.0,
+          -2.43433452,
+          1.75328732
+        ]
+      },
+      {
+        "cadence": "repeat-beats",
+        "seconds": 3,
+        "horizontalDistance": 5.674351,
+        "heightChange": 6.131193,
+        "maximumActualSpeed": 3.00000978,
+        "finalVelocity": [
+          0.0,
+          1.74466419,
+          2.0
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval_file",
+    "parameters": {
+      "file": "C:/Users/crist/UnityProjects/Bird_Simulator/tests/Feature008/refinements-verify.cs"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "scene": "Assets/Scenes/FlightPrototype.unity",
+        "dirty": false,
+        "playing": false,
+        "refs": true,
+        "duration": 300,
+        "criticalEnabled": true,
+        "criticalThreshold": 100,
+        "recovery": 90,
+        "tolerance": 0.001,
+        "criticalDuration": 150,
+        "warningAfter": 60,
+        "rates": {
+          "wingbeatEnergyPerSecond": 0.65,
+          "glideEnergyPerSecond": 0.1,
+          "groundEnergyPerSecond": 0.05,
+          "restEnergyPerSecond": 0.8,
+          "refugeEnergyPerSecond": 1.4,
+          "foodEnergyRecovery": 5,
+          "energyPenaltyStartsBelow": 30,
+          "maximumEnergyPenalty": 0.15
+        },
+        "controllers": 2,
+        "food": 7,
+        "hapticsEnabled": true,
+        "cooldown": 0.12,
+        "originalSky": "Assets/Flight/Materials/Atmosphere/WoodlandDaySky.mat"
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\crist\\UnityProjects\\Bird_Simulator\\BirdLifeSimulator"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

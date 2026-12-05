@@ -1,0 +1,548 @@
+{
+  "scene": "FlightPrototype",
+  "dirty": true,
+  "motorBounds": {
+    "center": {
+      "x": 0.0,
+      "y": 8.0,
+      "z": 0.0,
+      "normalized": {
+        "x": 0.0,
+        "y": 1.0,
+        "z": 0.0,
+        "magnitude": 1.0,
+        "sqrMagnitude": 1.0
+      },
+      "magnitude": 8.0,
+      "sqrMagnitude": 64.0
+    },
+    "size": {
+      "x": 120.0,
+      "y": 20.0,
+      "z": 120.0,
+      "normalized": {
+        "x": 0.702246845,
+        "y": 0.117041141,
+        "z": 0.702246845,
+        "normalized": {
+          "x": 0.7022469,
+          "y": 0.117041148,
+          "z": 0.7022469,
+          "magnitude": 1.0,
+          "sqrMagnitude": 1.00000012
+        },
+        "magnitude": 0.99999994,
+        "sqrMagnitude": 0.9999999
+      },
+      "magnitude": 170.880081,
+      "sqrMagnitude": 29200.0
+    },
+    "extents": {
+      "x": 60.0,
+      "y": 10.0,
+      "z": 60.0,
+      "normalized": {
+        "x": 0.702246845,
+        "y": 0.117041141,
+        "z": 0.702246845,
+        "normalized": {
+          "x": 0.7022469,
+          "y": 0.117041148,
+          "z": 0.7022469,
+          "magnitude": 1.0,
+          "sqrMagnitude": 1.00000012
+        },
+        "magnitude": 0.99999994,
+        "sqrMagnitude": 0.9999999
+      },
+      "magnitude": 85.44004,
+      "sqrMagnitude": 7300.0
+    },
+    "min": {
+      "x": -60.0,
+      "y": -2.0,
+      "z": -60.0,
+      "normalized": {
+        "x": -0.706910431,
+        "y": -0.0235636812,
+        "z": -0.706910431,
+        "magnitude": 1.0,
+        "sqrMagnitude": 0.99999994
+      },
+      "magnitude": 84.87638,
+      "sqrMagnitude": 7204.0
+    },
+    "max": {
+      "x": 60.0,
+      "y": 18.0,
+      "z": 60.0,
+      "normalized": {
+        "x": 0.6917144,
+        "y": 0.207514331,
+        "z": 0.6917144,
+        "normalized": {
+          "x": 0.691714466,
+          "y": 0.207514346,
+          "z": 0.691714466,
+          "magnitude": 1.0,
+          "sqrMagnitude": 1.0
+        },
+        "magnitude": 0.99999994,
+        "sqrMagnitude": 0.9999998
+      },
+      "magnitude": 86.741,
+      "sqrMagnitude": 7524.0
+    }
+  },
+  "distributionBounds": {
+    "center": {
+      "x": 0.0,
+      "y": 8.0,
+      "z": 0.0,
+      "normalized": {
+        "x": 0.0,
+        "y": 1.0,
+        "z": 0.0,
+        "magnitude": 1.0,
+        "sqrMagnitude": 1.0
+      },
+      "magnitude": 8.0,
+      "sqrMagnitude": 64.0
+    },
+    "size": {
+      "x": 120.0,
+      "y": 20.0,
+      "z": 120.0,
+      "normalized": {
+        "x": 0.702246845,
+        "y": 0.117041141,
+        "z": 0.702246845,
+        "normalized": {
+          "x": 0.7022469,
+          "y": 0.117041148,
+          "z": 0.7022469,
+          "magnitude": 1.0,
+          "sqrMagnitude": 1.00000012
+        },
+        "magnitude": 0.99999994,
+        "sqrMagnitude": 0.9999999
+      },
+      "magnitude": 170.880081,
+      "sqrMagnitude": 29200.0
+    },
+    "extents": {
+      "x": 60.0,
+      "y": 10.0,
+      "z": 60.0,
+      "normalized": {
+        "x": 0.702246845,
+        "y": 0.117041141,
+        "z": 0.702246845,
+        "normalized": {
+          "x": 0.7022469,
+          "y": 0.117041148,
+          "z": 0.7022469,
+          "magnitude": 1.0,
+          "sqrMagnitude": 1.00000012
+        },
+        "magnitude": 0.99999994,
+        "sqrMagnitude": 0.9999999
+      },
+      "magnitude": 85.44004,
+      "sqrMagnitude": 7300.0
+    },
+    "min": {
+      "x": -60.0,
+      "y": -2.0,
+      "z": -60.0,
+      "normalized": {
+        "x": -0.706910431,
+        "y": -0.0235636812,
+        "z": -0.706910431,
+        "magnitude": 1.0,
+        "sqrMagnitude": 0.99999994
+      },
+      "magnitude": 84.87638,
+      "sqrMagnitude": 7204.0
+    },
+    "max": {
+      "x": 60.0,
+      "y": 18.0,
+      "z": 60.0,
+      "normalized": {
+        "x": 0.6917144,
+        "y": 0.207514331,
+        "z": 0.6917144,
+        "normalized": {
+          "x": 0.691714466,
+          "y": 0.207514346,
+          "z": 0.691714466,
+          "magnitude": 1.0,
+          "sqrMagnitude": 1.0
+        },
+        "magnitude": 0.99999994,
+        "sqrMagnitude": 0.9999998
+      },
+      "magnitude": 86.741,
+      "sqrMagnitude": 7524.0
+    }
+  },
+  "motorRadius": 60.0,
+  "distributionRadius": 60.0,
+  "softWidth": 10.0,
+  "capsule": {
+    "radius": 0.035,
+    "height": 0.12,
+    "center": {
+      "x": 0.0,
+      "y": 0.06,
+      "z": -0.02,
+      "normalized": {
+        "x": 0.0,
+        "y": 0.9486833,
+        "z": -0.316227764,
+        "magnitude": 1.0,
+        "sqrMagnitude": 1.0
+      },
+      "magnitude": 0.06324555,
+      "sqrMagnitude": 0.00399999972
+    },
+    "skinWidth": 0.002,
+    "slopeLimit": 45.0
+  },
+  "foodRadii": [
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3
+  ],
+  "tuning": {
+    "minimumForwardSpeed": 1.0,
+    "maximumForwardSpeed": 2.5,
+    "maximumSpeed": 3.0,
+    "gravity": 2.0,
+    "upwardImpulse": 2.0,
+    "forwardImpulse": 0.5,
+    "takeoffSpeed": 2.5,
+    "minimumVerticalSpeed": -3.0,
+    "maximumVerticalSpeed": 3.0,
+    "wingbeatCooldown": 0.15,
+    "yawSpeed": 45.0,
+    "throttleAcceleration": 1.0,
+    "groundSpeed": 0.6,
+    "glideGravityMultiplier": 0.5,
+    "glideDescentSpeed": 1.2
+  },
+  "condition": {
+    "Hunger": 0.0,
+    "Energy": 0.0,
+    "speed": 1.0,
+    "wing": 1.0,
+    "climb": 1.0
+  },
+  "points": [
+    {
+      "name": "Feeding Point 01",
+      "position": [
+        -15.8078079,
+        0.837379456,
+        -44.7618637
+      ],
+      "terrainHeight": 0.837379456,
+      "slope": 6.78044,
+      "radialDistance": 47.47116,
+      "boundaryRadius": 60.0,
+      "valid": true,
+      "obstacles": [],
+      "approachRingValid": 16
+    },
+    {
+      "name": "Feeding Point 02",
+      "position": [
+        14.3244629,
+        0.1039443,
+        -45.26393
+      ],
+      "terrainHeight": 0.103943825,
+      "slope": 2.53304148,
+      "radialDistance": 47.4764557,
+      "boundaryRadius": 60.0,
+      "valid": true,
+      "obstacles": [],
+      "approachRingValid": 16
+    },
+    {
+      "name": "Feeding Point 03",
+      "position": [
+        31.6156235,
+        0.111246586,
+        -35.2771835
+      ],
+      "terrainHeight": 0.111246109,
+      "slope": 3.13562727,
+      "radialDistance": 47.3711662,
+      "boundaryRadius": 60.0,
+      "valid": true,
+      "obstacles": [],
+      "approachRingValid": 16
+    },
+    {
+      "name": "Feeding Point 04",
+      "position": [
+        -40.0867538,
+        0.241226673,
+        -25.3355255
+      ],
+      "terrainHeight": 0.2412262,
+      "slope": 2.36926413,
+      "radialDistance": 47.4219,
+      "boundaryRadius": 60.0,
+      "valid": true,
+      "obstacles": [],
+      "approachRingValid": 16
+    },
+    {
+      "name": "Feeding Point 05",
+      "position": [
+        37.58255,
+        0.236409664,
+        -28.8400269
+      ],
+      "terrainHeight": 0.236410141,
+      "slope": 4.47268867,
+      "radialDistance": 47.3729362,
+      "boundaryRadius": 60.0,
+      "valid": true,
+      "obstacles": [],
+      "approachRingValid": 16
+    },
+    {
+      "name": "Feeding Point 06",
+      "position": [
+        40.0000076,
+        0.35539794,
+        -25.9999924
+      ],
+      "terrainHeight": 0.355398178,
+      "slope": 4.89597034,
+      "radialDistance": 47.7074432,
+      "boundaryRadius": 60.0,
+      "valid": true,
+      "obstacles": [],
+      "approachRingValid": 14
+    },
+    {
+      "name": "Feeding Point 07",
+      "position": [
+        22.0000076,
+        0.000122070313,
+        -20.0
+      ],
+      "terrainHeight": 0.000122070313,
+      "slope": 0.0,
+      "radialDistance": 29.7321434,
+      "boundaryRadius": 60.0,
+      "valid": true,
+      "obstacles": [],
+      "approachRingValid": 16
+    },
+    {
+      "name": "Feeding Point 08",
+      "position": [
+        -2.0,
+        0.000122070313,
+        -14.0
+      ],
+      "terrainHeight": 0.000122070313,
+      "slope": 0.0,
+      "radialDistance": 14.1421356,
+      "boundaryRadius": 60.0,
+      "valid": true,
+      "obstacles": [],
+      "approachRingValid": 16
+    },
+    {
+      "name": "Feeding Point 09",
+      "position": [
+        -20.0,
+        0.000122070313,
+        -8.0
+      ],
+      "terrainHeight": 0.000122070313,
+      "slope": 0.0,
+      "radialDistance": 21.540659,
+      "boundaryRadius": 60.0,
+      "valid": true,
+      "obstacles": [],
+      "approachRingValid": 16
+    },
+    {
+      "name": "Feeding Point 10",
+      "position": [
+        -38.0,
+        0.2263403,
+        -2.0
+      ],
+      "terrainHeight": 0.22633934,
+      "slope": 3.53086138,
+      "radialDistance": 38.052597,
+      "boundaryRadius": 60.0,
+      "valid": true,
+      "obstacles": [],
+      "approachRingValid": 13
+    },
+    {
+      "name": "Feeding Point 11",
+      "position": [
+        -47.3805542,
+        0.5746155,
+        3.34862518
+      ],
+      "terrainHeight": 0.5746155,
+      "slope": 6.316493,
+      "radialDistance": 47.4987373,
+      "boundaryRadius": 60.0,
+      "valid": true,
+      "obstacles": [],
+      "approachRingValid": 16
+    },
+    {
+      "name": "Feeding Point 12",
+      "position": [
+        40.0000076,
+        0.7812381,
+        4.00000763
+      ],
+      "terrainHeight": 0.7812376,
+      "slope": 5.213159,
+      "radialDistance": 40.1995125,
+      "boundaryRadius": 60.0,
+      "valid": true,
+      "obstacles": [],
+      "approachRingValid": 16
+    },
+    {
+      "name": "Feeding Point 13",
+      "position": [
+        22.0000076,
+        0.000122070313,
+        10.0
+      ],
+      "terrainHeight": 0.000122070313,
+      "slope": 0.0,
+      "radialDistance": 24.1661,
+      "boundaryRadius": 60.0,
+      "valid": true,
+      "obstacles": [],
+      "approachRingValid": 16
+    },
+    {
+      "name": "Feeding Point 14",
+      "position": [
+        -2.0,
+        0.000122070313,
+        16.0
+      ],
+      "terrainHeight": 0.000122070313,
+      "slope": 0.0,
+      "radialDistance": 16.1245155,
+      "boundaryRadius": 60.0,
+      "valid": true,
+      "obstacles": [],
+      "approachRingValid": 16
+    },
+    {
+      "name": "Feeding Point 15",
+      "position": [
+        -14.0,
+        0.000122070313,
+        22.0000076
+      ],
+      "terrainHeight": 0.000122070313,
+      "slope": 0.0,
+      "radialDistance": 26.0768166,
+      "boundaryRadius": 60.0,
+      "valid": true,
+      "obstacles": [],
+      "approachRingValid": 16
+    },
+    {
+      "name": "Feeding Point 16",
+      "position": [
+        -14.0,
+        0.000122070313,
+        28.0
+      ],
+      "terrainHeight": 0.000122070313,
+      "slope": 0.0,
+      "radialDistance": 31.3049526,
+      "boundaryRadius": 60.0,
+      "valid": true,
+      "obstacles": [],
+      "approachRingValid": 16
+    },
+    {
+      "name": "Feeding Point 17",
+      "position": [
+        -14.0,
+        -0.0557408333,
+        34.0
+      ],
+      "terrainHeight": -0.0557422638,
+      "slope": 1.49213433,
+      "radialDistance": 36.7695541,
+      "boundaryRadius": 60.0,
+      "valid": true,
+      "obstacles": [],
+      "approachRingValid": 16
+    },
+    {
+      "name": "Feeding Point 18",
+      "position": [
+        -14.0,
+        -0.07565045,
+        40.0000076
+      ],
+      "terrainHeight": -0.07565117,
+      "slope": 2.51458335,
+      "radialDistance": 42.3792458,
+      "boundaryRadius": 60.0,
+      "valid": true,
+      "obstacles": [],
+      "approachRingValid": 16
+    },
+    {
+      "name": "Feeding Point 19",
+      "position": [
+        -2.0,
+        0.370873928,
+        46.0
+      ],
+      "terrainHeight": 0.370873451,
+      "slope": 2.40175533,
+      "radialDistance": 46.043457,
+      "boundaryRadius": 60.0,
+      "valid": true,
+      "obstacles": [],
+      "approachRingValid": 16
+    },
+    {
+      "name": "Feeding Point 20",
+      "position": [
+        23.2826843,
+        0.502038956,
+        41.38214
+      ],
+      "terrainHeight": 0.502038956,
+      "slope": 3.216072,
+      "radialDistance": 47.48226,
+      "boundaryRadius": 60.0,
+      "valid": true,
+      "obstacles": [],
+      "approachRingValid": 16
+    }
+  ]
+}
